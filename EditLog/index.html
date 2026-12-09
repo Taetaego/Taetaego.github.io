@@ -4723,6 +4723,9 @@ function renderDayBand(data) {
 
   updateDayNow();
   document.getElementById('dayCard').style.display = '';
+  // 회차를 바꾸면 카드를 숨긴 채(폭 0) 위에서 draw()가 불려 그냥 지나가고, 다시 보여도 크기가 그대로라
+  // ResizeObserver가 안 불려 곡선이 빈 채 남았다 (2026-12-09 지난 회차 '작업 시간대' 빈칸) — 보인 뒤 한 번 더 그린다.
+  draw();
 }
 
 /** 제목(태태고 편집실)을 누르면 슬레이트가 내려와 막대를 치고 사라진다.
