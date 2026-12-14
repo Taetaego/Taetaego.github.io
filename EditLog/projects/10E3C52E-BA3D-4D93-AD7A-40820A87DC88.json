@@ -132,16 +132,23 @@
       "elapsed" : "21일 3시간 16분",
       "timestamp" : "2026-12-14T14:50:16Z",
       "videoLength" : "5"
+    },
+    {
+      "category" : "1차 컷편집",
+      "categorySymbol" : "scissors",
+      "elapsed" : "1시간 30분",
+      "timestamp" : "2026-12-14T16:21:01Z",
+      "videoLength" : "22"
     }
   ],
-  "entryCount" : 5,
-  "lastUpdate" : "2026-12-14T14:50:23Z",
+  "entryCount" : 6,
+  "lastUpdate" : "2026-12-14T16:21:14Z",
   "originalLength" : "3:40",
   "progress" : {
     "currentIndex" : 2,
     "done" : 2,
-    "pct" : 13,
-    "stageFraction" : 0.22727272727272727,
+    "pct" : 36,
+    "stageFraction" : 1,
     "total" : 13
   },
   "projectTopic" : "매직킹덤",
