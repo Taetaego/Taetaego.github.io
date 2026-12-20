@@ -184,6 +184,8 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
   .say{margin-top:48px;padding:22px 20px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play .work{animation:none}.week .bar{transition:none}}
+/* 글꼴이 늦게 와도 첫 화면이 밀리지 않게 부제를 두 줄 높이로 고정 */
+@media(min-width:370px) and (max-width:480px){.free .sub{height:3em}}
 </style>
 </head>
 <body class="play">
