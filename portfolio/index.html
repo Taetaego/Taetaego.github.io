@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>100배속연구소 김태우, AI 자동화 강의</title>
-<meta name="description" content="업무 시간을 10분의 1로 줄이고, 남은 시간을 돌려드립니다. 만든 앱과 도구 59개, 사이트, 영상을 움직이는 화면으로 보세요.">
+<meta name="description" content="AI를 안 써 본 대표님께, 직원의 반복 업무를 10분의 1로 줄이는 법을 가르칩니다. 우리 회사에서 한 해에 얼마가 새는지 계산해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="100배속연구소">
-<meta property="og:title" content="3일 야근이 2~3시간으로 줄었습니다">
-<meta property="og:description" content="고객이 남긴 후기입니다. 100배속연구소에서 AI 자동화를 직접 하실 수 있게 가르쳐 드립니다.">
+<meta property="og:title" content="복사 붙여넣기에 월급을 주고 계십니다">
+<meta property="og:description" content="우리 회사에서 한 해에 얼마가 새는지 계산해 보세요. AI를 안 써 본 대표님도 배울 수 있습니다.">
 <meta property="og:image" content="https://taetaego.github.io/portfolio/media/og.jpg">
 <meta property="og:url" content="https://taetaego.github.io/portfolio/">
 <meta name="twitter:card" content="summary_large_image">
@@ -52,7 +52,7 @@ a{color:inherit}
 .work .cap b{min-width:5em;text-align:right;font-variant-numeric:tabular-nums}
 .work ul{list-style:none;padding:0 36px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}
 .work li{height:54px;display:flex;align-items:center;border-top:1px solid #343a46;color:#9aa3b2}
-.free{--fs:clamp(54px,7.2vw,88px);--vw:calc(100% - 5.1*var(--fs) - 20px);position:absolute;inset:72px 0 0;padding:44px 0 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) var(--vw);gap:0;align-items:center;border-top:var(--gap) solid var(--paper)}
+.free{--fs:clamp(44px,5.9vw,74px);--vw:calc(100% - 6.1*var(--fs) - 20px);position:absolute;inset:72px 0 0;padding:44px 0 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) var(--vw);gap:0;align-items:center;border-top:var(--gap) solid var(--paper)}
 .free h1{position:relative;z-index:1;font-size:var(--fs);white-space:nowrap;line-height:1.08;letter-spacing:-.05em}
 .free .sub{margin-top:26px;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:800}
 /* 첫 화면 영상: 노란 바탕이 칸 색과 같아 테두리 없이 이어진다. 큰 화면과 휴대폰이 서로 다른 영상을 쓴다 */
@@ -63,24 +63,27 @@ a{color:inherit}
 section{padding:120px var(--in) 0}
 .lead{margin-top:20px;font-size:20px;color:var(--soft)}
 
-/* 내 시간 계산 */
+/* 새는 돈 계산 */
 .calc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:64px;align-items:end}
-.calc label{display:block;margin-top:44px;font-weight:800}
+.calc label{display:block;margin-top:32px;font-weight:800;font-size:20px}
 .calc output{font-weight:800;font-variant-numeric:tabular-nums}
-.pick{display:block;font-size:56px;letter-spacing:-.03em;line-height:1.2;width:5em}
 input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:44px;background:none;cursor:grab;display:block;margin-top:8px}
 input[type=range]::-webkit-slider-runnable-track{height:10px;background:var(--slot)}
 input[type=range]::-moz-range-track{height:10px;background:var(--slot)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:44px;margin-top:-17px;background:var(--ink);border:0;border-radius:0}
 input[type=range]::-moz-range-thumb{width:26px;height:44px;background:var(--ink);border:0;border-radius:0}
-.ends{display:flex;justify-content:space-between;color:var(--soft);font-size:16px}
-.week{height:420px;position:relative;background:var(--slot)}
+.week{height:520px;position:relative;background:var(--slot)}
 .week .bar{position:absolute;left:0;right:0;top:0;height:100%;transform-origin:0 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.week .y{background:var(--sun)}.week .k{background:var(--ink)}
+.week .y{background:var(--sun)}.week .k{background:var(--ink);height:150px}
 .week dl{position:absolute;left:32px;bottom:28px;right:32px;display:grid;gap:4px}
 .week dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:800;font-size:20px}
-.week dd{margin:0;font-size:clamp(26px,3vw,42px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
-.fine{margin-top:14px;font-size:16px;color:var(--soft)}
+.week dt,.week dd{white-space:nowrap}.week dd{margin:0;font-size:clamp(24px,2.9vw,40px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
+.go{background:var(--ink);color:#fff;padding:0 18px}.top .go:hover{text-decoration:none;background:#343a46}
+.go.big{margin-top:36px;display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:12px 32px;font-weight:800;font-size:22px;line-height:1.35;letter-spacing:-.02em;text-decoration:none}.go.big:hover{background:#343a46}
+.calc output{float:right}.calc .now{position:absolute;z-index:1;left:32px;right:32px;top:24px;color:#fff;max-width:none;font-weight:800;font-size:20px;line-height:1.3}.now b{display:block;margin-top:4px;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.abacus{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}.abacus svg{display:block;width:100%;height:auto}.abacus p{margin-top:28px}.abacus .b{margin-top:20px;font-size:24px;line-height:1.5;letter-spacing:-.02em}
+.ways{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ways li{background:var(--slot);padding:32px 30px 36px}.ways .sun{background:var(--sun)}.ways b{display:block;margin-top:40px;font-size:clamp(24px,3.1vw,44px);line-height:1.15;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}.ways span{font-weight:800}.ways p{margin-top:20px}.ways h3{font-size:22px;letter-spacing:-.02em}
+.calc+.fine,.ways+.fine{margin-top:24px}.fine{margin-top:14px;font-size:16px;color:var(--soft)}
 
 /* 마우스가 다니는 길 */
 .why{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:64px;align-items:center}
@@ -99,6 +102,11 @@ figcaption p{margin-top:6px;color:var(--soft)}
 .wide figcaption p{margin-top:2px}
 
 /* 영상 */
+.fix{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:64px;align-items:center}
+.fix .b{margin-top:32px;font-size:24px;line-height:1.5;letter-spacing:-.02em;font-weight:800}
+.bug,.cnt{list-style:none;padding:0}.bugt{margin-top:32px;font-weight:800}.bug{margin-top:10px}.bug li{border-top:1px solid var(--slot);padding:12px 0;line-height:1.5}
+.cnt li{display:grid;grid-template-columns:48px 136px minmax(0,1fr) 64px;gap:0 12px;align-items:center;height:64px;line-height:1.2}
+.cnt img{width:48px;height:48px;background:none;margin-left:-5px}.cnt i{display:block}.cnt u{display:block;height:20px;background:var(--ink)}.cnt b{text-align:right;font-weight:800;white-space:nowrap}.cnt span{white-space:nowrap}
 .film,.start{scroll-margin-top:0}
 .film{margin-top:120px;background:var(--ink);color:#fff;padding-top:96px;padding-bottom:96px}
 .film .lead,.film figcaption p{color:#b3bbc8}
@@ -130,6 +138,7 @@ figcaption p{margin-top:6px;color:var(--soft)}
 .learn div{border-top:2px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1.2fr);gap:8px 32px;align-items:baseline}
 .learn dt{font-weight:800;font-size:22px;letter-spacing:-.02em}
 .learn dd{margin:0;color:var(--soft)}.learn dd+dd{color:var(--ink);font-weight:800}
+.learn.q div{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}.learn.q dd{color:var(--ink)}
 .ask{margin-top:40px;border-bottom:2px solid var(--ink)}
 .ask details{border-top:2px solid var(--ink)}
 .ask summary{min-height:68px;padding:14px 0;display:flex;align-items:center;justify-content:space-between;gap:20px;font-weight:800;font-size:21px;line-height:1.4;letter-spacing:-.02em;cursor:pointer;list-style:none}
@@ -159,23 +168,24 @@ blockquote footer{margin-top:8px;color:var(--soft);font-size:16px}
 .start ol{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px}
 .start li{border-top:4px solid var(--ink);padding-top:20px}
 .start li p{margin-top:8px}
-.say{margin-top:64px;background:var(--ink);color:#fff;min-height:96px;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px 36px;font-weight:800;font-size:clamp(20px,2.3vw,30px);line-height:1.4;letter-spacing:-.02em}
+.say:hover{background:#343a46}.say{text-decoration:none;margin-top:64px;background:var(--ink);color:#fff;min-height:96px;display:flex;align-items:center;justify-content:center;text-align:center;gap:24px;padding:20px 36px;font-weight:800;font-size:clamp(20px,2.3vw,30px);line-height:1.4;letter-spacing:-.02em}
 footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:center;justify-content:space-between;gap:20px;font-size:16px;color:var(--soft)}
 #still{font:inherit;width:148px;height:44px;display:flex;align-items:center;justify-content:center;background:none;border:2px solid var(--ink);color:var(--ink);cursor:pointer;border-radius:0}
 #still:hover{background:var(--ink);color:#fff}
 
 @media(max-width:860px){
+  .fix{grid-template-columns:minmax(0,1fr);gap:36px}.fix .b{font-size:19px}.cnt li{grid-template-columns:40px 112px minmax(0,1fr) 52px;gap:0 10px;height:54px;font-size:16px}.cnt img{width:40px;height:40px}
   :root{--rail:68px;--pad:20px}.day{width:100%}.hours span,.hour{padding-left:20px}.slot,.work .cap,.work ul{padding-left:20px;padding-right:20px}
   body{font-size:17px}
   .top{height:60px}.top nav{gap:18px}.top nav a{font-size:16px}.top nav a:not(:last-child):not(:first-child){display:none}
   .hour,.hours span{font-size:15px}
   .hours,.after{height:690px}
   .work .cap{font-size:17px}.work ul{grid-template-columns:repeat(2,1fr)}
-  .free{--fs:clamp(38px,13.2vw,72px);grid-template-columns:minmax(0,1fr);padding:28px 20px 24px;align-content:space-between}.free>div{display:contents}.free .sub{order:2;margin-top:0;font-size:18px}.free .sub br{display:none}.hero{width:min(100% + 40px,320px);aspect-ratio:1;margin:-36px -20px 0;order:1;justify-self:center;background-image:url(media/hero_m.jpg);-webkit-mask:linear-gradient(#0000,#000 6%);mask:linear-gradient(#0000,#000 6%)}
+  .free{--fs:clamp(33px,10.6vw,64px);grid-template-columns:minmax(0,1fr);padding:28px 20px 24px;align-content:space-between}.free>div{display:contents}.free .sub{order:2;margin-top:0;font-size:18px}.free .sub br{display:none}.hero{width:min(100% + 40px,320px);aspect-ratio:1;margin:-36px -20px 0;order:1;justify-self:center;background-image:url(media/hero_m.jpg);-webkit-mask:linear-gradient(#0000,#000 6%);mask:linear-gradient(#0000,#000 6%)}
   section{padding-top:88px}
   .lead{font-size:18px}
-  .calc{grid-template-columns:minmax(0,1fr);gap:32px}.calc label{margin-top:28px}.pick{font-size:44px}
-  .week{height:360px}.week dl{left:20px;right:20px;bottom:20px}.week dl div{font-size:17px}
+  .calc{grid-template-columns:minmax(0,1fr);gap:32px}.calc label{margin-top:28px}
+  .week{height:470px}.week dl{left:20px;right:20px;bottom:20px}.week dl div{font-size:clamp(14px,4.2vw,16px);gap:6px}.week dd{font-size:clamp(16px,5.4vw,26px)}
   .why{grid-template-columns:minmax(0,1fr);gap:36px}.why .nums{grid-template-columns:minmax(0,1fr)}.why .nums li{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0}.why .b{font-size:19px}
   .works{gap:52px 0;margin-top:40px}.works figure,.works .wide,.works .w7,.works .w5{grid-column:span 12}
   .wide figcaption{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -185,7 +195,7 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
   .phones{gap:8px;padding:12px}
   .wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px;margin-top:36px}.wall img{width:72px;height:72px;margin:0 auto}.wall li{text-align:center}.wall b{font-size:16px;margin-top:8px}.wall span{display:none}.wall li:last-child{grid-column:2}
   .apps{columns:1}.sub3{margin-top:60px}.talk{columns:1}
-  .learn div{grid-template-columns:minmax(0,1fr)}.ask summary{font-size:19px}.ask p{padding-right:0}
+  .learn div,.learn.q div{grid-template-columns:minmax(0,1fr)}.abacus,.ways{grid-template-columns:minmax(0,1fr)}.abacus{gap:36px}.abacus .b{font-size:20px}.ways{gap:12px;margin-top:40px}.ways li{padding:24px 20px 28px}.ways b{margin-top:16px;font-size:clamp(30px,10vw,44px)}.go.big{width:100%;font-size:19px;padding:12px 16px}.calc .now{left:20px;right:20px;font-size:17px}.now b{font-size:clamp(30px,10vw,52px)}.ask summary{font-size:19px}.ask p{padding-right:0}
   .old{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:40px}blockquote p{font-size:20px}
   .pass h2{left:20px;top:22px}.me{margin-top:20px;grid-template-columns:minmax(0,1fr);gap:28px}.me dl{grid-template-columns:minmax(0,1fr);gap:2px}.me dd{margin-bottom:14px}
   .start ol{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:40px}
@@ -201,18 +211,18 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 <body class="play">
 <header class="top">
   <a class="who" href="#top">100배속연구소 김태우</a>
-  <nav aria-label="바로 가기"><a href="#made">만든 것</a><a href="#apps">앱</a><a href="#talk">후기</a><a href="#learn">강의</a><a href="#start">무료 20분 상담</a></nav>
+  <nav aria-label="바로 가기"><a href="#made">만든 것</a><a href="#apps">앱</a><a href="#talk">후기</a><a href="#learn">강의</a><a class="go" href="#start">무료 20분 상담</a></nav>
 </header>
 
 <main id="top">
 <div class="day">
-  <div class="hour">오전</div><div class="slot">금요일 오전 업무</div>
+  <div class="hour">오전</div><div class="slot">사람이 해야 하는 일</div>
   <div class="hours" aria-hidden="true"><span style="top:0">1시</span><span style="top:20%">2시</span><span style="top:40%">3시</span><span style="top:60%">4시</span><span style="top:80%">5시</span><span style="top:100%">6시</span></div>
   <div class="after">
-    <div class="work"><div class="cap"><span>매주 하던 반복 업무</span><b id="left">30분</b></div><ul id="rows" aria-hidden="true"></ul></div>
+    <div class="work"><div class="cap"><span>직원의 반복 업무</span><b id="left">30분</b></div><ul id="rows" aria-hidden="true"></ul></div>
     <div class="free">
-      <div><h1>3일 야근이<br>2~3시간으로<br>줄었습니다</h1><p class="sub">고객이 남긴 후기입니다. <br>이제 AI 자동화로 금요일 오후를 돌려드립니다.</p></div>
-      <video class="hero" id="hero" width="1280" height="1200" muted loop playsinline preload="auto" aria-label="실행 키를 누르자 높이 쌓인 서류가 흩어져 시계가 되고, 밤 9시에서 6시로 되감긴 뒤 얇은 한 묶음으로 정리되는 장면. 키의 글자는 퇴근으로 바뀐다"><source src="media/hero_m.mp4" type="video/mp4" media="(max-width:860px)"><source src="media/hero_pc.mp4" type="video/mp4"></video>
+      <div><h1>복사 붙여넣기에<br>월급을 주고<br>계십니다</h1><p class="sub">그 일을 AI로 10분의 1까지 줄이세요. <br>AI를 안 써 본 대표님께 가르칩니다.</p></div>
+      <video class="hero" id="hero" width="1280" height="1200" muted loop playsinline preload="auto" aria-label="실행 키를 누르자 높이 쌓인 서류가 흩어져 시계가 되고, 밤 9시에서 6시로 되감긴 뒤 얇은 한 묶음으로 정리되는 장면. 키의 글자는 완료로 바뀐다"><source src="media/hero_m.mp4" type="video/mp4" media="(max-width:860px)"><source src="media/hero_pc.mp4" type="video/mp4"></video>
     </div>
   </div>
 </div>
@@ -221,32 +231,64 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section id="time"><div class="calc">
   <div>
-    <h2>매주 몇 시간을 반복하고 계세요?</h2>
-    <label for="h">한 주 반복 업무 <output class="pick" id="o">5시간</output></label>
+    <h2>우리 회사에서는<br>얼마가 샐까요?</h2>
+    <label for="n">반복 업무를 하는 직원 <output id="on">3명</output></label>
+    <input type="range" id="n" min="1" max="30" value="3">
+    <label for="h">한 사람이 한 주에 쓰는 시간 <output id="oh">5시간</output></label>
     <input type="range" id="h" min="1" max="20" value="5">
-    <div class="ends"><span>1시간</span><span>20시간</span></div>
+    <label for="c">한 시간 인건비 <output id="oc">20,000원</output></label>
+    <input type="range" id="c" min="11000" max="60000" step="1000" value="20000">
   </div>
   <div>
     <div class="week"><div class="bar y" id="y"></div><div class="bar k" id="k"></div>
-      <dl><div><dt>한 주에 돌려받는 시간</dt><dd id="w">4시간 30분</dd></div><div><dt>한 해면</dt><dd id="yr">234시간</dd></div><div><dt>8시간 근무로 치면</dt><dd id="d">29일</dd></div></dl></div>
+      <p class="now"><span>지금 한 해에 나가는 돈</span><b id="now">1,560만 원</b></p>
+      <dl><div><dt>해마다 돌려받는 돈</dt><dd id="back">1,404만 원</dd></div><div><dt>해마다 돌려받는 날</dt><dd id="d">87일</dd></div><div><dt>한 달 미루면 놓치는 돈</dt><dd id="mo">117만 원</dd></div></dl></div>
   </div>
-</div><p class="fine">업무 시간을 10분의 1로 줄였을 때의 계산입니다. 한 해는 52주로 셌습니다.</p></section>
+</div><p class="fine">직원 수, 시간, 인건비는 예시이니 우리 회사 숫자로 바꿔 보세요. 한 해는 52주, 하루는 8시간으로 셌고 반복 업무가 10분의 1로 줄었을 때의 계산입니다.</p>
+<p><a class="go big" href="#start">이 돈부터 막기, 무료 20분 상담</a></p></section>
+
+<section id="late"><div class="abacus">
+  <div>
+    <h2>계산기를 옆에 두고<br>주판을 튕기는 회사</h2>
+    <p>그런 회사를 보면 어떤 생각이 드세요? 답답하실 겁니다. 왜 아직도 저러고 있나 싶으실 겁니다.</p>
+    <p class="b">AI를 옆에 두고 손으로 옮겨 적는 회사도<br>그렇게 보입니다.</p>
+  </div>
+  <svg width="520" height="380" viewBox="0 0 520 380" role="img" aria-label="알이 가득한 주판"><path fill="#d5d9e1" d="M0 0h520v380H0z"/><path fill="none" stroke="#16191f" stroke-width="16" d="M36 36h448v308H36z"/><path fill="#16191f" d="M36 128h448v12H36z"/><path stroke="#4c5462" stroke-width="5" d="M85 44v292"/><path fill="#16191f" d="M60 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 290l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M143.5 44v292"/><path fill="#16191f" d="M118.5 64l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M202 44v292"/><path fill="#16191f" d="M177 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M260.5 44v292"/><path fill="#16191f" d="M235.5 64l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 290l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M319 44v292"/><path fill="#16191f" d="M294 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 242l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M377.5 44v292"/><path fill="#16191f" d="M352.5 64l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 242l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M436 44v292"/><path fill="#16191f" d="M411 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 262l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 290l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 318l13 -12h24l13 12l-13 12h-24z"/></svg>
+  </div>
+  <dl class="learn q">
+    <div><dt>그 일을 아는 직원이 내일 그만두면</dt><dd>누가 이어받나요? 새로 온 사람은 처음부터 다시 배웁니다. 가르치는 동안에는 두 사람 월급이 나갑니다.</dd></div>
+    <div><dt>숫자 하나를 잘못 옮기면</dt><dd>누가 찾아내나요? 급여도 정산도 처음부터 다시 맞춥니다. 거래처가 먼저 찾으면 사과까지 해야 합니다.</dd></div>
+    <div><dt>이번 달 매출이 지금 궁금하면</dt><dd>언제 볼 수 있나요? 직원이 표를 다 만들 때까지 대표님은 감으로 결정합니다.</dd></div>
+    <div><dt>경쟁 회사가 먼저 시작하면</dt><dd>같은 일을 더 적은 돈으로 합니다. 값을 내리든 광고를 더 하든, 남는 돈은 그쪽에 있습니다.</dd></div>
+  </dl>
+</section>
 
 <section id="why"><div class="why">
   <div>
-    <h2>마우스가 버튼까지<br>가는 시간도 아깝습니다</h2>
-    <p>마우스로 화면을 오가다 보면 잘못 누릅니다. 그러면 처음부터 다시 합니다. 제대로 눌러도 버튼을 찾고 맞추는 데 집중력을 씁니다.</p>
+    <h2>마우스가 헤매도<br>월급은 나갑니다</h2>
+    <p>직원이 마우스로 화면을 오가다 보면 잘못 누릅니다. 그러면 처음부터 다시 합니다. 제대로 눌러도 버튼을 찾고 맞추는 데 집중력을 씁니다.</p>
     <p>AI가 없던 때부터 10년 동안 이런 낭비를 찾아 줄였습니다. 좋다는 자동화 프로그램은 직접 사서 써 봤고, 없는 것은 만들었습니다.</p>
-    <p class="b">시행착오는 제가 먼저 겪었습니다. 줄어든 시간과 에너지는 더 중요한 일에 쓰세요.</p>
+    <p class="b">직원의 집중력을 돈 버는 일로 돌려놓으세요.</p>
   </div>
   <figure><svg width="560" height="440" viewBox="0 0 560 440" role="img" aria-label="표 하나를 옮기려고 마우스가 일곱 군데를 오가는 길. 중간에 한 번 잘못 눌러 되돌린다"><path fill="#d5d9e1" d="M0 0h560v440H0z"/><path d="M105 68C200 -10 330 130 455 58C430 150 250 90 115 212C150 310 260 310 325 218C390 130 530 190 462 292C440 360 380 300 285 372C220 440 160 320 80 372" fill="none" stroke="#16191f" stroke-width="5" stroke-linecap="round"/><g font-size="27" font-weight="800" text-anchor="middle" letter-spacing="-.6"><rect x="30" y="39" width="150" height="58" fill="#fff"/><text x="105" y="68" dy=".35em" fill="#16191f">파일 열기</text><rect x="400" y="29" width="110" height="58" fill="#fff"/><text x="455" y="58" dy=".35em" fill="#16191f">복사</text><rect x="40" y="183" width="150" height="58" fill="#fff"/><text x="115" y="212" dy=".35em" fill="#16191f">창 바꾸기</text><rect x="250" y="189" width="150" height="58" fill="#16191f"/><text x="325" y="218" dy=".35em" fill="#fff">잘못 누름</text><rect x="392" y="263" width="140" height="58" fill="#fff"/><text x="462" y="292" dy=".35em" fill="#16191f">되돌리기</text><rect x="210" y="343" width="150" height="58" fill="#fff"/><text x="285" y="372" dy=".35em" fill="#16191f">붙여넣기</text><rect x="28" y="343" width="104" height="58" fill="#fff"/><text x="80" y="372" dy=".35em" fill="#16191f">저장</text></g></svg><figcaption><p style="margin-top:0">표 하나를 옮길 때 마우스가 다니는 길</p></figcaption></figure>
-  <div style="grid-column:1/-1"><ul class="nums"><li><b>5분</b><span>하루에 새는 시간</span></li><li><b>20시간</b><span>1년이면</span></li><li><b>200시간</b><span>10년이면</span></li></ul>
+  <div style="grid-column:1/-1"><ul class="nums"><li><b>5분</b><span>한 사람이 하루에 흘리면</span></li><li><b>20시간</b><span>그 사람의 1년</span></li><li><b>200시간</b><span>직원 10명의 1년</span></li></ul>
   <p class="fine">1년에 250일 일한다고 보고 어림한 값입니다. 100배속연구소는 100배속을 목표로 연구하고, 업무 시간을 10분의 1로 줄이는 것부터 함께 합니다.</p></div>
 </div></section>
 
+<section id="wall">
+  <h2>대표님이 게을러서<br>못 하신 게 아닙니다</h2>
+  <p class="lead">AI가 좋다는 말은 많아도, 우리 회사 어디에 쓰는지 알려 주는 사람이 없었습니다.</p>
+  <dl class="learn">
+    <div><dt>뭘 시킬지 모름</dt><dd>결제는 했는데 검색만 하다 말았다</dd><dd>하시는 일을 듣고 돈이 가장 많이 새는 일부터 짚어 드립니다</dd></div>
+    <div><dt>배울 시간이 없음</dt><dd>대표는 하루가 전화와 결정으로 끝난다</dd><dd>AI 전체를 배우지 않고, 회사 일 하나만 골라 그 일로 배웁니다</dd></div>
+    <div><dt>컴퓨터가 어려움</dt><dd>코딩은 젊은 사람이나 하는 줄 알았다</dd><dd>코드는 AI가 씁니다. 대표님은 직원에게 시키듯 말로 시킵니다</dd></div>
+    <div><dt>물어보기 민망함</dt><dd>직원 앞에서 모른다고 하기 어렵다</dd><dd>상담에서 편하게 물어보세요. 처음부터 쉬운 말로 설명합니다</dd></div>
+  </dl>
+</section>
+
 <section id="made">
-  <h2>AI에게 말로 시켜<br>만들었습니다</h2>
-  <p class="lead">코드는 AI가 쓰고, 저는 무엇이 필요한지 말하고 확인했습니다. 화면 속 이름과 연락처는 예시로 바꿨습니다.</p>
+  <h2>전부 AI에게<br>말로 시켜 만들었습니다</h2>
+  <p class="lead">코드는 AI가 쓰고, 저는 무엇이 필요한지 말하고 확인했습니다. 일을 시켜 본 대표님이라면 이미 할 줄 아는 일입니다. 화면 속 이름과 연락처는 예시입니다.</p>
   <div class="works">
     <figure class="wide"><video src="media/site.mp4" poster="media/site.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="동호회 사이트의 첫 화면, 일정, 참가자 명단, 회비 화면을 차례로 훑는 장면"></video>
       <figcaption><h3>신청, 명단, 입금 확인이 한곳에서 끝나는 사이트</h3><p>수영 동호회용으로 만들었습니다. 회원은 휴대폰으로 신청하고, 운영진은 누가 아직 안 냈는지 바로 봅니다. 명단은 엑셀로 받습니다.</p></figcaption></figure>
@@ -265,7 +307,7 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section id="apps">
   <h2>필요할 때마다 하나씩,<br>59개가 됐습니다</h2>
-  <p class="lead">귀찮은 일이 생기면 앱으로 만들어 없앱니다. 컴퓨터 앱부터 보여 드립니다.</p>
+  <p class="lead">귀찮은 일이 생기면 사람을 더 쓰지 않고 앱으로 만들어 없앱니다. 컴퓨터 앱부터 보여 드립니다.</p>
   <ul class="wall">
     <li><img src="media/icons/aivisual.webp" width="176" height="176" loading="lazy" alt=""><b>AI 그림 작업실</b><span>그림을 만들고 화질을 키웁니다</span></li>
     <li><img src="media/icons/localagent.webp" width="176" height="176" loading="lazy" alt=""><b>알아서 하는 비서</b><span>정해 둔 때에 일을 대신합니다</span></li>
@@ -307,6 +349,27 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
     <li>홈페이지의 잘린 글과 밀린 칸 찾기</li>
   </ul>
 </section>
+
+<section id="fix"><div class="fix">
+  <div>
+    <h2>앱을 1,500번 넘게<br>고쳤습니다</h2>
+    <p class="lead">한 번에 된 앱은 없습니다. 안 되면 고치고, 고치다 다른 데가 틀어지면 또 고쳤습니다.</p>
+    <p class="bugt">이런 고장을 잡았습니다</p>
+    <ul class="bug"><li>자막이 10초 앞 장면에 붙던 것</li><li>AI가 한글을 엉뚱한 말로 읽던 것</li><li>쓴 횟수를 두 번씩 세던 것</li><li>붙여 넣은 글이 사라지던 것</li></ul>
+    <p class="b">시행착오는 제가 먼저 겪었습니다.<br>대표님은 되는 방법만 가져가세요.</p>
+  </div>
+  <div><ul class="cnt">
+    <li><img src="media/icons/whisperingtravel.webp" width="176" height="176" loading="lazy" alt=""><span>자막 뽑기</span><i><u style="width:100.0%"></u></i><b>225번</b></li>
+    <li><img src="media/icons/progress.webp" width="176" height="176" loading="lazy" alt=""><span>작업 진행판</span><i><u style="width:91.6%"></u></i><b>206번</b></li>
+    <li><img src="media/icons/stockvideo.webp" width="176" height="176" loading="lazy" alt=""><span>주식 영상</span><i><u style="width:56.9%"></u></i><b>128번</b></li>
+    <li><img src="media/icons/lens.webp" width="176" height="176" loading="lazy" alt=""><span>화면 번역</span><i><u style="width:53.3%"></u></i><b>120번</b></li>
+    <li><img src="media/icons/screenshot.webp" width="176" height="176" loading="lazy" alt=""><span>화면 캡처</span><i><u style="width:39.6%"></u></i><b>89번</b></li>
+    <li><img src="media/icons/claudeusage.webp" width="176" height="176" loading="lazy" alt=""><span>AI 사용량</span><i><u style="width:30.7%"></u></i><b>69번</b></li>
+    <li><img src="media/icons/aivisual.webp" width="176" height="176" loading="lazy" alt=""><span>AI 그림 작업실</span><i><u style="width:29.8%"></u></i><b>67번</b></li>
+    <li><img src="media/icons/folder.webp" width="176" height="176" loading="lazy" alt=""><span>폴더 바로 가기</span><i><u style="width:27.6%"></u></i><b>62번</b></li>
+  </ul>
+  <p class="fine">앱 22개의 수정 기록을 센 값이고, 그중 여덟 개를 보여 드립니다.</p></div>
+</div></section>
 
 <section class="film">
   <h2>영상도 AI로 만듭니다</h2>
@@ -355,7 +418,7 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
   <p class="lead">자동화를 받은 고객과 동료가 보낸 글을 그대로 옮겼습니다.</p>
   <div class="talk">
     <blockquote><p>결과물 받고 놀랐습니다.</p><footer>크몽 자동화 고객</footer></blockquote>
-    <blockquote><p>최고예용 이것저것 많이 부탁드렸는데 상담부터 친절하시고 꼼꼼히 잘 해주셨어요~ 앞으로도 여기서 작업 맡기려구요!</p><footer>크몽 고객</footer></blockquote>
+    <blockquote><p>최고에용 이것저것 많이 부탁드렸는데 상담부터 친절하시고 꼼꼼히 잘 해주셨어요~ 앞으로도 여기서 작업 맡기려구요!</p><footer>크몽 고객</footer></blockquote>
     <blockquote><p>자동이체내역 data 입력하러 들어왔는데 필요없게 만들어버리시다니...와....</p><footer>함께 일한 동료</footer></blockquote>
     <blockquote><p>정말 편리하게 바꾸어 주셨네요</p><footer>함께 일한 동료</footer></blockquote>
     <blockquote><p>정말 불을 처음본 인간이 된 기분입니다</p><footer>함께 일한 동료</footer></blockquote>
@@ -363,12 +426,34 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
     <blockquote><p>세상 속편하고 깔끔하네요</p><footer>함께 일한 동료</footer></blockquote>
     <blockquote><p>완전히 다 바꿔주셨네요 ㅎㅎㅎ 뭔가 벌써 효율적으로 바뀐 느낌이 듭니다!</p><footer>함께 일한 동료</footer></blockquote>
     <blockquote><p>덕분에 저희 팀내에서도 업무 효율화/최적화가 자동으로 이루어지고 있습니다</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>와 진짜 인간 엑셀이십니다</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>9층 엑셀의 신 태우님입니다.</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>태우님이 모든 업무에서 엑셀 마스터 해주시면 생산성 1000% 만%는 가뿐하게 뛰어넘을 것 같습니다</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>플레이스도 2만개의 데이터를 한번에 불러올 수 있게 해주신다는 태우님....눈물 주륵주륵 흘립니다 진심</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>태우님 버튼 결국 구현하셨군요 역시 최고십니다</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>마치 스티브잡스가 아이폰 혁신했듯이, 엑셀 혁신가 아니신지^^</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>마치 어두운 곳에서 해양하다가 등대 발견한 듯한 기쁨입니다 ㅜㅜ</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>오오 !! 하는 사람이 달라져도 계산된다니 ㅎㅎ 너무 좋네요</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>이번에 엑셀 자동화 해줘서 손 덜타서 좋았어요</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>얼마나 엑셀에 많은 시간 투자하셨을지.. 대단하시네요 정말</p><footer>함께 일한 동료</footer></blockquote>
+    <blockquote><p>고민하다가 회계팀 다같이 식사를 하실 수 있는 식사권을 보냈습니다!</p><footer>함께 일한 동료</footer></blockquote>
   </div>
 </section>
 
+<section id="three">
+  <h2>대표님 앞에는<br>세 가지 길이 있습니다</h2>
+  <ol class="ways">
+    <li><h3>그대로 둔다</h3><b id="stay">1,560만 원</b><span>해마다 나가는 돈</span><p>위에서 계산한 금액입니다. 내년에도 같은 일에 같은 돈이 나갑니다.</p></li>
+    <li><h3>한 명 더 뽑는다</h3><b>2,683만 원</b><span>해마다 나가는 돈</span><p>최저임금 월급으로만 계산했습니다. 4대 보험과 퇴직금은 더 들고, 그만두면 다시 뽑아야 합니다.</p></li>
+    <li class="sun"><h3>줄이는 법을 배운다</h3><b>10분의 1</b><span>남는 반복 업무</span><p>배운 방법은 회사에 남습니다. 다음 반복 업무가 생겨도 대표님이 직접 줄입니다.</p></li>
+  </ol>
+  <p class="fine">새해 최저임금 시간당 10,700원, 한 달 209시간 기준입니다.</p>
+  <p><a class="go big" href="#start">무엇부터 줄일지 무료로 듣기</a></p>
+</section>
+
 <section id="learn">
-  <h2>이제 이 방법을<br>가르쳐 드립니다</h2>
-  <p class="lead">오늘 하시는 일을 가져오시면, 그 일로 배웁니다.</p>
+  <h2>우리 회사 일로<br>배웁니다</h2>
+  <p class="lead">남의 예제는 쓰지 않습니다. 직원이 오늘 한 일을 가져오시면 그 일을 줄여 봅니다.</p>
   <dl class="learn">
     <div><dt>표와 숫자</dt><dd>출퇴근, 급여, 정산, 매출을 옮겨 적고 다시 더하기</dd><dd>붙여넣으면 계산과 정리가 끝나는 표</dd></div>
     <div><dt>문서</dt><dd>PDF와 사진을 보고 다시 치기, 파일마다 이름 바꾸기</dd><dd>글자를 읽어 옮기고 이름까지 바꾸는 도구</dd></div>
@@ -379,30 +464,49 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section><div class="pass">
   <picture><source media="(max-width:860px)" srcset="media/pass_m.jpg" width="1000" height="1250"><img src="media/pass.jpg" width="1438" height="1081" loading="lazy" alt="히말라야 토롱라 패스 표지판 옆에서 맥북을 들고 웃는 강사 김태우"></picture>
-  <h2>만들어 드리고<br>끝내지 않습니다</h2></div>
+  <h2>맡기면 한 번,<br>배우면 계속 줄입니다</h2></div>
 <div class="me">
-  <p class="lead">직접 하실 수 있게 가르칩니다. 사진은 해발 5,416m 토롱라 패스에 맥북을 들고 올랐을 때입니다.</p>
+  <p class="lead">대표님이 직접 하실 수 있게 가르칩니다. 법인 설립부터 급여와 정산까지 회사 일을 해 본 사람이라 어디서 시간이 새는지 압니다. 사진은 해발 5,416m 토롱라 패스에 맥북을 들고 올랐을 때입니다.</p>
   <div><dl><dt>강의</dt><dd>대학교 앱 개발 강의, 회사 노션 강의와 회계 교육</dd><dt>회사 업무</dt><dd>법인 설립, 회계 관리, 정산과 급여 업무 자동화</dd><dt>항해사</dt><dd>상선 2등 항해사로 신규 항해사 교육, 비상과 보안 훈련 19종 기획과 진행</dd><dt>앱</dt><dd>플레이스토어에 9개, 컴퓨터와 업무용 도구 59개</dd><dt>영상</dt><dd>유튜브 긴 영상 240편, 5개 채널 팔로워 5.3만 명</dd><dt>자격</dt><dd>컴퓨터활용능력 1급, MOS Master, 워드프로세서, GTQ 1급을 포함해 13개</dd></dl></div>
 </div></section>
+
+<section id="fit">
+  <h2>이런 대표님은<br>신청하지 마세요</h2>
+  <ul class="apps">
+    <li>버튼 하나로 회사가 저절로 돌아가길 바라는 분</li>
+    <li>배운 것을 회사 일에 한 번도 써 보지 않을 분</li>
+    <li>직원도 대표님도 반복하는 일이 없는 회사</li>
+    <li>지금 방식이 편해서 바꿀 생각이 없는 분</li>
+  </ul>
+  <h3 class="sub3">이런 대표님은 빨리 만나고 싶습니다</h3>
+  <ul class="apps">
+    <li>직원이 매주 같은 표를 새로 만드는 회사</li>
+    <li>급여날과 정산일마다 사무실이 멈추는 회사</li>
+    <li>AI에 돈은 내는데 검색에만 쓰는 분</li>
+    <li>사람을 더 뽑을지 고민하고 있는 분</li>
+  </ul>
+</section>
 
 <section>
   <h2>자주 묻는 질문</h2>
   <div class="ask">
-    <details><summary>컴퓨터를 잘 못해도 배울 수 있나요?</summary><p>네. 어디를 누르는지부터 같이 봅니다. 코드를 외우지 않고, 원하는 것을 AI에게 말로 설명하는 법을 배웁니다.</p></details>
-    <details><summary>우리 업무도 줄일 수 있나요?</summary><p>무료 20분 상담에서 먼저 확인합니다. 안 되는 일이면 안 된다고 말씀드립니다.</p></details>
+    <details><summary>AI를 한 번도 안 써 봤는데 배울 수 있나요?</summary><p>네. 어디를 누르는지부터 같이 봅니다. 코드를 외우지 않고, 원하는 것을 AI에게 말로 설명하는 법을 배웁니다.</p></details>
+    <details><summary>우리 업종도 되나요?</summary><p>업종보다 하시는 일이 중요합니다. 표, 문서, 명단처럼 되풀이하는 일이 있으면 줄일 곳이 있을 가능성이 큽니다. 무료 20분 상담에서 먼저 확인하고, 안 되는 일이면 안 된다고 말씀드립니다.</p></details>
+    <details><summary>직원에게 배우라고 하면 안 되나요?</summary><p>직원과 함께 들으셔도 됩니다. 다만 무엇을 줄일지는 대표님이 정해야 합니다. 되는 일을 대표님이 알아야 제대로 시킬 수 있습니다.</p></details>
+    <details><summary>그냥 만들어 달라고 하면 안 되나요?</summary><p>만든 것만 받으면 일이 조금만 바뀌어도 다시 맡겨야 합니다. 직접 고치실 수 있게 가르치는 쪽이 오래갑니다.</p></details>
     <details><summary>회사 자료를 보여 드려야 하나요?</summary><p>아니요. 이름과 숫자를 바꾼 표로도 충분합니다.</p></details>
     <details><summary>시간과 인원은 어떻게 정하나요?</summary><p>상담에서 하시는 일과 인원을 듣고 함께 정합니다.</p></details>
   </div>
 </section>
 
 <section class="start" id="start">
-  <h2>반복 업무 하나만<br>알려 주세요</h2>
+  <h2>돈이 새는 일<br>하나만 알려 주세요</h2>
   <ol>
-    <li><h3>귀찮은 일을 하나 고릅니다</h3><p>출퇴근, 급여, 정산, 매출 정리 무엇이든 좋습니다.</p></li>
-    <li><h3>무료 20분, 줄일 방법을 같이 봅니다</h3><p>되는 일인지부터 말씀드립니다. 숫자와 이름을 바꾼 표로도 충분합니다.</p></li>
-    <li><h3>직접 하실 수 있게 배웁니다</h3><p>컴퓨터를 잘 못해도 괜찮습니다. 어디를 누르는지부터 같이 봅니다.</p></li>
+    <li><h3>직원이 매주 하는 일을 하나 고릅니다</h3><p>출퇴근, 급여, 정산, 매출 정리 무엇이든 좋습니다.</p></li>
+    <li><h3>무료 20분, 줄일 방법을 같이 봅니다</h3><p>되는 일인지부터 말씀드립니다. 안 되면 20분에서 끝나고, 돈은 들지 않습니다.</p></li>
+    <li><h3>대표님이 직접 줄입니다</h3><p>AI를 처음 써도 괜찮습니다. 어디를 누르는지부터 같이 봅니다.</p></li>
   </ol>
-  <p class="say" style="max-width:none">이 페이지를 받은 대화창에 “반복 업무”라고 답장해 주세요</p>
+  <a class="say" href="https://open.kakao.com/o/sP8lOi2i" target="_blank" rel="noopener">카카오톡으로 “반복 업무”라고 보내기</a>
 </section>
 </main>
 <footer class="end"><span>100배속연구소 김태우, AI 자동화 강의</span><button id="still" type="button" aria-pressed="false">움직임 멈추기</button></footer>
@@ -416,11 +520,12 @@ if(!calm){const L=$('left');L.textContent='5시간';const t0=performance.now()+1
   const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round((300-270*e)/10)*10;
     L.textContent=span(m);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
 function span(m){const h=Math.floor(m/60),r=m%60;return (h?h+'시간':'')+(h&&r?' ':'')+(r?r+'분':'')}
-// 내 시간 계산
-const calc=()=>{const h=+$('h').value,m=h*54;$('o').textContent=h+'시간';$('w').textContent=span(m);
-  const y=Math.round(m*52/60);$('yr').textContent=y.toLocaleString('ko-KR')+'시간';$('d').textContent=Math.floor(m*52/60/8)+'일';
-  const s=.5+.5*h/20;$('y').style.transform=`translateY(${(1-s)*100}%) scaleY(${s})`;$('k').style.transform=`translateY(${(1-s)*100}%) scaleY(${s*.1})`};
-$('h').addEventListener('input',calc);calc();
+// 새는 돈 계산
+const won=v=>{const m=Math.round(v/1e4),e=Math.floor(m/1e4),k=m%1e4;return (e?e+'억 ':'')+(k||!e?k.toLocaleString('ko-KR')+'만 ':'')+'원'};
+const calc=()=>{const n=+$('n').value,h=+$('h').value,c=+$('c').value,H=n*h*52,all=H*c;
+  $('on').textContent=n+'명';$('oh').textContent=h+'시간';$('oc').textContent=c.toLocaleString('ko-KR')+'원';
+  $('now').textContent=$('stay').textContent=won(all);$('back').textContent=won(all*.9);$('mo').textContent=won(all*.9/12);$('d').textContent=Math.floor(H*.9/8).toLocaleString('ko-KR')+'일'};
+for(const i of['n','h','c'])$(i).addEventListener('input',calc);calc();
 // 보일 때만 재생한다
 let off=calm,wait=!calm;const hero=$('hero'),vs=[...document.querySelectorAll('video')],seen=new Set();
 const sync=()=>vs.forEach(v=>{if(!off&&seen.has(v)&&!(wait&&v===hero))v.play().catch(()=>{});else v.pause()});
