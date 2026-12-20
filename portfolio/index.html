@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>100배속연구소 김태우, AI 업무 자동화</title>
-<meta name="description" content="대표님과 직원의 반복 업무를 10분의 1까지 줄이는 자동화를 대신 만들어 드립니다. 우리 회사에서 한 해에 얼마가 새는지 계산해 보세요.">
+<title>100배속연구소, AI 업무 자동화</title>
+<meta name="description" content="혼자 다 하시는 반복 업무, AI가 대신하게 만들어 드립니다. 그 일이 1년에 얼마인지 계산해 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="100배속연구소">
-<meta property="og:title" content="복사 붙여넣기에 월급을 주고 계십니다">
-<meta property="og:description" content="우리 회사에서 한 해에 얼마가 새는지 계산해 보세요. 줄이는 일은 대신 만들어 드립니다.">
+<meta property="og:title" content="대표님, 시간 낭비하지 마세요">
+<meta property="og:description" content="혼자 다 하시는 반복 업무, AI가 대신하게 만들어 드립니다.">
 <meta property="og:image" content="https://taetaego.github.io/portfolio/media/og.jpg">
 <meta property="og:url" content="https://taetaego.github.io/portfolio/">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16191f">
+<meta name="theme-color" content="#0f172a">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2316191f' d='M0 0h32v8H0z'/%3E%3Cpath fill='%23ffc931' d='M0 10h32v22H0z'/%3E%3C/svg%3E">
 <link rel="preload" href="font/p800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/p500.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +20,7 @@
 @font-face{font-family:Pret;font-weight:500;src:url(font/p500.woff2) format("woff2");font-display:block}
 @font-face{font-family:Pret;font-weight:800;src:url(font/p800.woff2) format("woff2");font-display:block}
 /* 노란색은 돌려받은 시간에만 쓴다. 반복 업무는 검정이다. */
-:root{--ink:#16191f;--soft:#4c5462;--paper:#f0f4f7;--slot:#d5d9e1;--sun:#ffc931;--pad:40px;--in:max(var(--pad),calc(50% - 560px))}
+:root{--ink:#0f172a;--soft:#4c5462;--paper:#f0f4f7;--slot:#d5d9e1;--sun:#ffc931;--pad:40px;--in:max(var(--pad),calc(50% - 560px))}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:500 18px/1.65 Pret,system-ui,sans-serif;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:break-word}
@@ -39,23 +39,6 @@ a{color:inherit}
 .top nav a{display:flex;align-items:center;height:44px;text-decoration:none;font-size:17px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-/* 첫 화면: 노란 칸에 제목과 영상, 그 아래 지금과 맡긴 뒤를 견주는 막대 두 줄 */
-.day{width:min(100% - 2*var(--pad),1120px);margin:0 auto}
-.free{--fs:clamp(44px,5.9vw,74px);--vw:min(100% - 6.1*var(--fs) - 20px,570px);height:540px;overflow:hidden;background:var(--sun);padding:44px 0 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) var(--vw);align-items:center}
-.cmp{margin-top:28px;display:grid;gap:12px}
-.cmp .row{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;align-items:center;font-weight:800;font-size:20px}
-.cmp .row b{text-align:right;font-size:28px;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
-.cmp .bar{height:60px;position:relative;overflow:hidden;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 20px;white-space:nowrap}
-.cmp .got{background:var(--sun);color:var(--ink);padding-left:calc(10% + 20px)}
-.cmp .got::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(.1);transform-origin:0 50%}
-.cmp .ex{color:var(--soft);font-size:16px;padding-left:150px;max-width:none}
-.free h1{position:relative;z-index:1;font-size:var(--fs);white-space:nowrap;line-height:1.08;letter-spacing:-.05em}
-.free .sub{margin-top:26px;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:800}
-/* 첫 화면 영상: 노란 바탕이 칸 색과 같아 테두리 없이 이어진다. 큰 화면과 휴대폰이 서로 다른 영상을 쓴다 */
-.hero{width:100%;height:auto;aspect-ratio:16/15;margin:-44px 0 -36px;align-self:center;background:url(media/hero_pc.jpg) 0 0/100% 100%;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 98%,#0000),linear-gradient(#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 5%,#000 98%,#0000) intersect,linear-gradient(#000 88%,#0000)}
-.play .got::before{animation:shrink 1.25s cubic-bezier(.7,0,.15,1) 1s backwards}
-@keyframes shrink{from{transform:scaleX(1)}}
-
 section{padding:120px var(--in) 0}
 .lead{margin-top:20px;font-size:20px;color:var(--soft)}
 
@@ -68,15 +51,9 @@ input[type=range]::-webkit-slider-runnable-track{height:10px;background:var(--sl
 input[type=range]::-moz-range-track{height:10px;background:var(--slot)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:44px;margin-top:-17px;background:var(--ink);border:0;border-radius:0}
 input[type=range]::-moz-range-thumb{width:26px;height:44px;background:var(--ink);border:0;border-radius:0}
-.week{height:520px;position:relative;background:var(--slot)}
-.week .bar{position:absolute;left:0;right:0;top:0;height:100%;transform-origin:0 0;transition:transform .25s cubic-bezier(.2,.8,.2,1)}
-.week .y{background:var(--sun)}.week .k{background:var(--ink);height:150px}
-.week dl{position:absolute;left:32px;bottom:28px;right:32px;display:grid;gap:4px}
-.week dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:800;font-size:20px}
-.week dt,.week dd{white-space:nowrap}.week dd{margin:0;font-size:clamp(24px,2.9vw,40px);letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1.25}
 .go{background:var(--ink);color:#fff;padding:0 18px}.top .go:hover{text-decoration:none;background:#343a46}
 .go.big{margin-top:36px;display:inline-flex;align-items:center;justify-content:center;min-height:68px;padding:12px 32px;font-weight:800;font-size:22px;line-height:1.35;letter-spacing:-.02em;text-decoration:none}.go.big:hover{background:#343a46}
-.calc output{float:right}.calc .now{position:absolute;z-index:1;left:32px;right:32px;top:24px;color:#fff;max-width:none;font-weight:800;font-size:20px;line-height:1.3}.now b{display:block;margin-top:4px;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
+.calc output{float:right}.now b{display:block;margin-top:4px;font-size:clamp(40px,5vw,68px);letter-spacing:-.04em;line-height:1.15;font-variant-numeric:tabular-nums;white-space:nowrap}
 .abacus{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:64px;align-items:center}.abacus svg{display:block;width:100%;height:auto}.abacus p{margin-top:28px}.abacus .b{margin-top:20px;font-size:24px;line-height:1.5;letter-spacing:-.02em}
 .ways{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.ways li{background:var(--slot);padding:32px 30px 36px}.ways .sun{background:var(--sun)}.ways b{display:block;margin-top:40px;font-size:clamp(24px,3.1vw,44px);line-height:1.15;letter-spacing:-.04em;white-space:nowrap;font-variant-numeric:tabular-nums}.ways span{font-weight:800}.ways p{margin-top:20px}.ways h3{font-size:22px;letter-spacing:-.02em}
 .calc+.fine,.ways+.fine{margin-top:24px}.fine{margin-top:14px;font-size:16px;color:var(--soft)}
@@ -117,18 +94,9 @@ figcaption p{margin-top:6px;color:var(--soft)}
 .nums span{display:block;margin-top:4px;color:var(--soft)}
 /* 휴대폰 화면 두 장 */
 .phones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;background:#09090b;padding:24px}
-/* 앱 아이콘 */
-.wall{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:44px 28px}
-.wall img{width:88px;height:88px;background:none;margin-left:-6px}
-.wall b{display:block;margin-top:12px;font-weight:800;font-size:19px;line-height:1.35;letter-spacing:-.02em}
-.wall span{display:block;margin-top:4px;font-size:16px;line-height:1.5;color:var(--soft)}
 .apps{margin-top:24px;columns:2;column-gap:56px;list-style:none;padding:0}
 .apps li{break-inside:avoid;border-top:2px solid var(--ink);min-height:56px;display:flex;align-items:center;padding:10px 0;line-height:1.45}
 .sub3{margin-top:80px}
-/* 후기 */
-.talk{margin-top:24px;columns:3;column-gap:40px}
-.talk blockquote{break-inside:avoid}
-.talk blockquote p{font-size:19px}
 /* 강의 */
 .learn{margin-top:48px;border-bottom:2px solid var(--ink)}
 .learn div{border-top:2px solid var(--ink);padding:22px 0;display:grid;grid-template-columns:8em minmax(0,1fr) minmax(0,1.2fr);gap:8px 32px;align-items:baseline}
@@ -181,12 +149,9 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
   :root{--pad:20px}.day{width:100%}
   body{font-size:17px}
   .top{height:60px}.top nav{gap:18px}.top nav a{font-size:16px}.top nav a:not(:last-child):not(:first-child){display:none}
-  .cmp{margin-top:24px;padding:0 20px;gap:16px}.cmp .row{grid-template-columns:minmax(0,1fr) 128px;gap:6px 12px;font-size:18px}.cmp .row b{font-size:24px;line-height:1.2}.cmp .bar{grid-row:2;grid-column:1/-1;height:48px;padding:0 14px;font-size:16px}.cmp .got{padding-left:calc(10% + 12px)}.cmp .ex{padding-left:0;font-size:15px;line-height:1.5}
-  .free{--fs:clamp(33px,10.6vw,64px);grid-template-columns:minmax(0,1fr);height:auto;min-height:470px;padding:28px 20px 24px;align-content:space-between}.free>div{display:contents}.free .sub{order:2;margin-top:0;font-size:18px}.free .sub br{display:none}.hero{width:min(100% + 40px,270px);aspect-ratio:1;margin:-36px -20px 0;order:1;justify-self:center;background-image:url(media/hero_m.jpg);-webkit-mask:linear-gradient(#0000,#000 6%,#000 90%,#0000);mask:linear-gradient(#0000,#000 6%,#000 90%,#0000)}
   section{padding-top:88px}
   .lead{font-size:18px}
   .calc{grid-template-columns:minmax(0,1fr);gap:32px}.calc label{margin-top:28px}
-  .week{height:470px}.week dl{left:20px;right:20px;bottom:20px}.week dl div{font-size:clamp(14px,4.2vw,16px);gap:6px}.week dd{font-size:clamp(16px,5.4vw,26px)}
   .why{grid-template-columns:minmax(0,1fr);gap:36px}.why .nums{grid-template-columns:minmax(0,1fr)}.why .nums li{display:flex;align-items:baseline;justify-content:space-between;padding:14px 0}.why .b{font-size:19px}
   .works{gap:52px 0;margin-top:40px}.works figure,.works .wide,.works .w7,.works .w5{grid-column:span 12}
   .wide figcaption{grid-template-columns:minmax(0,1fr);gap:6px}
@@ -194,9 +159,8 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
   .reel{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:40px}
   .nums{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}.nums li{padding:14px 0 24px}.nums span{font-size:16px;line-height:1.45}
   .phones{gap:8px;padding:12px}
-  .wall{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px 12px;margin-top:36px}.wall img{width:72px;height:72px;margin:0 auto}.wall li{text-align:center}.wall b{font-size:16px;margin-top:8px}.wall span{display:none}.wall li:last-child{grid-column:2}
-  .apps{columns:1}.sub3{margin-top:60px}.talk{columns:1}
-  .learn div,.learn.q div{grid-template-columns:minmax(0,1fr)}.abacus,.ways{grid-template-columns:minmax(0,1fr)}.abacus{gap:36px}.abacus .b{font-size:20px}.ways{gap:12px;margin-top:40px}.ways li{padding:24px 20px 28px}.ways b{margin-top:16px;font-size:clamp(30px,10vw,44px)}.go.big{width:100%;font-size:19px;padding:12px 16px}.calc .now{left:20px;right:20px;font-size:17px}.now b{font-size:clamp(30px,10vw,52px)}.ask summary{font-size:19px}.ask p{padding-right:0}
+  .apps{columns:1}.sub3{margin-top:60px}
+  .learn div,.learn.q div{grid-template-columns:minmax(0,1fr)}.abacus,.ways{grid-template-columns:minmax(0,1fr)}.abacus{gap:36px}.abacus .b{font-size:20px}.ways{gap:12px;margin-top:40px}.ways li{padding:24px 20px 28px}.ways b{margin-top:16px;font-size:clamp(30px,10vw,44px)}.go.big{width:100%;font-size:19px;padding:12px 16px}.now b{font-size:clamp(30px,10vw,52px)}.ask summary{font-size:19px}.ask p{padding-right:0}
   .old{grid-template-columns:minmax(0,1fr);gap:40px;margin-top:40px}blockquote p{font-size:20px}
   .pass h2{left:20px;top:22px}.me{margin-top:20px;grid-template-columns:minmax(0,1fr);gap:28px}.me dl{grid-template-columns:minmax(0,1fr);gap:2px}.me dd{margin-bottom:14px}
   .start ol{grid-template-columns:minmax(0,1fr);gap:32px;margin-top:40px}
@@ -204,82 +168,221 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 }
 @media(max-width:480px){.top nav a:first-child{display:none}.top .who{font-size:18px}}
 @media(max-width:345px){.top .go{padding:0 12px;white-space:nowrap}.top .who{font-size:16px}.top{gap:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play .got::before{animation:none}.week .bar{transition:none}}
-/* 글꼴이 늦게 와도 첫 화면이 밀리지 않게 부제를 두 줄 높이로 고정 */
-@media(min-width:370px) and (max-width:480px){.free .sub{height:3em}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* ── 새 화면 ── */
+.top{position:absolute;z-index:5;left:0;right:0;top:var(--ck);color:#fff;transition:color .5s}.lit .top{color:var(--ink)}
+.top .go{background:#fff;color:var(--ink)}.top .go:hover{background:var(--slot)}.lit .top .go{background:var(--ink);color:#fff}
+/* 맨 위에 고정된 지금 시각: 천분의 일 초까지 흐른다. 글자마다 칸 폭을 정해 흔들리지 않는다 */
+:root{--ck:72px;--bg:#0f172a;--card:#1e293b}html{scroll-padding-top:var(--ck)}body{padding-top:var(--ck)}
+.clk{position:fixed;z-index:10;left:0;right:0;top:0;height:var(--ck);background:var(--bg);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:0 var(--in);font-weight:800;white-space:nowrap}
+.clk p{font-size:20px;line-height:1;letter-spacing:-.02em;margin:0;color:inherit}
+.clk .t{display:flex;font-size:52px;line-height:1}.clk .t i{font-style:normal;width:.64em;text-align:center}.clk .t .c{width:.3em}
+.clk s{position:absolute;left:0;bottom:0;width:100%;height:4px;background:#fff;transform:scaleX(0);transform-origin:0 50%}
+.still .clk .m,.still .clk s{visibility:hidden}
+/* 첫 화면: 할 일 종이 소용돌이가 실행 키 한 번에 시계처럼 줄을 선다 */
+.storm{position:relative;height:calc(100svh - var(--ck));min-height:520px;max-height:1300px;overflow:hidden;background:var(--bg);color:#fff;transition:background .6s .7s,color .4s .8s;padding:96px var(--in) 40px;display:grid;grid-template-rows:minmax(0,1fr) auto auto;isolation:isolate}
+.lit .storm{background:var(--sun);color:var(--ink)}
+.storm:before{content:'';position:absolute;inset:0 0 auto;height:150px;background:linear-gradient(var(--bg) 30%,#0f172a00);z-index:0;pointer-events:none;transition:opacity .4s}.lit .storm:before{background:linear-gradient(var(--sun) 30%,#ffc93100)}
+.storm canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.say2,.voice,.act{position:relative;z-index:1}.say2{display:grid;align-items:center}.say2>div{grid-area:1/1}
+.storm h1,.storm .h1{font-weight:800;font-size:min(9.2vw,132px,max(64px,32svh - 131px));line-height:1.04;letter-spacing:-.055em;white-space:nowrap;max-width:none}
+.storm .p{margin-top:26px;font-size:clamp(18px,1.9vw,26px);line-height:1.45;font-weight:800;letter-spacing:-.02em}
+.one{transition:opacity .3s,transform .9s cubic-bezier(.6,0,1,.5)}.two{opacity:0;transform:scale(.82);transform-origin:0 50%;visibility:hidden;transition:opacity .5s .95s,transform 1s cubic-bezier(.1,.8,.2,1) .95s,visibility 0s .95s}
+.one{transform-origin:0 50%}
+.lit .one{opacity:0;transform:scale(1.5);visibility:hidden;transition:opacity .35s .35s,transform .9s cubic-bezier(.6,0,1,.5),visibility 0s .9s}.lit .two{opacity:1;transform:none;visibility:visible}
+.voice{justify-self:start;display:flex;flex-direction:column;justify-content:center;gap:7px;padding:0 20px;background:var(--bg);color:#fff;text-decoration:none;font-size:20px;line-height:1.2;letter-spacing:-.02em}.voice q{font-weight:800;quotes:"“" "”"}.voice span{font-size:16px;font-weight:500;color:#cbd5e1;white-space:nowrap}.voice:hover{background:#334155}
+.act{display:flex;align-items:center;gap:16px}
+.key,.ask20{font:inherit;font-weight:800;font-size:22px;letter-spacing:-.02em;height:76px;display:flex;align-items:center;justify-content:center;text-decoration:none;border:0;border-radius:0;cursor:pointer;white-space:nowrap;line-height:1}
+.key{width:264px;background:#fff;color:var(--ink);box-shadow:inset 0 -10px 0 #aab2be;padding-bottom:10px;transition:box-shadow .12s,padding .12s}
+.key:active,.hit .key{box-shadow:inset 0 -2px 0 #aab2be;padding-bottom:2px}
+.ask20{padding:0 36px;color:#fff;background:var(--bg);border:3px solid currentColor;transition:color .4s,background .4s}.lit .ask20{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ask20:hover{background:#334155}.lit .ask20:hover{background:#334155}
+
+/* 하루 5시간 = 30분짜리 일 열 칸 */
+.ten{padding-top:96px}.ten .row{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;margin-top:14px}.ten .row+.hd{margin-top:36px}
+.ten .hd{display:flex;align-items:baseline;justify-content:space-between;gap:16px;font-weight:800;font-size:22px;max-width:none}.ten .hd b{font-size:clamp(34px,4.6vw,58px);letter-spacing:-.04em;line-height:1.1;white-space:nowrap}
+.ten .row span{height:92px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:17px;line-height:1.25;letter-spacing:-.03em}
+.ten .b2 span{position:relative;background:none;color:inherit;perspective:500px}.ten .b2 i{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-style:normal;backface-visibility:hidden;transition:transform .55s cubic-bezier(.3,0,.1,1);transition-delay:calc(var(--i)*110ms + .3s)}
+.ten .b2 i:first-child{background:var(--ink);color:#fff}.ten .b2 i+i{background:var(--sun);transform:rotateX(180deg)}
+.ten .in.b2 span:not(:first-child) i:first-child{transform:rotateX(-180deg)}.ten .in.b2 span:not(:first-child) i+i{transform:none}
+
+/* 숫자 여섯 개 */
+.dark{background:var(--bg);color:#fff;margin-top:120px;padding-top:104px;padding-bottom:104px}.dark .lead,.dark figcaption p{color:#b3bbc8}.dark .go.big{background:#fff;color:var(--ink)}
+.proof{list-style:none;padding:0;margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.proof li{grid-column:span 3;background:var(--card);height:372px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;position:relative}
+.proof .l{grid-column:span 7;height:500px}.proof .r{grid-column:span 5;height:500px}
+.proof .v{flex:1;min-height:0;margin-bottom:18px;position:relative}
+.proof b{display:block;font-size:44px;line-height:1;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}.proof .cap{font-size:17px;line-height:1.4;color:#b3bbc8;margin-top:8px;display:block}
+.tiles{display:grid;grid-template-columns:repeat(16,minmax(0,1fr));grid-template-rows:repeat(10,minmax(0,1fr));gap:4px;height:100%;aspect-ratio:16/10;max-width:100%;margin:0 auto}
+.tiles i{background:#fff;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4);opacity:0;transition:transform 1.1s cubic-bezier(.15,.8,.2,1),opacity .3s;transition-delay:calc(var(--i)*22ms)}.tiles img{width:100%;height:100%;object-fit:cover;background:none;transform:scale(1.16)}.tiles i.im{background:none}
+.in .tiles i{transform:none;opacity:1}
+.code{position:absolute;inset:-24px -24px 0;overflow:hidden;-webkit-mask:linear-gradient(#0000,#000 30%,#000 70%,#0000);mask:linear-gradient(#0000,#000 30%,#000 70%,#0000)}.code div{animation:up 7s linear infinite}.code u{display:block;height:8px;margin:0 0 10px 24px;background:#fff}
+@keyframes up{to{transform:translateY(-50%)}}
+.ph{height:100%;aspect-ratio:9/16;margin:0 auto;border:5px solid #fff;border-radius:20px;padding:20px 10px 10px;display:grid;grid-template-columns:repeat(3,1fr);align-content:center;gap:9px}.ph i{aspect-ratio:1;border-radius:26%;background:#fff;color:#000;font-style:normal;font-weight:800;font-size:15px;line-height:1;display:flex;align-items:center;justify-content:center;transform:scale(0);transition:transform .5s cubic-bezier(.2,1.6,.4,1);transition-delay:calc(var(--i)*130ms)}.in .ph i{transform:none}
+.xl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(8,minmax(0,1fr));gap:2px;height:100%;background:#39404d;border:2px solid #39404d}.xl i{background:var(--card);font-style:normal;font-size:13px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:#0000;transition:background .2s,color .2s;transition-delay:calc(var(--i)*110ms)}.in .xl i{background:#fff;color:#000}
+.st{display:flex;flex-direction:column;justify-content:center;gap:26px;height:100%}.st svg{display:block;width:100%;height:auto}.st .fill{clip-path:inset(0 100% 0 0);transition:clip-path 1.6s cubic-bezier(.3,0,.2,1) .2s}.in .st .fill{clip-path:inset(0)}
+.st div{display:grid;grid-template-columns:repeat(15,1fr);gap:4px}.st i{height:26px;background:#fff;transform:scaleY(0);transform-origin:50% 100%;transition:transform .3s;transition-delay:calc(var(--i)*70ms + 1s)}.in .st i{transform:none}
+#dots{position:absolute;inset:0;width:100%;height:100%}
+
+/* 계산기: 네모 하나가 일하는 하루 */
+.year{background:var(--slot)}.year .now{position:static;background:var(--ink);color:#fff;padding:24px 28px;max-width:none;font-weight:800;font-size:20px;line-height:1.3}
+#cal{display:grid;grid-template-columns:repeat(26,minmax(0,1fr));gap:3px;padding:24px 28px 8px}#cal i{aspect-ratio:1;background:#fff;transition:background .25s;transition-delay:calc(var(--d)*6ms)}#cal .k{background:var(--ink)}#cal .y{background:var(--sun)}
+.year .key3{display:flex;flex-wrap:wrap;gap:4px 20px;padding:0 28px 20px;font-size:16px;max-width:none}.key3 span{display:flex;align-items:center;gap:8px;white-space:nowrap}.key3 i{width:14px;height:14px;background:var(--c)}
+.year dl{margin:0;background:var(--sun);padding:20px 28px 22px;display:grid;gap:2px}.year dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;font-weight:800;font-size:19px}.year dt,.year dd{white-space:nowrap}.year dd{margin:0;font-size:clamp(22px,2.6vw,36px);letter-spacing:-.03em;line-height:1.3;font-variant-numeric:tabular-nums}
+
+/* 주판과 AI의 시합 */
+.duel{margin-top:56px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.duel figure{background:#fff;padding:24px;display:flex;flex-direction:column;gap:18px}.duel figure+figure{background:var(--sun)}
+.duel figcaption{margin:0;display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:22px;line-height:1.2}.duel .v{aspect-ratio:520/380}.duel svg{display:block;width:100%;height:100%}.duel .sum{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;max-width:none;font-size:18px;line-height:1.2}.duel .sum b,.duel figcaption b{font-variant-numeric:tabular-nums;white-space:nowrap}.duel .sum b{font-size:clamp(24px,3.2vw,40px);letter-spacing:-.03em}
+#aba path{transition:transform .13s cubic-bezier(.3,0,.2,1.4)}
+.rc{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(4,minmax(0,1fr));gap:8px;height:100%}.rc i{font-style:normal;background:#fff;display:flex;align-items:center;justify-content:center;font-size:clamp(12px,1.35vw,17px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums;transition:background .12s,color .12s}.rc.ok i{background:var(--ink);color:#fff}
+.late2{margin-top:40px;font-size:24px;line-height:1.5;letter-spacing:-.02em}
+
+/* 파일 이름 바꾸기: 선을 지나면 이름이 바뀐다 */
+.rn{background:#1c1c1c;color:#fff;font-variant-numeric:tabular-nums}.rn .bar{height:64px;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:16px;font-weight:800;line-height:1}.rn .bar span{height:36px;padding:0 14px;display:flex;align-items:center;background:#333}.rn .bar .or{background:#ee7150;color:#1c1c1c}.rn .bar b{margin-left:auto;white-space:nowrap}
+.rn .box{position:relative;height:432px;overflow:hidden;font-size:20px;font-weight:800}.rn .hf{position:absolute;left:0;right:0;height:216px;overflow:hidden}.rn .hf.a{top:0;background:#26221f}.rn .hf.z{top:216px;color:#a3a3a3}.rn .hf.z ul{margin-top:-216px}.rn ul{list-style:none;padding:0;animation:up 9.6s linear infinite}.rn li{height:48px;display:flex;align-items:center;gap:18px;padding:0 24px;line-height:1}.rn li i{width:44px;height:28px;flex:none;background:hsl(var(--h) 30% 45%)}
+.rn .ln{position:absolute;left:0;right:0;top:214px;height:4px;background:#ee7150}.rn .hf em{position:absolute;right:24px;font-style:normal;font-size:16px;color:#c9c9c9;line-height:1}.rn .a em{bottom:18px}.rn .z em{top:18px}
+
+/* 앱: 세 줄로 흐른다 */
+body{overflow-x:clip}.flow{margin:48px calc(50% - 50vw) 0;display:grid;gap:14px;overflow:hidden}.flow ul{list-style:none;padding:0;display:flex;width:max-content;animation:left var(--t) linear infinite}.flow ul.bk{animation-direction:reverse}.flow:hover ul{animation-play-state:paused}
+@keyframes left{to{transform:translateX(-50%)}}
+.flow li{flex:none;display:flex;align-items:center;gap:14px;background:#fff;height:100px;padding:0 26px 0 14px;margin-right:14px}.flow img{width:76px;height:76px;background:none}.flow b{display:block;font-size:20px;line-height:1.25;letter-spacing:-.02em;white-space:nowrap}.flow span{display:block;margin-top:4px;font-size:16px;line-height:1.3;color:var(--soft);white-space:nowrap}
+.flow .tx li{height:60px;background:var(--ink);color:#fff;font-weight:800;padding:0 24px;white-space:nowrap;line-height:1}
+.still .flow{overflow-x:auto}
+
+/* 막대는 보일 때 자란다 */
+.bars u,.cnt u{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0)*90ms)}.in u{transform:none}
+
+/* 엑셀 표 전체 */
+.sheet{margin-top:56px}.sheet .pic{position:relative;border:2px solid var(--ink);overflow:hidden;background:#fff}.sheet picture+picture{position:absolute;inset:0;animation:paste 7s linear infinite}.sheet img{background:#fff}
+@keyframes paste{0%,10%{clip-path:inset(0 0 94% 0)}55%,93%{clip-path:inset(0)}100%{clip-path:inset(0 0 94% 0)}}
+
+/* 후기 사진 */
+.best{margin-top:56px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:16px}.best>*{grid-column:1/span 7;background:#fff;display:flex;align-items:center}.best img{width:100%;background:none}.best>:nth-child(3){grid-column:8/span 5;grid-row:1/span 2;padding:0 12px}
+.chat{margin-top:16px;height:640px;overflow:hidden;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;background:var(--bg);padding:0 16px}.chat>div{animation:up var(--t) linear infinite;align-self:start}.chat>div>div{padding-bottom:14px;display:grid;gap:14px;justify-items:start}.chat>div:nth-child(2){animation-direction:reverse}.chat:hover>div{animation-play-state:paused}.chat img{width:var(--w);border-radius:10px;background:none}.chat>div>div:first-child{padding-top:14px}.chat>div>div+div{padding-top:14px}
+.still .chat{overflow-y:auto}
+
+/* 세 가지 길: 5년 동안 쌓이는 돈 */
+.ways li{display:flex;flex-direction:column}.ways b{margin-top:18px}.ch{height:250px;margin-top:22px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end;border-bottom:3px solid var(--ink)}.ch i{display:block;height:calc(var(--v)*1%);background:var(--ink);transform-origin:50% 100%}.ch+.yr{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:center;font-size:15px;margin-top:8px;line-height:1.2;max-width:none}.yr span{font-weight:500!important}
+.in .ch i{animation:grow 7s cubic-bezier(.2,.8,.2,1) infinite;animation-delay:calc(var(--i)*.35s)}@keyframes grow{0%{transform:scaleY(0)}9%,88%{transform:none}96%,100%{transform:scaleY(0)}}
+
+.pass{margin:0 calc(50% - 50vw)}.pass img{height:min(94svh,1000px);min-height:620px;object-fit:cover;object-position:50% 35%}.pass h2{left:max(var(--pad),calc(50vw - 560px));top:56px;font-size:clamp(40px,5.5vw,84px);line-height:1.08;text-shadow:0 2px 24px #0007}
+#refund{margin-top:120px;background:var(--sun);padding-top:104px;padding-bottom:104px}#refund .refund{display:block;border:0;padding:0}#refund h2{font-size:clamp(38px,7.2vw,104px);line-height:1.08}#refund .refund>div{margin-top:48px;max-width:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 48px}#refund p{margin:0;color:var(--ink)}#refund .b{grid-row:2;font-size:24px}
+.me h2{grid-column:1/-1}.me{margin-top:56px}
+/* 아래에 붙는 상담 띠 */
+.dock br{display:none}.dock{position:fixed;z-index:9;left:0;right:0;bottom:0;background:var(--bg);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:10px var(--in);font-weight:800;font-size:19px;line-height:1.3;transform:translateY(102%);visibility:hidden;transition:transform .35s,visibility 0s .35s}.dock.on{transform:none;visibility:visible;transition:transform .35s}.dock a{flex:none;height:56px;padding:0 28px;background:#fff;color:var(--ink);display:flex;align-items:center;text-decoration:none;line-height:1;white-space:nowrap}.dock a:hover{background:var(--slot)}
+.still *{animation-play-state:paused!important}
+
+@media(max-width:860px){
+  :root{--ck:56px}.clk{gap:10px;padding:0 20px}.clk p{font-size:clamp(14px,4vw,17px);line-height:1.2;white-space:normal;width:6.2em}.clk .t{font-size:min(9vw,42px)}
+  .storm{padding:76px 20px 20px;max-height:820px;min-height:520px}.storm h1,.storm .h1{font-size:min(16vw,15svh)}.storm .p{margin-top:18px}.act{gap:10px}.key,.ask20{height:64px;font-size:19px;padding-left:0;padding-right:0}.key{width:auto;flex:1.25;font-size:18px}.ask20{flex:1;font-size:18px}.voice{justify-self:stretch;gap:4px;margin-bottom:10px;padding:12px 14px;font-size:min(4.5vw,18px)}.voice span{font-size:14px;line-height:1.3}
+  .ten{padding-top:72px}.ten .row{grid-template-columns:repeat(5,minmax(0,1fr));gap:5px}.ten .row span{height:60px;font-size:clamp(13px,4vw,16px)}.ten .hd{font-size:18px}
+  .dark{margin-top:88px;padding-top:80px;padding-bottom:80px}.proof{margin-top:36px;gap:8px}.proof li{grid-column:span 6;height:290px;padding:16px}.proof .l,.proof .r,.proof .w{grid-column:span 12;height:350px}.proof .w{height:330px}.proof b{font-size:34px}.proof .cap{font-size:16px}.code{inset:-16px -16px 0}.tiles{gap:2px;height:auto;width:100%}
+  .year .now,.year dl{padding-left:18px;padding-right:18px}#cal{padding:18px 18px 8px;gap:2px}.year .key3{padding:0 18px 16px;font-size:15px;gap:4px 14px}.year dl div{font-size:clamp(14px,4.2vw,17px)}.year dd{font-size:clamp(18px,5.6vw,28px)}
+  .duel{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:36px}.duel figure{padding:16px;gap:14px}.rc{gap:5px}.rc i{font-size:14px}.late2{font-size:20px}
+  .rn .bar{padding:0 12px;gap:6px;font-size:15px}.rn .bar span{padding:0 9px}.rn .box{height:336px;font-size:17px}.rn .hf{height:168px}.rn .hf.z{top:168px}.rn .hf.z ul{margin-top:-168px}.rn .ln{top:166px}.rn li{padding:0 14px;gap:12px}.rn .hf em{right:14px;font-size:15px}
+  .flow{gap:10px;margin-top:32px}.flow li{height:78px;gap:10px;padding:0 18px 0 10px;margin-right:10px}.flow img{width:58px;height:58px}.flow b{font-size:18px}.flow span{font-size:15px}.flow .tx li{height:52px;padding:0 18px}
+  .pass img{height:auto;min-height:0}.pass h2{top:28px;font-size:min(9.4vw,56px)}#refund{margin-top:80px;padding-top:72px;padding-bottom:72px}#refund .refund>div{grid-template-columns:minmax(0,1fr);margin-top:28px}#refund .b{grid-row:auto;font-size:20px}
+  .sheet{margin-top:36px}.best{gap:10px;margin-top:36px}.best>:nth-child(n){grid-column:1/-1;grid-row:auto;padding:0}.chat{grid-template-columns:minmax(0,1fr);height:520px;margin-top:10px;padding:0 12px}.chat>div:nth-child(2),.chat>div:nth-child(3){display:none}
+  .ch{height:170px;margin-top:16px}.ways b{margin-top:14px}.me{margin-top:40px}
+  .dock br{display:inline}.dock{padding:8px 12px 8px 20px;font-size:16px;gap:12px}.dock a{height:52px;padding:0 16px}
+}
+@media(max-width:345px){.rc i{font-size:12px;letter-spacing:-.04em}.dock{font-size:15px}.dock a{padding:0 12px}.clk p{font-size:13px;width:7.2em}.clk .t{font-size:8.6vw}.key,.ask20{font-size:16px}}
+@media(min-width:861px){.mob{display:none}.storm{grid-template:minmax(0,1fr) 76px/auto 1fr;column-gap:16px}.say2{grid-column:1/-1}.act{grid-area:2/1}.voice{grid-area:2/2}}
+@media(min-width:861px) and (max-width:980px){.key{width:216px;font-size:20px}.ask20{padding:0 18px;font-size:20px}.voice{padding:0 14px;font-size:18px}}
+@media(prefers-reduced-motion:reduce){.ten i,.tiles i,.ph i,.xl i,.st *,.bars u,.cnt u,.one,.two,#cal i{transition:none!important}.code div,.rn ul,.flow ul,.chat>div,.sheet picture+picture,.in .ch i{animation:none!important}}
+#path .s rect{fill:#fff;transition:fill .15s}#path .s text{fill:#0f172a;transition:fill .15s}#path .bad rect{fill:#0f172a}#path .bad text{fill:#fff}#path .hot rect{fill:#0f172a}#path .hot text{fill:#fff}#path .bad.hot rect{fill:#d23b2f}
+.storm .one .p{text-shadow:0 0 4px var(--bg),0 0 18px var(--bg)}
 </style>
 </head>
-<body class="play">
+<body>
+<div class="clk" id="clk"><p>대표님의 시간은 지금도 갑니다</p><div class="t" aria-hidden="true"></div><s aria-hidden="true"></s></div>
 <header class="top">
-  <a class="who" href="#top">100배속연구소 김태우</a>
+  <a class="who" href="#top">100배속연구소</a>
   <nav aria-label="바로 가기"><a href="#made">만든 것</a><a href="#apps">앱</a><a href="#talk">후기</a><a href="#learn">맡길 일</a><a class="go" href="#start">무료 20분 상담</a></nav>
 </header>
 
 <main id="top">
-<div class="day">
-    <div class="free">
-      <div><h1>복사 붙여넣기에<br>월급을 주고<br>계십니다</h1><p class="sub">그 일을 AI로 10분의 1까지 줄이세요. <br>대표님 대신 만들어 드립니다.</p></div>
-      <video class="hero" id="hero" width="1280" height="1200" muted loop playsinline preload="auto" aria-label="실행 키를 누르자 높이 쌓인 서류가 흩어져 시계가 되고, 밤 9시에서 6시로 되감긴 뒤 얇은 한 묶음으로 정리되는 장면. 키의 글자는 완료로 바뀐다"><source src="media/hero_m.mp4" type="video/mp4" media="(max-width:860px)"><source src="media/hero_pc.mp4" type="video/mp4"></video>
-    </div>
-  <div class="cmp">
-    <div class="row"><span>지금</span><div class="bar">옮겨 적고, 붙여넣고, 다시 더하기</div><b>5시간</b></div>
-    <div class="row"><span>AI에 맡긴 뒤</span><div class="bar got">4시간 30분을 돌려받습니다</div><b id="left">30분</b></div>
-    <p class="ex">하루 5시간 쓰던 반복 업무를 예로 들었습니다. 10분의 1은 목표입니다.</p>
+<div class="storm">
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="say2">
+    <div class="one"><h1>대표님,<br>시간 낭비하지<br>마세요</h1><p class="p">혼자 다 하시는 반복 업무,<br>AI가 대신하게 만들어 드립니다.</p></div>
+    <div class="two"><p class="h1">하루 5시간을<br>30분으로<br>줄입니다</p><p class="p">하루 5시간 쓰던 반복 업무를 예로 들었습니다.<br>10분의 1은 목표입니다.</p></div>
   </div>
+  <a class="voice" href="#talk"><q>정말 불을 처음본 인간이 된 기분입니다</q><span>자동화를 받아 쓴 동료</span></a>
+  <div class="act"><button class="key" id="run" type="button">30분으로 줄여 보기</button><a class="ask20" href="#start">무료 20분 상담</a></div>
 </div>
 
-<section aria-label="숫자로 보는 작업"><ul class="nums"><li><b>59개</b><span>만든 앱과 도구</span></li><li><b>20만 줄</b><span>만든 앱에 들어간 코드</span></li><li><b>9개</b><span>플레이스토어에 낸 앱</span></li><li><b>16건</b><span>엑셀로 자동화한 일</span></li><li><b>5.0점</b><span>크몽 고객 평가 15개의 평균</span></li><li><b>793만 회</b><span>운영하는 유튜브 누적 조회수</span></li></ul></section>
+<section class="ten" aria-label="하루 5시간이 30분으로 줄어드는 그림">
+  <p class="hd"><span>지금, 혼자 하시는 일</span><b>5시간</b></p>
+  <div class="row"><span>견적서</span><span>세금<br>계산서</span><span>입금<br>확인</span><span>송장</span><span>문의<br>답장</span><span>영수증</span><span>재고</span><span>일정</span><span>블로그</span><span>정산</span></div>
+  <p class="hd"><span>AI에 맡긴 뒤</span><b>30분</b></p>
+  <div class="row b2" data-in><span style="--i:0"><i>확인만</i></span><span style="--i:1"><i>세금<br>계산서</i><i>새 손님</i></span><span style="--i:2"><i>입금<br>확인</i><i>새 손님</i></span><span style="--i:3"><i>송장</i><i>새 상품</i></span><span style="--i:4"><i>문의<br>답장</i><i>새 상품</i></span><span style="--i:5"><i>영수증</i><i>단골<br>챙기기</i></span><span style="--i:6"><i>재고</i><i>단골<br>챙기기</i></span><span style="--i:7"><i>일정</i><i>가족</i></span><span style="--i:8"><i>블로그</i><i>가족</i></span><span style="--i:9"><i>정산</i><i>쉬기</i></span></div>
+  <p class="fine">한 칸이 30분입니다. 되찾은 4시간 30분은 대표님이 쓰고 싶은 데 쓰세요.</p>
+</section>
+
+<section class="dark" id="proof">
+  <h2>귀찮은 일은<br>전부 만들어 없앴습니다</h2>
+  <ul class="proof">
+    <li class="l" data-in><div class="v"><div class="tiles" id="tiles"></div></div><div><b>59개</b><span class="cap">만든 앱과 도구</span></div></li>
+    <li class="r"><div class="v"><canvas id="dots" aria-hidden="true"></canvas></div><div><b>793만 회</b><span class="cap">운영하는 유튜브 누적 조회수, 점 하나가 1,000회</span></div></li>
+    <li class="w" data-in><div class="v"><div class="xl"><i style="--i:0">출퇴근 기록</i><i style="--i:1">주휴수당</i><i style="--i:2">급여명세서</i><i style="--i:3">중복 지급</i><i style="--i:4">작가 정산</i><i style="--i:5">시트 합치기</i><i style="--i:6">서비스 정산</i><i style="--i:7">자료 뽑기</i><i style="--i:8">월별 정산</i><i style="--i:9">가계부</i><i style="--i:10">북카페 매출</i><i style="--i:11">예약 분석</i><i style="--i:12">모임 명단</i><i style="--i:13">현금출납장</i><i style="--i:14">하루 보고서</i><i style="--i:15">독서 기록</i></div></div><div><b>16건</b><span class="cap">엑셀로 자동화한 일</span></div></li>
+    <li><div class="v"><div class="code"><div id="code"></div></div></div><div><b id="lines">20만 줄</b><span class="cap">종이로 뽑으면 4,000장 되는 코드</span></div></li>
+    <li data-in><div class="v"><div class="ph"><i style="--i:0">1</i><i style="--i:1">2</i><i style="--i:2">3</i><i style="--i:3">4</i><i style="--i:4">5</i><i style="--i:5">6</i><i style="--i:6">7</i><i style="--i:7">8</i><i style="--i:8">9</i></div></div><div><b>9개</b><span class="cap">플레이스토어에 낸 앱</span></div></li>
+    <li class="w" data-in><div class="v"><div class="st"><svg viewBox="0 0 250 46" width="250" height="46" aria-hidden="true"><defs><path id="s" d="M23 1l6.8 14.4 15.7 2-11.5 10.9 2.9 15.6L23 36.300 9.100 43.900 12 28.300.5 17.400l15.700-2z"/></defs><g fill="#3a414e"><use href="#s"/><use href="#s" x="51"/><use href="#s" x="102"/><use href="#s" x="153"/><use href="#s" x="204"/></g><g fill="#fff" class="fill"><use href="#s"/><use href="#s" x="51"/><use href="#s" x="102"/><use href="#s" x="153"/><use href="#s" x="204"/></g></svg><div><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i><i style="--i:5"></i><i style="--i:6"></i><i style="--i:7"></i><i style="--i:8"></i><i style="--i:9"></i><i style="--i:10"></i><i style="--i:11"></i><i style="--i:12"></i><i style="--i:13"></i><i style="--i:14"></i></div></div></div><div><b>5.0점</b><span class="cap">크몽 고객 평가 15개의 평균</span></div></li>
+  </ul>
+</section>
 
 <section id="time"><div class="calc">
   <div>
-    <h2>우리 회사에서는<br>얼마가 샐까요?</h2>
-    <label for="n">반복 업무를 하는 직원 <output id="on">3명</output></label>
-    <input type="range" id="n" min="1" max="30" value="3">
-    <label for="h">한 사람이 한 주에 쓰는 시간 <output id="oh">5시간</output></label>
-    <input type="range" id="h" min="1" max="20" value="5">
-    <label for="c">한 시간 인건비 <output id="oc">20,000원</output></label>
-    <input type="range" id="c" min="11000" max="60000" step="1000" value="20000">
+    <h2>혼자 하시는 일이<br>1년에 얼마일까요?</h2>
+    <label for="n">일하는 사람, 대표님 포함 <output id="on">1명</output></label>
+    <input type="range" id="n" min="1" max="20" value="1">
+    <label for="h">한 사람이 한 주에 반복하는 시간 <output id="oh">10시간</output></label>
+    <input type="range" id="h" min="1" max="40" value="10">
+    <label for="c">대표님 한 시간의 값 <output id="oc">30,000원</output></label>
+    <input type="range" id="c" min="11000" max="200000" step="1000" value="30000">
   </div>
-  <div>
-    <div class="week"><div class="bar y" id="y"></div><div class="bar k" id="k"></div>
-      <p class="now"><span>지금 한 해에 나가는 돈</span><b id="now">1,560만 원</b></p>
-      <dl><div><dt>해마다 돌려받는 돈</dt><dd id="back">1,404만 원</dd></div><div><dt>해마다 돌려받는 날</dt><dd id="d">87일</dd></div><div><dt>한 달 미루면 놓치는 돈</dt><dd id="mo">117만 원</dd></div></dl></div>
+  <div class="year">
+    <p class="now"><span>반복 업무에 묻히는 1년 치 시간 값</span><b id="now">1,560만 원</b></p>
+    <div id="cal" role="img" aria-label="1년 일하는 날 260일 가운데 반복 업무에 쓰는 날과 돌려받는 날"></div>
+    <p class="key3"><span><i style="--c:#0f172a"></i>남는 반복 업무</span><span><i style="--c:#ffc931"></i>돌려받는 날</span><span><i style="--c:#fff"></i>다른 일</span></p>
+    <dl><div><dt>해마다 돌려받는 시간 값</dt><dd id="back">1,404만 원</dd></div><div><dt>해마다 돌려받는 날</dt><dd id="d">58일</dd></div><div><dt>한 달 미루면 놓치는 값</dt><dd id="mo">117만 원</dd></div></dl>
   </div>
-</div><p class="fine">직원 수, 시간, 인건비는 예시이니 우리 회사 숫자로 바꿔 보세요. 한 해는 52주, 하루는 8시간으로 셌고 반복 업무가 10분의 1로 줄었을 때의 계산입니다.</p>
-<p><a class="go big" href="#start">이 돈부터 막기, 무료 20분 상담</a></p></section>
+</div><p class="fine">네모 하나가 한 사람의 일하는 하루입니다(1년 260일). 시간과 값은 예시이니 대표님 숫자로 바꿔 보세요. 1년은 52주, 하루는 8시간으로 셌고 반복 업무가 10분의 1로 줄었을 때의 계산입니다.</p>
+<p><a class="go big" href="#start">이 시간부터 되찾기, 무료 20분 상담</a></p></section>
 
-<section id="late"><div class="abacus">
-  <div>
-    <h2>계산기를 옆에 두고<br>주판을 튕기는 회사</h2>
-    <p>그런 회사를 보면 어떤 생각이 드세요? 답답하실 겁니다. 왜 아직도 저러고 있나 싶으실 겁니다.</p>
-    <p class="b">AI를 옆에 두고 손으로 옮겨 적는 회사도<br>그렇게 보입니다.</p>
+<section id="late">
+  <h2>주판으로 20장,<br>AI로 20장</h2>
+  <p class="lead">영수증 20장을 똑같이 맡겨 봤습니다. 어느 쪽이 먼저 끝나는지 보세요.</p>
+  <div class="duel" id="duel">
+    <figure><figcaption><span>주판</span><b id="an">0장</b></figcaption><div class="v"><svg id="aba" width="520" height="380" viewBox="0 0 520 380" role="img" aria-label="영수증을 한 장씩 더하는 주판"></svg></div><p class="sum"><span>더한 값</span><b id="asum">0원</b></p></figure>
+    <figure><figcaption><span>AI</span><b id="cn">0장</b></figcaption><div class="v"><div class="rc" id="rc"></div></div><p class="sum"><span>더한 값</span><b id="csum">0원</b></p></figure>
   </div>
-  <svg width="520" height="380" viewBox="0 0 520 380" role="img" aria-label="알이 가득한 주판"><path fill="#d5d9e1" d="M0 0h520v380H0z"/><path fill="none" stroke="#16191f" stroke-width="16" d="M36 36h448v308H36z"/><path fill="#16191f" d="M36 128h448v12H36z"/><path stroke="#4c5462" stroke-width="5" d="M85 44v292"/><path fill="#16191f" d="M60 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 290l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M60 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M143.5 44v292"/><path fill="#16191f" d="M118.5 64l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M118.5 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M202 44v292"/><path fill="#16191f" d="M177 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M177 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M260.5 44v292"/><path fill="#16191f" d="M235.5 64l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 290l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M235.5 318l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M319 44v292"/><path fill="#16191f" d="M294 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M294 242l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M377.5 44v292"/><path fill="#16191f" d="M352.5 64l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 186l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 214l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M352.5 242l13 -12h24l13 12l-13 12h-24z"/><path stroke="#4c5462" stroke-width="5" d="M436 44v292"/><path fill="#16191f" d="M411 106l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 158l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 262l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 290l13 -12h24l13 12l-13 12h-24z"/><path fill="#16191f" d="M411 318l13 -12h24l13 12l-13 12h-24z"/></svg>
-  </div>
+  <p class="b late2">AI를 두고 손으로 옮겨 적는 일도<br>이 주판과 같습니다.</p>
   <dl class="learn q">
-    <div><dt>그 일을 아는 직원이 내일 그만두면</dt><dd>누가 이어받나요? 새로 온 사람은 처음부터 다시 배웁니다. 가르치는 동안에는 두 사람 월급이 나갑니다.</dd></div>
-    <div><dt>숫자 하나를 잘못 옮기면</dt><dd>누가 찾아내나요? 급여도 정산도 처음부터 다시 맞춥니다. 거래처가 먼저 찾으면 사과까지 해야 합니다.</dd></div>
-    <div><dt>이번 달 매출이 지금 궁금하면</dt><dd>언제 볼 수 있나요? 직원이 표를 다 만들 때까지 대표님은 감으로 결정합니다.</dd></div>
-    <div><dt>경쟁 회사가 먼저 시작하면</dt><dd>같은 일을 더 적은 돈으로 합니다. 값을 내리든 광고를 더 하든, 남는 돈은 그쪽에 있습니다.</dd></div>
+    <div><dt>대표님이 하루 아프면</dt><dd>누가 대신하나요? 혼자 하는 사업은 대표님이 쉬는 날 같이 쉽니다.</dd></div>
+    <div><dt>숫자 하나를 잘못 옮기면</dt><dd>누가 찾아내나요? 정산을 처음부터 다시 맞춥니다. 거래처가 먼저 찾으면 사과까지 해야 합니다.</dd></div>
+    <div><dt>이번 달 매출이 지금 궁금하면</dt><dd>언제 볼 수 있나요? 표를 다 만들 때까지 감으로 결정합니다.</dd></div>
+    <div><dt>옆 가게가 먼저 시작하면</dt><dd>대표님이 견적서를 쓰는 동안 그쪽은 손님을 만납니다.</dd></div>
   </dl>
 </section>
 
 <section id="why"><div class="why">
   <div>
-    <h2>마우스가 헤매도<br>월급은 나갑니다</h2>
-    <p>직원이 마우스로 화면을 오가다 보면 잘못 누릅니다. 그러면 처음부터 다시 합니다. 제대로 눌러도 버튼을 찾고 맞추는 데 집중력을 씁니다.</p>
+    <h2>마우스가 헤매는 만큼<br>대표님 시간이 나갑니다</h2>
+    <p>표 하나 옮기려고 화면을 오가다 보면 잘못 누릅니다. 그러면 처음부터 다시 합니다. 제대로 눌러도 버튼을 찾고 맞추는 데 집중력을 씁니다.</p>
     <p>AI가 없던 때부터 10년 동안 이런 낭비를 찾아 줄였습니다. 좋다는 프로그램은 어림잡아 300만 원어치를 사서 써 봤고, 없는 것은 만들었습니다.</p>
-    <p class="b">직원의 집중력을 돈 버는 일로 돌려놓으세요.</p>
+    <p class="b">대표님의 집중력을 돈 버는 일로 돌려놓으세요.</p>
   </div>
-  <figure><svg width="560" height="440" viewBox="0 0 560 440" role="img" aria-label="표 하나를 옮기려고 마우스가 일곱 군데를 오가는 길. 중간에 한 번 잘못 눌러 되돌린다"><path fill="#d5d9e1" d="M0 0h560v440H0z"/><path d="M105 68C200 -10 330 130 455 58C430 150 250 90 115 212C150 310 260 310 325 218C390 130 530 190 462 292C440 360 380 300 285 372C220 440 160 320 80 372" fill="none" stroke="#16191f" stroke-width="5" stroke-linecap="round"/><g font-size="27" font-weight="800" text-anchor="middle" letter-spacing="-.6"><rect x="30" y="39" width="150" height="58" fill="#fff"/><text x="105" y="68" dy=".35em" fill="#16191f">파일 열기</text><rect x="400" y="29" width="110" height="58" fill="#fff"/><text x="455" y="58" dy=".35em" fill="#16191f">복사</text><rect x="40" y="183" width="150" height="58" fill="#fff"/><text x="115" y="212" dy=".35em" fill="#16191f">창 바꾸기</text><rect x="250" y="189" width="150" height="58" fill="#16191f"/><text x="325" y="218" dy=".35em" fill="#fff">잘못 누름</text><rect x="392" y="263" width="140" height="58" fill="#fff"/><text x="462" y="292" dy=".35em" fill="#16191f">되돌리기</text><rect x="210" y="343" width="150" height="58" fill="#fff"/><text x="285" y="372" dy=".35em" fill="#16191f">붙여넣기</text><rect x="28" y="343" width="104" height="58" fill="#fff"/><text x="80" y="372" dy=".35em" fill="#16191f">저장</text></g></svg><figcaption><p style="margin-top:0">표 하나를 옮길 때 마우스가 다니는 길</p></figcaption></figure>
-  <div style="grid-column:1/-1"><ul class="nums"><li><b>5분</b><span>한 사람이 하루에 흘리면</span></li><li><b>20시간</b><span>그 사람의 1년</span></li><li><b>200시간</b><span>직원 10명의 1년</span></li></ul>
+  <figure><svg id="path" width="560" height="440" viewBox="0 0 560 440" role="img" aria-label="표 하나를 옮기려고 마우스가 일곱 군데를 오가는 길. 중간에 한 번 잘못 눌러 되돌린다"><path fill="#d5d9e1" d="M0 0h560v440H0z"/><path id="way" d="M105 68C200 -10 330 130 455 58C430 150 250 90 115 212C150 310 260 310 325 218C390 130 530 190 462 292C440 360 380 300 285 372C220 440 160 320 80 372" fill="none" stroke="#0f172a" stroke-width="7" stroke-linecap="round"/><g font-size="27" font-weight="800" text-anchor="middle" letter-spacing="-.6"><g class="s"><rect x="30" y="39" width="150" height="58"/><text x="105" y="68" dy=".35em">파일 열기</text></g><g class="s"><rect x="400" y="29" width="110" height="58"/><text x="455" y="58" dy=".35em">복사</text></g><g class="s"><rect x="40" y="183" width="150" height="58"/><text x="115" y="212" dy=".35em">창 바꾸기</text></g><g class="s bad"><rect x="250" y="189" width="150" height="58"/><text x="325" y="218" dy=".35em">잘못 누름</text></g><g class="s"><rect x="392" y="263" width="140" height="58"/><text x="462" y="292" dy=".35em">되돌리기</text></g><g class="s"><rect x="210" y="343" width="150" height="58"/><text x="285" y="372" dy=".35em">붙여넣기</text></g><g class="s"><rect x="28" y="343" width="104" height="58"/><text x="80" y="372" dy=".35em">저장</text></g></g><path id="cur" transform="translate(131 76)" fill="#0f172a" stroke="#fff" stroke-width="3" d="M0 0v38l10-9 7 16 8-4-7-15h13z"/></svg><figcaption><p style="margin-top:0">표 하나를 옮길 때 마우스가 다니는 길</p></figcaption></figure>
+  <div style="grid-column:1/-1"><ul class="nums"><li><b>5분</b><span>하루에 이렇게 흘리면</span></li><li><b>20시간</b><span>1년이면</span></li><li><b>100시간</b><span>5년이면</span></li></ul>
   <p class="fine">1년에 250일 일한다고 보고 어림한 값입니다. 100배속연구소는 100배속을 목표로 연구하고, 업무 시간을 10분의 1까지 줄이는 것을 첫 목표로 잡습니다. 얼마나 줄지는 하시는 일에 따라 다릅니다.</p></div>
 </div></section>
 
 <section id="ship">
   <h2>반나절 걸리던 보고서를<br>10분에 냈습니다</h2>
   <p class="lead">배에서 항해사로 일할 때, 달마다 회사에 보내는 항해 보고서가 있었습니다. 항로 숫자만 넣으면 나머지는 엑셀이 계산하게 했습니다.</p>
-  <ul class="bars">
+  <ul class="bars" data-in>
     <li><span>손으로 계산할 때</span><i><u style="width:100%;background:var(--slot)"></u></i><b>4시간 넘게</b></li>
     <li><span>만드는 데 딱 한 번</span><i><u style="width:50%;background:#8d97a6"></u></i><b>2시간</b></li>
     <li><span>그 뒤로 달마다</span><i><u style="width:4.2%"></u></i><b>10분</b></li>
@@ -295,16 +398,16 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section id="wall">
   <h2>대표님이 게을러서<br>못 하신 게 아닙니다</h2>
-  <p class="lead">AI가 좋다는 말은 많아도, 우리 회사 어디에 쓰는지 알려 주는 사람이 없었습니다.</p>
+  <p class="lead">AI가 좋다는 말은 많아도, 내 일 어디에 쓰는지 알려 주는 사람이 없었습니다.</p>
   <dl class="learn">
-    <div><dt>뭘 시킬지 모름</dt><dd>결제는 했는데 검색만 하다 말았다</dd><dd>일하시는 모습을 보고 돈이 가장 많이 새는 일부터 짚어 드립니다</dd></div>
-    <div><dt>배울 시간이 없음</dt><dd>대표는 하루가 전화와 결정으로 끝난다</dd><dd>배우지 않으셔도 됩니다. 제가 만들어 드립니다</dd></div>
+    <div><dt>뭘 시킬지 모름</dt><dd>결제는 했는데 검색만 하다 말았다</dd><dd>일하시는 모습을 보고 시간이 가장 많이 새는 일부터 알려 드립니다</dd></div>
+    <div><dt>배울 시간이 없음</dt><dd>혼자 하면 하루가 주문과 전화로 끝난다</dd><dd>배우지 않으셔도 됩니다. 제가 만들어 드립니다</dd></div>
     <div><dt>컴퓨터가 어려움</dt><dd>코딩은 젊은 사람이나 하는 줄 알았다</dd><dd>코드를 볼 일이 없습니다. 쓰는 법만 익히시면 됩니다</dd></div>
-    <div><dt>물어보기 민망함</dt><dd>직원 앞에서 모른다고 하기 어렵다</dd><dd>상담에서 편하게 물어보세요. 처음부터 쉬운 말로 설명합니다</dd></div>
+    <div><dt>물어보기 민망함</dt><dd>이제 와서 모른다고 하기 어렵다</dd><dd>상담에서 편하게 물어보세요. 처음부터 쉬운 말로 설명합니다</dd></div>
   </dl>
 </section>
 
-<section id="made">
+<section id="made" class="dark">
   <h2>전부 AI에게<br>말로 시켜 만들었습니다</h2>
   <p class="lead">코드는 AI가 쓰고, 저는 무엇이 필요한지 말하고 확인했습니다. 화면 속 이름과 연락처는 예시입니다.</p>
   <div class="works">
@@ -316,8 +419,8 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
       <figcaption><h3>AI 도구를 모은 작업실</h3><p>그림 만들기, 받아쓰기, 배경 지우기, 물체 지우기를 앱 하나에서 합니다.</p></figcaption></figure>
     <figure class="w7"><video src="media/translate.mp4" poster="media/translate.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="영어 안내문이 같은 자리에서 한국어로 바뀌는 장면"></video>
       <figcaption><h3>영어 안내문을 그 자리에서 한국어로</h3><p>화면에 보이는 글을 읽고, 줄과 칸은 그대로 둔 채 글자만 바꿉니다.</p></figcaption></figure>
-    <figure class="wide"><video src="media/rename.mp4" poster="media/rename.jpg" width="1280" height="800" muted loop playsinline preload="none" aria-label="파일 이름을 촬영 시각으로 한꺼번에 바꾸기 전 미리 보는 화면"></video>
-      <figcaption><h3>파일 이름 한꺼번에 바꾸기</h3><p>찍은 시각을 읽어 날짜 이름으로 바꿉니다. 바꾸기 전에 전부 미리 보고, 마음에 안 들면 되돌립니다.</p></figcaption></figure>
+    <figure class="wide"><div class="rn" id="rn" role="img" aria-label="옛 파일 이름이 가운데 선을 지나며 찍은 날짜와 시각 이름으로 바뀌는 화면"><div class="bar"><span class="or">이름 바꾸기</span><span>되돌리기</span><b id="rk">128개</b></div><div class="box"><div class="hf a"><ul id="ra"></ul><em>새 이름</em></div><div class="hf z"><ul id="rz"></ul><em>옛 이름</em></div><div class="ln"></div></div></div>
+      <figcaption><h3>파일 이름 한꺼번에 바꾸기</h3><p>찍은 시각을 읽어 날짜 이름으로 바꿉니다. 바꾸기 전에 전부 미리 보고, 마음에 안 들면 되돌립니다. 화면은 예시입니다.</p></figcaption></figure>
     <figure class="wide"><div class="phones"><img src="media/diet.jpg" width="780" height="1066" loading="lazy" alt="칼로리와 단백질을 막대로 보여 주는 식단 기록 화면"><img src="media/editlog.jpg" width="780" height="1066" loading="lazy" alt="영상 편집 단계마다 걸린 시간을 보여 주는 기록 화면"></div>
       <figcaption><h3>숫자를 적으면 그래프가 되는 기록판</h3><p>왼쪽은 식단, 오른쪽은 영상 편집 기록입니다. 매출, 재고, 근무 시간도 같은 방식으로 볼 수 있습니다.</p></figcaption></figure>
   </div>
@@ -325,47 +428,8 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section id="apps">
   <h2>필요할 때마다 하나씩,<br>59개가 됐습니다</h2>
-  <p class="lead">귀찮은 일이 생기면 사람을 더 쓰지 않고 앱으로 만들어 없앱니다. 컴퓨터 앱부터 보여 드립니다.</p>
-  <ul class="wall">
-    <li><img src="media/icons/aivisual.webp" width="176" height="176" loading="lazy" alt=""><b>AI 그림 작업실</b><span>그림을 만들고 화질을 키웁니다</span></li>
-    <li><img src="media/icons/localagent.webp" width="176" height="176" loading="lazy" alt=""><b>알아서 하는 비서</b><span>정해 둔 때에 일을 대신합니다</span></li>
-    <li><img src="media/icons/lens.webp" width="176" height="176" loading="lazy" alt=""><b>화면 번역</b><span>화면 속 글자를 읽고 옮깁니다</span></li>
-    <li><img src="media/icons/translate.webp" width="176" height="176" loading="lazy" alt=""><b>자막 번역</b><span>자막을 다른 언어로 옮깁니다</span></li>
-    <li><img src="media/icons/whisperingtravel.webp" width="176" height="176" loading="lazy" alt=""><b>자막 뽑기</b><span>영상의 말을 글로 바꿉니다</span></li>
-    <li><img src="media/icons/sub.webp" width="176" height="176" loading="lazy" alt=""><b>맞춤법 검사</b><span>자막의 틀린 글자를 찾습니다</span></li>
-    <li><img src="media/icons/outlier.webp" width="176" height="176" loading="lazy" alt=""><b>잘된 영상 찾기</b><span>구독자보다 많이 본 영상을 엑셀로 줍니다</span></li>
-    <li><img src="media/icons/breakdown.webp" width="176" height="176" loading="lazy" alt=""><b>영상 한 장 정리</b><span>자막과 장면을 한 장에 모읍니다</span></li>
-    <li><img src="media/icons/youtube.webp" width="176" height="176" loading="lazy" alt=""><b>제목과 목차</b><span>유튜브 제목과 시간표를 만듭니다</span></li>
-    <li><img src="media/icons/stockvideo.webp" width="176" height="176" loading="lazy" alt=""><b>주식 영상</b><span>화면 녹화로 영상과 문구를 만듭니다</span></li>
-    <li><img src="media/icons/timeshift.webp" width="176" height="176" loading="lazy" alt=""><b>파일 이름 정리</b><span>찍은 시각으로 이름을 바꿉니다</span></li>
-    <li><img src="media/icons/folder.webp" width="176" height="176" loading="lazy" alt=""><b>폴더 바로 가기</b><span>단축키로 폴더를 엽니다</span></li>
-    <li><img src="media/icons/shelf.webp" width="176" height="176" loading="lazy" alt=""><b>파일 선반</b><span>옮기던 파일을 잠깐 올려 둡니다</span></li>
-    <li><img src="media/icons/screenshot.webp" width="176" height="176" loading="lazy" alt=""><b>화면 캡처</b><span>오픈소스를 제 일에 맞게 고쳤습니다</span></li>
-    <li><img src="media/icons/openasset.webp" width="176" height="176" loading="lazy" alt=""><b>오픈소스 관리</b><span>받아 둔 도구를 새 판으로 바꿉니다</span></li>
-    <li><img src="media/icons/shortsfix.webp" width="176" height="176" loading="lazy" alt=""><b>영상 고치기</b><span>잡음, 음량, 선명도를 손봅니다</span></li>
-    <li><img src="media/icons/mediavs.webp" width="176" height="176" loading="lazy" alt=""><b>화질 비교</b><span>영상 네 개를 나란히 봅니다</span></li>
-    <li><img src="media/icons/resolutionviewer.webp" width="176" height="176" loading="lazy" alt=""><b>크기별 보기</b><span>사진과 영상을 크기로 묶습니다</span></li>
-    <li><img src="media/icons/musicbox.webp" width="176" height="176" loading="lazy" alt=""><b>음악 정리</b><span>빠르기를 재고 파일을 바꿉니다</span></li>
-    <li><img src="media/icons/quest.webp" width="176" height="176" loading="lazy" alt=""><b>편집 기록</b><span>편집한 시간을 게임처럼 쌓습니다</span></li>
-    <li><img src="media/icons/progress.webp" width="176" height="176" loading="lazy" alt=""><b>작업 진행판</b><span>긴 작업이 어디까지 됐는지 봅니다</span></li>
-    <li><img src="media/icons/claudeusage.webp" width="176" height="176" loading="lazy" alt=""><b>AI 사용량</b><span>쓴 양과 남은 양을 보여 줍니다</span></li>
-    <li><img src="media/icons/sync.webp" width="176" height="176" loading="lazy" alt=""><b>앱 맞추기</b><span>컴퓨터 두 대의 앱을 맞춥니다</span></li>
-    <li><img src="media/icons/settingssync.webp" width="176" height="176" loading="lazy" alt=""><b>설정 맞추기</b><span>두 컴퓨터의 설정을 같게 합니다</span></li>
-    <li><img src="media/icons/wireless.webp" width="176" height="176" loading="lazy" alt=""><b>휴대폰 연결</b><span>선 없이 휴대폰을 잇습니다</span></li>
-  </ul>
-  <h3 class="sub3">휴대폰 앱과 업무 도구도 있습니다</h3>
-  <ul class="apps">
-    <li>휴대폰의 링크와 파일을 컴퓨터로 바로 보내기</li>
-    <li>사진 속 한국어 글자 읽기</li>
-    <li>PDF에 표시한 부분만 뽑기</li>
-    <li>스캔한 PDF를 검색되는 글로 바꾸기</li>
-    <li>엑셀 파일을 새 값으로 갱신하기</li>
-    <li>실적 발표 일정을 모아 엑셀로 저장하기</li>
-    <li>사진과 영상 파일을 한꺼번에 변환하기</li>
-    <li>여러 글 파일을 합치고 나누기</li>
-    <li>대본부터 조립까지 영상 자동 제작</li>
-    <li>홈페이지의 잘린 글과 밀린 칸 찾기</li>
-  </ul>
+  <p class="lead">귀찮은 일이 생기면 앱으로 만들어 없앱니다. 그중 컴퓨터 앱 25개와 휴대폰 앱, 업무 도구 10개를 보여 드립니다.</p>
+<div class="flow"><ul class="" style="--t:62s"><li><img src="media/icons/aivisual.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 그림 작업실</b><span>그림을 만들고 화질을 키웁니다</span></div></li><li><img src="media/icons/localagent.webp" width="176" height="176" loading="lazy" alt=""><div><b>알아서 하는 비서</b><span>정해 둔 때에 일을 대신합니다</span></div></li><li><img src="media/icons/lens.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 화면 번역</b><span>화면 속 글자를 읽고 옮깁니다</span></div></li><li><img src="media/icons/translate.webp" width="176" height="176" loading="lazy" alt=""><div><b>자막 번역</b><span>자막을 다른 언어로 옮깁니다</span></div></li><li><img src="media/icons/videoedit.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 영상 편집</b><span>자막 뽑기부터 컷 편집까지 합니다</span></div></li><li><img src="media/icons/sub.webp" width="176" height="176" loading="lazy" alt=""><div><b>맞춤법 검사</b><span>자막의 틀린 글자를 찾습니다</span></div></li><li><img src="media/icons/outlier.webp" width="176" height="176" loading="lazy" alt=""><div><b>잘된 영상 찾기</b><span>구독자보다 많이 본 영상을 엑셀로 줍니다</span></div></li><li><img src="media/icons/breakdown.webp" width="176" height="176" loading="lazy" alt=""><div><b>영상 한 장 정리</b><span>자막과 장면을 한 장에 모읍니다</span></div></li><li><img src="media/icons/youtube.webp" width="176" height="176" loading="lazy" alt=""><div><b>제목과 목차</b><span>유튜브 제목과 시간표를 만듭니다</span></div></li><li aria-hidden=true><img src="media/icons/aivisual.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 그림 작업실</b><span>그림을 만들고 화질을 키웁니다</span></div></li><li aria-hidden=true><img src="media/icons/localagent.webp" width="176" height="176" loading="lazy" alt=""><div><b>알아서 하는 비서</b><span>정해 둔 때에 일을 대신합니다</span></div></li><li aria-hidden=true><img src="media/icons/lens.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 화면 번역</b><span>화면 속 글자를 읽고 옮깁니다</span></div></li><li aria-hidden=true><img src="media/icons/translate.webp" width="176" height="176" loading="lazy" alt=""><div><b>자막 번역</b><span>자막을 다른 언어로 옮깁니다</span></div></li><li aria-hidden=true><img src="media/icons/videoedit.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 영상 편집</b><span>자막 뽑기부터 컷 편집까지 합니다</span></div></li><li aria-hidden=true><img src="media/icons/sub.webp" width="176" height="176" loading="lazy" alt=""><div><b>맞춤법 검사</b><span>자막의 틀린 글자를 찾습니다</span></div></li><li aria-hidden=true><img src="media/icons/outlier.webp" width="176" height="176" loading="lazy" alt=""><div><b>잘된 영상 찾기</b><span>구독자보다 많이 본 영상을 엑셀로 줍니다</span></div></li><li aria-hidden=true><img src="media/icons/breakdown.webp" width="176" height="176" loading="lazy" alt=""><div><b>영상 한 장 정리</b><span>자막과 장면을 한 장에 모읍니다</span></div></li><li aria-hidden=true><img src="media/icons/youtube.webp" width="176" height="176" loading="lazy" alt=""><div><b>제목과 목차</b><span>유튜브 제목과 시간표를 만듭니다</span></div></li></ul><ul class="bk" style="--t:56s"><li><img src="media/icons/stock.webp" width="176" height="176" loading="lazy" alt=""><div><b>주식</b><span>화면 녹화로 영상과 문구를 만듭니다</span></div></li><li><img src="media/icons/timeshift.webp" width="176" height="176" loading="lazy" alt=""><div><b>파일 이름 정리</b><span>찍은 시각으로 이름을 바꿉니다</span></div></li><li><img src="media/icons/folder.webp" width="176" height="176" loading="lazy" alt=""><div><b>폴더 바로 가기</b><span>단축키로 폴더를 엽니다</span></div></li><li><img src="media/icons/shelf.webp" width="176" height="176" loading="lazy" alt=""><div><b>파일 선반</b><span>옮기던 파일을 잠깐 올려 둡니다</span></div></li><li><img src="media/icons/screenshot.webp" width="176" height="176" loading="lazy" alt=""><div><b>화면 캡처</b><span>오픈소스를 제 일에 맞게 고쳤습니다</span></div></li><li><img src="media/icons/openasset.webp" width="176" height="176" loading="lazy" alt=""><div><b>오픈소스 관리</b><span>받아 둔 도구를 새 판으로 바꿉니다</span></div></li><li><img src="media/icons/shortsfix.webp" width="176" height="176" loading="lazy" alt=""><div><b>영상 고치기</b><span>잡음, 음량, 선명도를 손봅니다</span></div></li><li><img src="media/icons/mediavs.webp" width="176" height="176" loading="lazy" alt=""><div><b>화질 비교</b><span>영상 네 개를 나란히 봅니다</span></div></li><li aria-hidden=true><img src="media/icons/stock.webp" width="176" height="176" loading="lazy" alt=""><div><b>주식</b><span>화면 녹화로 영상과 문구를 만듭니다</span></div></li><li aria-hidden=true><img src="media/icons/timeshift.webp" width="176" height="176" loading="lazy" alt=""><div><b>파일 이름 정리</b><span>찍은 시각으로 이름을 바꿉니다</span></div></li><li aria-hidden=true><img src="media/icons/folder.webp" width="176" height="176" loading="lazy" alt=""><div><b>폴더 바로 가기</b><span>단축키로 폴더를 엽니다</span></div></li><li aria-hidden=true><img src="media/icons/shelf.webp" width="176" height="176" loading="lazy" alt=""><div><b>파일 선반</b><span>옮기던 파일을 잠깐 올려 둡니다</span></div></li><li aria-hidden=true><img src="media/icons/screenshot.webp" width="176" height="176" loading="lazy" alt=""><div><b>화면 캡처</b><span>오픈소스를 제 일에 맞게 고쳤습니다</span></div></li><li aria-hidden=true><img src="media/icons/openasset.webp" width="176" height="176" loading="lazy" alt=""><div><b>오픈소스 관리</b><span>받아 둔 도구를 새 판으로 바꿉니다</span></div></li><li aria-hidden=true><img src="media/icons/shortsfix.webp" width="176" height="176" loading="lazy" alt=""><div><b>영상 고치기</b><span>잡음, 음량, 선명도를 손봅니다</span></div></li><li aria-hidden=true><img src="media/icons/mediavs.webp" width="176" height="176" loading="lazy" alt=""><div><b>화질 비교</b><span>영상 네 개를 나란히 봅니다</span></div></li></ul><ul class="" style="--t:58s"><li><img src="media/icons/resolutionviewer.webp" width="176" height="176" loading="lazy" alt=""><div><b>크기별 보기</b><span>사진과 영상을 크기로 묶습니다</span></div></li><li><img src="media/icons/musicbox.webp" width="176" height="176" loading="lazy" alt=""><div><b>음악 정리</b><span>빠르기를 재고 파일을 바꿉니다</span></div></li><li><img src="media/icons/quest.webp" width="176" height="176" loading="lazy" alt=""><div><b>편집 기록</b><span>편집한 시간을 게임처럼 쌓습니다</span></div></li><li><img src="media/icons/aiprogress.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 작업 진행판</b><span>긴 작업이 어디까지 됐는지 봅니다</span></div></li><li><img src="media/icons/claudeusage.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 사용량</b><span>쓴 양과 남은 양을 보여 줍니다</span></div></li><li><img src="media/icons/sync.webp" width="176" height="176" loading="lazy" alt=""><div><b>앱 맞추기</b><span>컴퓨터 두 대의 앱을 맞춥니다</span></div></li><li><img src="media/icons/settingssync.webp" width="176" height="176" loading="lazy" alt=""><div><b>설정 맞추기</b><span>두 컴퓨터의 설정을 같게 합니다</span></div></li><li><img src="media/icons/wireless.webp" width="176" height="176" loading="lazy" alt=""><div><b>휴대폰 연결</b><span>선 없이 휴대폰을 잇습니다</span></div></li><li aria-hidden=true><img src="media/icons/resolutionviewer.webp" width="176" height="176" loading="lazy" alt=""><div><b>크기별 보기</b><span>사진과 영상을 크기로 묶습니다</span></div></li><li aria-hidden=true><img src="media/icons/musicbox.webp" width="176" height="176" loading="lazy" alt=""><div><b>음악 정리</b><span>빠르기를 재고 파일을 바꿉니다</span></div></li><li aria-hidden=true><img src="media/icons/quest.webp" width="176" height="176" loading="lazy" alt=""><div><b>편집 기록</b><span>편집한 시간을 게임처럼 쌓습니다</span></div></li><li aria-hidden=true><img src="media/icons/aiprogress.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 작업 진행판</b><span>긴 작업이 어디까지 됐는지 봅니다</span></div></li><li aria-hidden=true><img src="media/icons/claudeusage.webp" width="176" height="176" loading="lazy" alt=""><div><b>AI 사용량</b><span>쓴 양과 남은 양을 보여 줍니다</span></div></li><li aria-hidden=true><img src="media/icons/sync.webp" width="176" height="176" loading="lazy" alt=""><div><b>앱 맞추기</b><span>컴퓨터 두 대의 앱을 맞춥니다</span></div></li><li aria-hidden=true><img src="media/icons/settingssync.webp" width="176" height="176" loading="lazy" alt=""><div><b>설정 맞추기</b><span>두 컴퓨터의 설정을 같게 합니다</span></div></li><li aria-hidden=true><img src="media/icons/wireless.webp" width="176" height="176" loading="lazy" alt=""><div><b>휴대폰 연결</b><span>선 없이 휴대폰을 잇습니다</span></div></li></ul><ul class="tx bk" style="--t:70s"><li>휴대폰의 링크와 파일을 컴퓨터로 바로 보내기</li><li>사진 속 한국어 글자 읽기</li><li>PDF에 표시한 부분만 뽑기</li><li>스캔한 PDF를 검색되는 글로 바꾸기</li><li>엑셀 파일을 새 값으로 갱신하기</li><li>실적 발표 일정을 모아 엑셀로 저장하기</li><li>사진과 영상 파일을 한꺼번에 변환하기</li><li>여러 글 파일을 합치고 나누기</li><li>대본부터 조립까지 영상 자동 제작</li><li>홈페이지의 잘린 글과 밀린 칸 찾기</li><li aria-hidden=true>휴대폰의 링크와 파일을 컴퓨터로 바로 보내기</li><li aria-hidden=true>사진 속 한국어 글자 읽기</li><li aria-hidden=true>PDF에 표시한 부분만 뽑기</li><li aria-hidden=true>스캔한 PDF를 검색되는 글로 바꾸기</li><li aria-hidden=true>엑셀 파일을 새 값으로 갱신하기</li><li aria-hidden=true>실적 발표 일정을 모아 엑셀로 저장하기</li><li aria-hidden=true>사진과 영상 파일을 한꺼번에 변환하기</li><li aria-hidden=true>여러 글 파일을 합치고 나누기</li><li aria-hidden=true>대본부터 조립까지 영상 자동 제작</li><li aria-hidden=true>홈페이지의 잘린 글과 밀린 칸 찾기</li></ul></div>
 </section>
 
 <section id="fix"><div class="fix">
@@ -378,15 +442,15 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
     <p>유튜브 영상을 여러 나라 말로 올리는 일이었습니다. 마우스가 버튼을 저절로 찾아가게 했는데, 사이트 디자인이 바뀔 때마다 고장 나서 접었습니다. 그래서 만들기 전에 오래 쓸 수 있는지부터 봅니다.</p>
     <p class="b">시행착오는 제가 먼저 겪었습니다.<br>대표님은 완성된 것만 가져가세요.</p>
   </div>
-  <div><ul class="cnt">
-    <li><img src="media/icons/whisperingtravel.webp" width="176" height="176" loading="lazy" alt=""><span>자막 뽑기</span><i><u style="width:100.0%"></u></i><b>225번</b></li>
-    <li><img src="media/icons/progress.webp" width="176" height="176" loading="lazy" alt=""><span>작업 진행판</span><i><u style="width:91.6%"></u></i><b>206번</b></li>
-    <li><img src="media/icons/stockvideo.webp" width="176" height="176" loading="lazy" alt=""><span>주식 영상</span><i><u style="width:56.9%"></u></i><b>128번</b></li>
-    <li><img src="media/icons/lens.webp" width="176" height="176" loading="lazy" alt=""><span>화면 번역</span><i><u style="width:53.3%"></u></i><b>120번</b></li>
-    <li><img src="media/icons/screenshot.webp" width="176" height="176" loading="lazy" alt=""><span>화면 캡처</span><i><u style="width:39.6%"></u></i><b>89번</b></li>
-    <li><img src="media/icons/claudeusage.webp" width="176" height="176" loading="lazy" alt=""><span>AI 사용량</span><i><u style="width:30.7%"></u></i><b>69번</b></li>
-    <li><img src="media/icons/aivisual.webp" width="176" height="176" loading="lazy" alt=""><span>AI 그림 작업실</span><i><u style="width:29.8%"></u></i><b>67번</b></li>
-    <li><img src="media/icons/folder.webp" width="176" height="176" loading="lazy" alt=""><span>폴더 바로 가기</span><i><u style="width:27.6%"></u></i><b>62번</b></li>
+  <div><ul class="cnt" data-in>
+    <li><img src="media/icons/videoedit.webp" width="176" height="176" loading="lazy" alt=""><span>AI 영상 편집</span><i><u style="--i:0;width:100.0%"></u></i><b>225번</b></li>
+    <li><img src="media/icons/aiprogress.webp" width="176" height="176" loading="lazy" alt=""><span>AI 작업 진행판</span><i><u style="--i:1;width:91.6%"></u></i><b>206번</b></li>
+    <li><img src="media/icons/stock.webp" width="176" height="176" loading="lazy" alt=""><span>주식</span><i><u style="--i:2;width:56.9%"></u></i><b>128번</b></li>
+    <li><img src="media/icons/lens.webp" width="176" height="176" loading="lazy" alt=""><span>AI 화면 번역</span><i><u style="--i:3;width:53.3%"></u></i><b>120번</b></li>
+    <li><img src="media/icons/screenshot.webp" width="176" height="176" loading="lazy" alt=""><span>화면 캡처</span><i><u style="--i:4;width:39.6%"></u></i><b>89번</b></li>
+    <li><img src="media/icons/claudeusage.webp" width="176" height="176" loading="lazy" alt=""><span>AI 사용량</span><i><u style="--i:5;width:30.7%"></u></i><b>69번</b></li>
+    <li><img src="media/icons/aivisual.webp" width="176" height="176" loading="lazy" alt=""><span>AI 그림 작업실</span><i><u style="--i:6;width:29.8%"></u></i><b>67번</b></li>
+    <li><img src="media/icons/folder.webp" width="176" height="176" loading="lazy" alt=""><span>폴더 바로 가기</span><i><u style="--i:7;width:27.6%"></u></i><b>62번</b></li>
   </ul>
   <p class="fine">앱 22개의 수정 기록을 센 값이고, 그중 여덟 개를 보여 드립니다.</p></div>
 </div></section>
@@ -403,15 +467,8 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section id="excel">
   <h2>AI가 없을 때는<br>엑셀로 줄였습니다</h2>
-  <div class="old">
-    <figure><video src="media/excel.mp4" poster="media/excel.jpg" width="824" height="624" muted loop playsinline preload="none" aria-label="출퇴근 기록을 넣으면 근무 시간이 계산되는 엑셀 화면"></video>
-      <figcaption><h3>60명 출퇴근 기록, 붙여넣으면 정리 끝</h3><p>근무 시간과 지각, 연장, 야간 근무를 엑셀이 계산합니다.</p></figcaption></figure>
-    <div>
-      <blockquote><p>3일 야근하던 거 2~3시간이면 끝낼 수 있게 만들어 주셨습니다.</p><footer>크몽 자동화 고객, 별점 5점</footer></blockquote>
-      <blockquote><p>회사에서 공통으로 쓸 서식으로 지정될 정도</p><footer>크몽 자동화 고객</footer></blockquote>
-      <blockquote><p>사용방법 익힐 거 없이 바로 적응완료입니다</p><footer>함께 일한 동료</footer></blockquote>
-    </div>
-  </div>
+  <figure class="sheet"><div class="pic"><picture><source media="(max-width:860px)" srcset="media/sheet_m_a.webp" width="872" height="612"><img src="media/sheet_a.webp" width="1800" height="459" loading="lazy" alt="비어 있는 근태 표"></picture><picture><source media="(max-width:860px)" srcset="media/sheet_m_b.webp" width="872" height="612"><img src="media/sheet_b.webp" width="1800" height="459" loading="lazy" alt="출퇴근 기록을 붙여넣자 근무 시간, 연장, 지각이 모두 채워진 근태 표"></picture></div>
+    <figcaption><h3>60명 출퇴근 기록, 붙여넣으면 정리 끝</h3><p>근무 시간과 지각, 연장, 야간 근무를 엑셀이 계산합니다.</p></figcaption></figure>
   <h3 class="sub3">AI 없이 자동화한 일 16건</h3>
   <ul class="apps">
     <li>60명 출퇴근 기록, 붙여넣으면 지각과 야근까지 계산</li>
@@ -435,39 +492,20 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section id="talk">
   <h2>받아 본 사람들의 말</h2>
-  <p class="lead">자동화를 받은 고객과 동료가 보낸 글을 그대로 옮겼습니다. 한 번 맡기고 또 맡기신 분도 있습니다.</p>
-  <div class="talk">
-    <blockquote><p>결과물 받고 놀랐습니다.</p><footer>크몽 자동화 고객</footer></blockquote>
-    <blockquote><p>최고에용 이것저것 많이 부탁드렸는데 상담부터 친절하시고 꼼꼼히 잘 해주셨어요~ 앞으로도 여기서 작업 맡기려구요!</p><footer>크몽 고객</footer></blockquote>
-    <blockquote><p>자동이체내역 data 입력하러 들어왔는데 필요없게 만들어버리시다니...와....</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>정말 편리하게 바꾸어 주셨네요</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>정말 불을 처음본 인간이 된 기분입니다</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>돼지 고기 100g 생각했는데 돼지 한마리가 나온느낌?ㅋㅋ</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>세상 속편하고 깔끔하네요</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>완전히 다 바꿔주셨네요 ㅎㅎㅎ 뭔가 벌써 효율적으로 바뀐 느낌이 듭니다!</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>덕분에 저희 팀내에서도 업무 효율화/최적화가 자동으로 이루어지고 있습니다</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>와 진짜 인간 엑셀이십니다</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>9층 엑셀의 신 태우님입니다.</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>태우님이 모든 업무에서 엑셀 마스터 해주시면 생산성 1000% 만%는 가뿐하게 뛰어넘을 것 같습니다</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>플레이스도 2만개의 데이터를 한번에 불러올 수 있게 해주신다는 태우님....눈물 주륵주륵 흘립니다 진심</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>태우님 버튼 결국 구현하셨군요 역시 최고십니다</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>마치 스티브잡스가 아이폰 혁신했듯이, 엑셀 혁신가 아니신지^^</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>마치 어두운 곳에서 해양하다가 등대 발견한 듯한 기쁨입니다 ㅜㅜ</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>오오 !! 하는 사람이 달라져도 계산된다니 ㅎㅎ 너무 좋네요</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>이번에 엑셀 자동화 해줘서 손 덜타서 좋았어요</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>얼마나 엑셀에 많은 시간 투자하셨을지.. 대단하시네요 정말</p><footer>함께 일한 동료</footer></blockquote>
-    <blockquote><p>고민하다가 회계팀 다같이 식사를 하실 수 있는 식사권을 보냈습니다!</p><footer>함께 일한 동료</footer></blockquote>
-  </div>
+  <p class="lead">받은 글을 사진으로 올렸습니다. 이름은 가렸습니다. 한 번 맡기고 또 맡기신 분도 있습니다.</p>
+  <div class="best"><picture><source media="(max-width:860px)" srcset="media/rev/k1m.webp" width="560" height="522"><img src="media/rev/k1.webp" width="1000" height="404" loading="lazy" alt="결과물 받고 놀랐습니다. 3일 야근하던 거 2~3시간이면 끝낼 수 있게 만들어 주셨습니다. 별점 5점"></picture><picture><source media="(max-width:860px)" srcset="media/rev/k2m.webp" width="500" height="374"><img src="media/rev/k2.webp" width="1000" height="205" loading="lazy" alt="작업물 완성도가 높아서 회사에서 공통으로 쓸 서식으로 지정될 정도입니다. 별점 5점"></picture><picture><img src="media/rev/k3.webp" width="536" height="282" loading="lazy" alt="상담부터 친절하시고 꼼꼼히 잘 해주셨어요. 앞으로도 여기서 작업 맡기려구요. 별점 5점"></picture></div>
+  <div class="chat"><div class="" style="--t:46s"><div><img src="media/rev/r01.webp" width="1000" height="107" style="--w:100%" loading="lazy" alt="진짜 LTE.. 너무 좋습니다"><img src="media/rev/r04.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt="2만개의 데이터를 한번에 불러올 수 있게 해주신다는"><img src="media/rev/r07.webp" width="504" height="63" style="--w:50%" loading="lazy" alt="와 진짜 인간 엑셀이십니다"><img src="media/rev/r10.webp" width="1000" height="408" style="--w:100%" loading="lazy" alt="귀한시간 내주셔서 감사합니다"><img src="media/rev/r13.webp" width="1000" height="280" style="--w:100%" loading="lazy" alt="제가 너무 단순하게 생각했음을 깨달았네요"><img src="media/rev/r16.webp" width="849" height="138" style="--w:85%" loading="lazy" alt="너무 든든합니다"><img src="media/rev/r19.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt="회계팀 다같이 식사를 하실 수 있는 식사권을 보냈습니다"><img src="media/rev/r22.webp" width="792" height="126" style="--w:79%" loading="lazy" alt="버튼 결국 구현하셨군요 역시 최고십니다"><img src="media/rev/r25.webp" width="1000" height="118" style="--w:100%" loading="lazy" alt="미쳤습니다 증말"></div><div><img src="media/rev/r01.webp" width="1000" height="107" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r04.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r07.webp" width="504" height="63" style="--w:50%" loading="lazy" alt=""><img src="media/rev/r10.webp" width="1000" height="408" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r13.webp" width="1000" height="280" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r16.webp" width="849" height="138" style="--w:85%" loading="lazy" alt=""><img src="media/rev/r19.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r22.webp" width="792" height="126" style="--w:79%" loading="lazy" alt=""><img src="media/rev/r25.webp" width="1000" height="118" style="--w:100%" loading="lazy" alt=""></div></div><div class="" style="--t:52s"><div><img src="media/rev/r02.webp" width="1000" height="211" style="--w:100%" loading="lazy" alt="생산성 1000%는 가뿐하게 뛰어넘을 것 같습니다"><img src="media/rev/r05.webp" width="1000" height="224" style="--w:100%" loading="lazy" alt="돼지 고기 100g 생각했는데 돼지 한마리가 나온느낌"><img src="media/rev/r08.webp" width="1000" height="164" style="--w:100%" loading="lazy" alt="완전히 다 바꿔주셨네요"><img src="media/rev/r11.webp" width="411" height="72" style="--w:41%" loading="lazy" alt="미쳤네요 진짜"><img src="media/rev/r14.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt="커피라도 보내드리겠습니다"><img src="media/rev/r17.webp" width="1000" height="144" style="--w:100%" loading="lazy" alt="9층 엑셀의 신"><img src="media/rev/r20.webp" width="1000" height="253" style="--w:100%" loading="lazy" alt="팀내에서도 업무 효율화가 자동으로 이루어지고 있습니다"><img src="media/rev/r23.webp" width="399" height="138" style="--w:40%" loading="lazy" alt="알잘딱깔센이죠?"><img src="media/rev/r26.webp" width="807" height="84" style="--w:81%" loading="lazy" alt="이번에 엑셀 자동화 해줘서 손 덜타서 좋았어요"></div><div><img src="media/rev/r02.webp" width="1000" height="211" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r05.webp" width="1000" height="224" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r08.webp" width="1000" height="164" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r11.webp" width="411" height="72" style="--w:41%" loading="lazy" alt=""><img src="media/rev/r14.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r17.webp" width="1000" height="144" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r20.webp" width="1000" height="253" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r23.webp" width="399" height="138" style="--w:40%" loading="lazy" alt=""><img src="media/rev/r26.webp" width="807" height="84" style="--w:81%" loading="lazy" alt=""></div></div><div class="" style="--t:44s"><div><img src="media/rev/r03.webp" width="819" height="72" style="--w:82%" loading="lazy" alt="정말 불을 처음본 인간이 된 기분입니다"><img src="media/rev/r06.webp" width="1000" height="113" style="--w:100%" loading="lazy" alt="자동이체내역 입력하러 들어왔는데 필요없게 만들어버리시다니"><img src="media/rev/r09.webp" width="1000" height="157" style="--w:100%" loading="lazy" alt="어두운 곳에서 등대 발견한 듯한 기쁨입니다"><img src="media/rev/r12.webp" width="1000" height="82" style="--w:100%" loading="lazy" alt="정말 편리하게 바꾸어 주셨네요"><img src="media/rev/r15.webp" width="1000" height="161" style="--w:100%" loading="lazy" alt="스티브잡스가 아이폰 혁신했듯이 엑셀 혁신가 아니신지"><img src="media/rev/r18.webp" width="918" height="129" style="--w:92%" loading="lazy" alt="항상 웃는얼굴로 도와주셔서 너무 감사합니다"><img src="media/rev/r21.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt="하는 사람이 달라져도 계산된다니 너무 좋네요"><img src="media/rev/r24.webp" width="1000" height="114" style="--w:100%" loading="lazy" alt="손가락 하나만 움직이셔도 저희는 기대할 수밖에 없는걸요"><img src="media/rev/r27.webp" width="1000" height="115" style="--w:100%" loading="lazy" alt="사용방법 익힐 거 없이 바로 적응완료입니다"></div><div><img src="media/rev/r03.webp" width="819" height="72" style="--w:82%" loading="lazy" alt=""><img src="media/rev/r06.webp" width="1000" height="113" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r09.webp" width="1000" height="157" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r12.webp" width="1000" height="82" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r15.webp" width="1000" height="161" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r18.webp" width="918" height="129" style="--w:92%" loading="lazy" alt=""><img src="media/rev/r21.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r24.webp" width="1000" height="114" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r27.webp" width="1000" height="115" style="--w:100%" loading="lazy" alt=""></div></div><div class="mob" style="--t:96s"><div><img src="media/rev/r01.webp" width="1000" height="107" style="--w:100%" loading="lazy" alt="진짜 LTE.. 너무 좋습니다"><img src="media/rev/r02.webp" width="1000" height="211" style="--w:100%" loading="lazy" alt="생산성 1000%는 가뿐하게 뛰어넘을 것 같습니다"><img src="media/rev/r03.webp" width="819" height="72" style="--w:82%" loading="lazy" alt="정말 불을 처음본 인간이 된 기분입니다"><img src="media/rev/r04.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt="2만개의 데이터를 한번에 불러올 수 있게 해주신다는"><img src="media/rev/r05.webp" width="1000" height="224" style="--w:100%" loading="lazy" alt="돼지 고기 100g 생각했는데 돼지 한마리가 나온느낌"><img src="media/rev/r06.webp" width="1000" height="113" style="--w:100%" loading="lazy" alt="자동이체내역 입력하러 들어왔는데 필요없게 만들어버리시다니"><img src="media/rev/r07.webp" width="504" height="63" style="--w:50%" loading="lazy" alt="와 진짜 인간 엑셀이십니다"><img src="media/rev/r08.webp" width="1000" height="164" style="--w:100%" loading="lazy" alt="완전히 다 바꿔주셨네요"><img src="media/rev/r09.webp" width="1000" height="157" style="--w:100%" loading="lazy" alt="어두운 곳에서 등대 발견한 듯한 기쁨입니다"><img src="media/rev/r10.webp" width="1000" height="408" style="--w:100%" loading="lazy" alt="귀한시간 내주셔서 감사합니다"><img src="media/rev/r11.webp" width="411" height="72" style="--w:41%" loading="lazy" alt="미쳤네요 진짜"><img src="media/rev/r12.webp" width="1000" height="82" style="--w:100%" loading="lazy" alt="정말 편리하게 바꾸어 주셨네요"><img src="media/rev/r13.webp" width="1000" height="280" style="--w:100%" loading="lazy" alt="제가 너무 단순하게 생각했음을 깨달았네요"><img src="media/rev/r14.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt="커피라도 보내드리겠습니다"><img src="media/rev/r15.webp" width="1000" height="161" style="--w:100%" loading="lazy" alt="스티브잡스가 아이폰 혁신했듯이 엑셀 혁신가 아니신지"><img src="media/rev/r16.webp" width="849" height="138" style="--w:85%" loading="lazy" alt="너무 든든합니다"><img src="media/rev/r17.webp" width="1000" height="144" style="--w:100%" loading="lazy" alt="9층 엑셀의 신"><img src="media/rev/r18.webp" width="918" height="129" style="--w:92%" loading="lazy" alt="항상 웃는얼굴로 도와주셔서 너무 감사합니다"><img src="media/rev/r19.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt="회계팀 다같이 식사를 하실 수 있는 식사권을 보냈습니다"><img src="media/rev/r20.webp" width="1000" height="253" style="--w:100%" loading="lazy" alt="팀내에서도 업무 효율화가 자동으로 이루어지고 있습니다"><img src="media/rev/r21.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt="하는 사람이 달라져도 계산된다니 너무 좋네요"><img src="media/rev/r22.webp" width="792" height="126" style="--w:79%" loading="lazy" alt="버튼 결국 구현하셨군요 역시 최고십니다"><img src="media/rev/r23.webp" width="399" height="138" style="--w:40%" loading="lazy" alt="알잘딱깔센이죠?"><img src="media/rev/r24.webp" width="1000" height="114" style="--w:100%" loading="lazy" alt="손가락 하나만 움직이셔도 저희는 기대할 수밖에 없는걸요"><img src="media/rev/r25.webp" width="1000" height="118" style="--w:100%" loading="lazy" alt="미쳤습니다 증말"><img src="media/rev/r26.webp" width="807" height="84" style="--w:81%" loading="lazy" alt="이번에 엑셀 자동화 해줘서 손 덜타서 좋았어요"><img src="media/rev/r27.webp" width="1000" height="115" style="--w:100%" loading="lazy" alt="사용방법 익힐 거 없이 바로 적응완료입니다"></div><div><img src="media/rev/r01.webp" width="1000" height="107" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r02.webp" width="1000" height="211" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r03.webp" width="819" height="72" style="--w:82%" loading="lazy" alt=""><img src="media/rev/r04.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r05.webp" width="1000" height="224" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r06.webp" width="1000" height="113" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r07.webp" width="504" height="63" style="--w:50%" loading="lazy" alt=""><img src="media/rev/r08.webp" width="1000" height="164" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r09.webp" width="1000" height="157" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r10.webp" width="1000" height="408" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r11.webp" width="411" height="72" style="--w:41%" loading="lazy" alt=""><img src="media/rev/r12.webp" width="1000" height="82" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r13.webp" width="1000" height="280" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r14.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r15.webp" width="1000" height="161" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r16.webp" width="849" height="138" style="--w:85%" loading="lazy" alt=""><img src="media/rev/r17.webp" width="1000" height="144" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r18.webp" width="918" height="129" style="--w:92%" loading="lazy" alt=""><img src="media/rev/r19.webp" width="1000" height="159" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r20.webp" width="1000" height="253" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r21.webp" width="1000" height="116" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r22.webp" width="792" height="126" style="--w:79%" loading="lazy" alt=""><img src="media/rev/r23.webp" width="399" height="138" style="--w:40%" loading="lazy" alt=""><img src="media/rev/r24.webp" width="1000" height="114" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r25.webp" width="1000" height="118" style="--w:100%" loading="lazy" alt=""><img src="media/rev/r26.webp" width="807" height="84" style="--w:81%" loading="lazy" alt=""><img src="media/rev/r27.webp" width="1000" height="115" style="--w:100%" loading="lazy" alt=""></div></div></div>
 </section>
 
 <section id="three">
   <h2>대표님 앞에는<br>세 가지 길이 있습니다</h2>
+  <p class="lead">막대는 같은 자로 그린 5년 치 돈입니다. 계산기를 바꾸면 여기도 바뀝니다.</p>
   <ol class="ways">
-    <li><h3>그대로 둔다</h3><b id="stay">1,560만 원</b><span>해마다 나가는 돈</span><p>위에서 계산한 금액입니다. 내년에도 같은 일에 같은 돈이 나갑니다.</p></li>
-    <li><h3>한 명 더 뽑는다</h3><b>2,683만 원</b><span>해마다 나가는 돈</span><p>최저임금 월급으로만 계산했습니다. 4대 보험과 퇴직금은 더 들고, 그만두면 다시 뽑아야 합니다.</p></li>
-    <li class="sun"><h3>맡겨서 줄인다</h3><b>10분의 1</b><span>목표로 하는 반복 업무</span><p>만드는 일은 제가 합니다. 줄일 일을 하나도 못 찾으면 전액 돌려드립니다.</p></li>
+    <li data-in><h3>그대로 혼자 한다</h3><b id="stay">1,560만 원</b><span>해마다 묻히는 시간 값</span><div class="ch" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div><p class="yr"><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></p><p>위에서 계산한 값입니다. 내년에도 같은 일에 같은 시간이 들어갑니다.</p></li>
+    <li data-in><h3>직원을 뽑는다</h3><b>2,683만 원</b><span>해마다 나가는 돈</span><div class="ch" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div><p class="yr"><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></p><p>최저임금 월급으로만 계산했습니다. 4대 보험과 퇴직금은 더 들고, 그만두면 다시 뽑아야 합니다.</p></li>
+    <li class="sun" data-in><h3>맡겨서 줄인다</h3><b>10분의 1</b><span>목표로 하는 반복 업무</span><div class="ch" aria-hidden="true"><i style="--i:0"></i><i style="--i:1"></i><i style="--i:2"></i><i style="--i:3"></i><i style="--i:4"></i></div><p class="yr"><span>1년</span><span>2년</span><span>3년</span><span>4년</span><span>5년</span></p><p>만드는 일은 제가 합니다. 줄일 일을 하나도 못 찾으면 전액 돌려드립니다.</p></li>
   </ol>
-  <p class="fine">새해 최저임금 시간당 10,700원, 한 달 209시간 기준입니다.</p>
+  <p class="fine">새해 최저임금 시간당 10,700원, 한 달 209시간 기준입니다. 셋째 막대에는 만드는 값이 빠져 있고, 값은 무료 상담에서 먼저 말씀드립니다.</p>
   <p><a class="go big" href="#start">무엇부터 줄일지 무료로 듣기</a></p>
 </section>
 
@@ -478,9 +516,9 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <section id="learn">
   <h2>이런 일을<br>대신 줄여 드립니다</h2>
-  <p class="lead">대표님이나 직원이 오늘 한 일을 보여 주세요. 그 일에 맞춰 만들어 드립니다.</p>
+  <p class="lead">대표님이 오늘 하신 일을 보여 주세요. 그 일에 맞춰 만들어 드립니다.</p>
   <dl class="learn">
-    <div><dt>표와 숫자</dt><dd>출퇴근, 급여, 정산, 매출을 옮겨 적고 다시 더하기</dd><dd>붙여넣으면 계산과 정리가 끝나는 표</dd></div>
+    <div><dt>표와 숫자</dt><dd>매출, 정산, 재고, 급여를 옮겨 적고 다시 더하기</dd><dd>붙여넣으면 계산과 정리가 끝나는 표</dd></div>
     <div><dt>문서</dt><dd>PDF와 사진을 보고 다시 치기, 파일마다 이름 바꾸기</dd><dd>글자를 읽어 옮기고 이름까지 바꾸는 도구</dd></div>
     <div><dt>신청과 명단</dt><dd>채팅으로 받은 신청을 명단에 적고 입금 확인하기</dd><dd>신청부터 입금 확인까지 모이는 페이지</dd></div>
     <div><dt>영상과 홍보</dt><dd>자막 받아 적기, 맞춤법 보기, 번역하기</dd><dd>영상을 넣으면 자막이 나오는 작업 순서</dd></div>
@@ -488,79 +526,189 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 </section>
 
 <section><div class="pass">
-  <picture><source media="(max-width:860px)" srcset="media/pass_m.jpg" width="1000" height="1250"><img src="media/pass.jpg" width="1438" height="1081" loading="lazy" alt="히말라야 토롱라 패스 표지판 옆에서 맥북을 들고 웃는 강사 김태우"></picture>
-  <h2>대표님께<br>시간을 드리겠습니다</h2></div>
+  <picture><source media="(max-width:860px)" srcset="media/pass_m.jpg" width="1000" height="1250"><img src="media/pass.jpg" width="1438" height="1081" loading="lazy" alt="히말라야 토롱라 패스 표지판 옆에서 맥북을 들고 웃는 100배속연구소 운영자"></picture>
+  <h2>인생 자동화로<br>785일 세계여행<br>7대륙에 다녀왔습니다</h2></div>
 <div class="me" id="me">
+  <h2>이제 대표님께<br>시간을 드리겠습니다</h2>
   <p class="lead">반복되는 일은 제가 대신 줄이고, 원하시면 직접 하는 법도 가르쳐 드립니다. 법인 설립부터 급여와 정산까지 회사 일을 해 본 사람이라 어디서 시간이 새는지 압니다. 사진은 해발 5,416m 토롱라 패스에 맥북을 들고 올랐을 때입니다.</p>
-  <div><dl><dt>강의</dt><dd>대학교 앱 개발 강의, 회사 노션 강의와 회계 교육</dd><dt>회사 업무</dt><dd>법인 설립, 회계 관리, 정산과 급여 업무 자동화</dd><dt>항해사</dt><dd>상선 2등 항해사로 신규 항해사 교육, 비상과 보안 훈련 19종 기획과 진행</dd><dt>앱</dt><dd>플레이스토어에 9개, 컴퓨터와 업무용 도구 59개</dd><dt>영상</dt><dd>유튜브 긴 영상 240편, 5개 채널 팔로워 5.3만 명</dd><dt>여행</dt><dd>일곱 대륙 785일</dd><dt>독서</dt><dd>1,024권, 엑셀도 책 한 권을 끝까지 따라 하며 익혔습니다</dd><dt>자격</dt><dd>컴퓨터활용능력 1급, MOS Master, 워드프로세서, GTQ 1급을 포함해 13개</dd></dl></div>
+  <div><dl><dt>강의</dt><dd>대학교 앱 개발 강의, 회사 노션 강의와 회계 교육</dd><dt>회사 업무</dt><dd>법인 설립, 회계 관리, 정산과 급여 업무 자동화</dd><dt>항해사</dt><dd>상선 2등 항해사로 신규 항해사 교육, 비상과 보안 훈련 19종 기획과 진행</dd><dt>앱</dt><dd>플레이스토어에 9개, 컴퓨터와 업무용 도구 59개</dd><dt>영상</dt><dd>유튜브 긴 영상 240편, 5개 채널 팔로워 5.3만 명</dd><dt>독서</dt><dd>1,024권, 엑셀도 책 한 권을 끝까지 따라 하며 익혔습니다</dd><dt>자격</dt><dd>컴퓨터활용능력 1급, MOS Master, 워드프로세서, GTQ 1급을 포함해 13개</dd></dl></div>
 </div></section>
 
 <section id="fit">
   <h2>이런 대표님은<br>신청하지 마세요</h2>
   <ul class="apps">
-    <li>버튼 하나로 회사가 저절로 돌아가길 바라는 분</li>
+    <li>버튼 하나로 사업이 저절로 돌아가길 바라는 분</li>
     <li>만들어 드려도 한 번도 쓰지 않을 분</li>
-    <li>이미 구석구석 줄여 놓은 회사</li>
+    <li>이미 구석구석 줄여 놓은 분</li>
     <li>지금 방식이 편해서 바꿀 생각이 없는 분</li>
   </ul>
   <h3 class="sub3">이런 대표님은 빨리 만나고 싶습니다</h3>
   <ul class="apps">
-    <li>대표님이나 직원이 매주 같은 표를 새로 만드는 회사</li>
-    <li>급여날과 정산일마다 사무실이 멈추는 회사</li>
+    <li>매주 같은 표를 새로 만드는 분</li>
+    <li>정산일마다 다른 일을 못 하는 분</li>
     <li>AI에 돈은 내는데 검색에만 쓰는 분</li>
-    <li>사람을 더 뽑을지 고민하고 있는 분</li>
+    <li>혼자서는 벅차 사람을 뽑을지 고민하는 분</li>
   </ul>
 </section>
 
 <section>
   <h2>자주 묻는 질문</h2>
   <div class="ask" id="ask">
-    <details open><summary>값은 얼마인가요?</summary><p>값은 줄어드는 시간을 보고 정합니다. 무료 20분 상담에서 먼저 말씀드리고, 듣고 안 하셔도 됩니다. 줄일 일을 하나도 못 찾으면 받은 돈을 전부 돌려드립니다.</p></details>
-    <details open><summary>회사 자료를 보여 드려야 하나요?</summary><p>아니요. 이름과 숫자를 바꾼 표로도 충분합니다. 고객 정보나 급여처럼 밖에 나가면 안 되는 자료는 받지 않고 시작합니다.</p></details>
-    <details open><summary>우리 회사는 다른데 되나요?</summary><p>일하시는 모습을 보기 전까지는 확신하지 마세요. 늘 하던 일이라 어디서 새는지 안 보이실 수 있습니다. 무료 20분 상담에서 먼저 보고, 안 되는 일이면 안 된다고 말씀드립니다.</p></details>
+    <details open><summary>값은 얼마인가요?</summary><p>값은 줄어드는 시간을 보고 정합니다. 무료 20분 상담에서 먼저 말씀드리고, 듣고 안 하셔도 됩니다.</p></details>
+    <details open><summary>제 자료를 보여 드려야 하나요?</summary><p>아니요. 이름과 숫자를 바꾼 표로도 충분합니다. 고객 정보나 급여처럼 밖에 나가면 안 되는 자료는 받지 않고 시작합니다.</p></details>
+    <details open><summary>혼자 하는 작은 사업인데 되나요?</summary><p>네. 혼자 하시는 분일수록 줄인 시간이 전부 대표님 시간이 됩니다. 늘 하던 일이라 어디서 새는지 안 보이실 수 있습니다. 무료 20분 상담에서 먼저 보고, 안 되는 일이면 안 된다고 말씀드립니다.</p></details>
     <details><summary>만든 것이 고장 나면 어떻게 하나요?</summary><p>한 달 동안 무료로 고쳐 드립니다. 카카오톡으로 어디가 안 되는지만 알려 주세요.</p></details>
-    <details><summary>AI를 한 번도 안 써 봤는데 맡길 수 있나요?</summary><p>네. 만드는 일은 제가 합니다. 대표님과 직원은 완성된 것을 쓰는 법만 익히시면 됩니다.</p></details>
-    <details><summary>유튜브에 공짜로 다 있지 않나요?</summary><p>그 영상은 우리 회사 표에 맞춰 주지 않습니다. 저는 대표님이 하시는 일에 맞춰 만듭니다.</p></details>
+    <details><summary>AI를 한 번도 안 써 봤는데 맡길 수 있나요?</summary><p>네. 만드는 일은 제가 합니다. 대표님은 완성된 것을 쓰는 법만 익히시면 됩니다.</p></details>
+    <details><summary>유튜브에 공짜로 다 있지 않나요?</summary><p>그 영상은 대표님 표에 맞춰 주지 않습니다. 저는 대표님이 하시는 일에 맞춰 만듭니다.</p></details>
     <details><summary>직접 배울 수도 있나요?</summary><p>네. 한 분씩 일대일로 3시간씩 두 번 봐 드립니다. 컴퓨터와 AI 유료 구독이 필요하고, 구독이 없으면 제 컴퓨터로 진행합니다. 끝나면 실제로 쓰는 자동화 하나가 남습니다.</p></details>
     <details><summary>어디까지 오시나요?</summary><p>김해, 창원, 부산은 직접 갑니다. 먼 곳은 화면을 같이 보며 온라인으로 합니다.</p></details>
   </div>
 </section>
 
 <section class="start" id="start">
-  <h2>돈이 새는 일<br>하나만 알려 주세요</h2>
+  <h2>혼자 붙잡고 있는 일<br>하나만 알려 주세요</h2>
   <ol>
-    <li><h3>매주 반복하는 일을 하나 고릅니다</h3><p>대표님이 직접 하시는 일도, 직원이 하는 일도 좋습니다.</p></li>
+    <li><h3>매주 반복하는 일을 하나 고릅니다</h3><p>견적서, 입금 확인, 문의 답장처럼 작은 일도 좋습니다.</p></li>
     <li><h3>무료 20분, 줄일 방법을 같이 봅니다</h3><p>되는 일인지부터 말씀드립니다. 안 되면 20분에서 끝나고, 돈은 들지 않습니다. 값도 이때 먼저 말씀드리고, 듣고 안 하셔도 됩니다.</p></li>
-    <li><h3>제가 만들고, 대표님은 쓰시면 됩니다</h3><p>쓰는 법까지 알려 드리고, 고장 나면 한 달 동안 무료로 고쳐 드립니다. 줄일 일을 하나도 못 찾으면 받은 돈을 전부 돌려드립니다.</p></li>
+    <li><h3>제가 만들고, 대표님은 쓰시면 됩니다</h3><p>쓰는 법까지 알려 드리고, 고장 나면 한 달 동안 무료로 고쳐 드립니다.</p></li>
   </ol>
   <a class="say" href="https://open.kakao.com/o/sP8lOi2i" target="_blank" rel="noopener">카카오톡으로 “반복 업무”라고 보내기</a>
 </section>
 </main>
-<footer class="end"><span>100배속연구소 김태우, AI 업무 자동화</span><button id="still" type="button" aria-pressed="false">움직임 멈추기</button></footer>
+<footer class="end"><span>100배속연구소, AI 업무 자동화</span><button id="still" type="button" aria-pressed="false">움직임 멈추기</button></footer>
+<div class="dock" id="dock"><span>혼자 붙잡고 있는 일 <br>하나만 알려 주세요</span><a href="#start">무료 20분 상담</a></div>
 
 <script>
-const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-// 첫 화면: 반복 업무 5시간이 30분으로 줄어든다
-if(!calm){const L=$('left');L.textContent='5시간';const t0=performance.now()+1000,D=1250;
-  const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round((300-270*e)/10)*10;
-    L.textContent=span(m);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
-function span(m){const h=Math.floor(m/60),r=m%60;return (h?h+'시간':'')+(h&&r?' ':'')+(r?r+'분':'')}
-// 새는 돈 계산
+const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches,root=document.documentElement,small=matchMedia('(max-width:860px)');
+let off=calm;
+/* 보일 때만 그리는 장면들 */
+const acts=[],vio=new IntersectionObserver(es=>es.forEach(e=>{const a=acts.find(a=>a.el===e.target);if(a)a.on=e.isIntersecting}),{rootMargin:'40px'});
+const act=(el,draw)=>{const a={el,draw,on:false,t:0};acts.push(a);vio.observe(el);return a};
+let last=0;const loop=n=>{const raw=Math.min(.4,(n-last)/1000),dt=Math.min(.05,raw);last=n;if(!off)for(const a of acts)if(a.on){a.t+=dt;a.draw(a.t,dt,raw)}requestAnimationFrame(loop)};
+/* 한 번만 켜는 장면들 */
+const iio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');iio.unobserve(e.target)}}),{threshold:.3});
+document.querySelectorAll('[data-in]').forEach(e=>calm?e.classList.add('in'):iio.observe(e));
+
+/* 첫 화면 */
+const storm=()=>{const C=$('gl'),gl=C.getContext('webgl2',{antialias:true,alpha:false,powerPreference:'high-performance'}),key=$('run');
+  let run=-1,lit=calm,T=0,D=0,mx=0,my=0,sx=0,sy=0,W=0,H=0;
+  const word=()=>{key.textContent=lit?'다시 보기':'30분으로 줄여 보기';root.classList.toggle('lit',lit)};
+  const go=()=>{if(run>=0)return;if(lit){lit=false;word();T=0;run=-1;return}if(off){lit=true;word();draw(0);return}run=0;root.classList.add('hit');setTimeout(()=>root.classList.remove('hit'),220);setTimeout(()=>{lit=true;word()},520)};
+  key.addEventListener('click',()=>{const back=lit;go();if(back&&off)draw(0)});
+  let draw=()=>{};word();
+  if(!gl){if(!calm)setTimeout(()=>{if(!lit)go()},3600);return}
+  const ring=40,rows=small.matches?11:20,N=ring*rows,L=44;
+  const bg=`uniform float flood;uniform vec2 res;vec3 back(vec2 f){vec2 p=(f-.5*res)/res.y;float d=length(p);vec3 dark=vec3(.059,.090,.165)+vec3(.09,.1,.13)*exp(-d*d*3.2);return mix(dark,vec3(1.,.788,.192),1.-smoothstep(flood-.12,flood,d));}`;
+  const mk=(v,f)=>{const p=gl.createProgram();for(const[t,s]of[[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){const o=gl.createShader(t);gl.shaderSource(o,'#version 300 es\nprecision highp float;\n'+s);gl.compileShader(o);gl.attachShader(p,o)}gl.linkProgram(p);return{p,u:{}}};
+  const A=mk(`in vec2 q;void main(){gl_Position=vec4(q*2.,.9999,1.);}`,bg+`out vec4 o;void main(){o=vec4(back(gl_FragCoord.xy),1.);}`);
+  const B=mk(`in vec2 q;in vec4 s;in vec3 g;uniform float t,k,D,st,L,asp;uniform vec2 cam;out vec2 uv;out float z0;flat out float id,bl;
+   mat2 R(float a){float c=cos(a),s=sin(a);return mat2(c,s,-s,c);}
+   void main(){float e=smoothstep(s.w*.35,s.w*.35+.65,k);
+    float zz=mod(mix(s.y*L,g.x*L,e)+D,L)-L+1.2;
+    float tk=floor(t)+smoothstep(0.,.22,fract(t));
+    float a=mix(s.x*6.2832+t*(.10+.22*s.z),g.y*6.2832+tk*.0785*(mod(g.z,2.)*2.-1.),e);
+    float r=mix(2.5+pow(s.z,1.4)*9.,5.2,e);
+    vec3 p=vec3(q*vec2(1.18,1.56)*mix(1.,.62,e),0.);
+    p.yz=R((s.w*6.28+t*(.3+s.x))*(1.-e))*p.yz;p.xz=R((s.x*6.28+t*(.2+s.y*.5))*(1.-e))*p.xz;
+    p.xy=R(mix(s.z*6.28+t*.2,a-1.5708,e))*p.xy;
+    vec3 c=vec3(cos(a)*r*mix(clamp(asp*.75,.5,1.25),1.,e),sin(a)*r,zz);
+    c.xy+=vec2(sin(zz*.16+t*.5),cos(zz*.13+t*.4))*.7*(1.-e);
+    p+=c;p.z-=(q.y+.5)*st;p.xy-=cam*(1.-p.z*.02);
+    float f=1.55;gl_Position=vec4(p.x*f/asp,p.y*f,(-p.z*1.002-.2),-p.z);z0=zz;uv=q+.5;id=s.w;bl=step(abs(mod(g.y*40.+.5,10.)-.5),.5);}`,
+   bg+`uniform sampler2D tex;uniform float L,k,asp,veil;in vec2 uv;in float z0;flat in float id,bl;out vec4 o;
+   void main(){vec3 b=back(gl_FragCoord.xy);float n=floor(id*9.99);vec2 c=vec2(mod(n,5.),floor(n/5.));vec2 w=gl_FrontFacing?uv:vec2(uv.x,uv.y);
+    vec3 p=texture(tex,(c+vec2(w.x,1.-w.y))/vec2(5.,2.)).rgb;if(!gl_FrontFacing)p=vec3(.80,.83,.87);
+    p=mix(p,mix(vec3(1.),vec3(.059,.090,.165),bl),smoothstep(.55,.95,k));
+    float fade=smoothstep(-L+1.,-L*.55,z0)*(1.-smoothstep(-2.4,-.6,z0));
+    p=mix(p,b,bl*k*.75*(1.-smoothstep(.9,1.3,length((gl_FragCoord.xy-res*vec2(asp>1.?.30:.5,.52))/res/vec2(asp>1.?.36:.75,.34)))));p*=mix(mix(.34,1.,smoothstep(-L*.7,-5.,z0)),1.,k);
+    vec2 d=(gl_FragCoord.xy-res*vec2(asp>1.?.34:.5,asp>1.?.5:.52))/res/vec2(asp>1.?.42:.86,asp>1.?.40:.32);
+    float v=1.-veil*(1.-smoothstep(.55,1.25,length(d)));
+    o=vec4(mix(b,p,fade*v),1.);}`);
+  /* 그래픽 준비가 끝날 때까지 글을 막지 않고 기다린다 */
+  const ext=gl.getExtension('KHR_parallel_shader_compile'),wait=()=>{if(ext&&![A,B].every(m=>gl.getProgramParameter(m.p,ext.COMPLETION_STATUS_KHR)))return setTimeout(wait,30);boot()};
+  const boot=()=>{for(const m of[A,B]){if(!gl.getProgramParameter(m.p,gl.LINK_STATUS)){console.error(gl.getProgramInfoLog(m.p));if(!lit)go();return}for(const n of['flood','res','t','k','D','st','L','asp','cam','tex','veil'])m.u[n]=gl.getUniformLocation(m.p,n)}
+  const va=gl.createVertexArray();gl.bindVertexArray(va);
+  const at=(p,n,d,s,dv)=>{const l=gl.getAttribLocation(p,n);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(d),gl.STATIC_DRAW);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,s,gl.FLOAT,false,0,0);gl.vertexAttribDivisor(l,dv)};
+  let z=7;const rnd=()=>(z=(z*16807)%2147483647)/2147483647;for(let i=0;i<9;i++)rnd();
+  const S=[],G=[];for(let i=0;i<N;i++){S.push(rnd(),rnd(),rnd(),rnd());G.push(Math.floor(i/ring)/rows,(i%ring)/ring,Math.floor(i/ring))}
+  const Q=[-.5,-.5,.5,-.5,-.5,.5,.5,.5];at(B.p,'q',Q,2,0);at(B.p,'s',S,4,1);at(B.p,'g',G,3,1);
+  const vb=gl.createVertexArray();gl.bindVertexArray(vb);at(A.p,'q',Q,2,0);
+  /* 종이 열 장: 대표님이 혼자 하시는 일 */
+  const tx=gl.createTexture();const paper=()=>{const c=document.createElement('canvas');c.width=1280;c.height=676;const x=c.getContext('2d');
+    ['견적서','세금계산서','입금 확인','송장','문의 답장','영수증','재고','일정','블로그','정산'].forEach((w,i)=>{const X=i%5*256,Y=Math.floor(i/5)*338;x.save();x.translate(X,Y);x.fillStyle='#fff';x.fillRect(0,0,256,338);x.fillStyle='#0f172a';x.font='800 '+(w.length>4?44:54)+'px Pret';x.textBaseline='top';x.fillText(w,20,24);x.fillRect(20,92,216,5);
+      for(let r=0;r<7;r++){const y=116+r*29;x.fillStyle='#8d97a6';x.fillRect(20,y,60+(i*37+r*53)%80,11);x.fillStyle=r===6?'#0f172a':'#c3c9d3';x.fillRect(236-(34+(i*19+r*31)%46),y,34+(i*19+r*31)%46,11)}x.restore()});
+    gl.bindTexture(gl.TEXTURE_2D,tx);gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,c);gl.generateMipmap(gl.TEXTURE_2D);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE);gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE);const e=gl.getExtension('EXT_texture_filter_anisotropic');if(e)gl.texParameterf(gl.TEXTURE_2D,e.TEXTURE_MAX_ANISOTROPY_EXT,4)};
+  paper();document.fonts.load('800 54px Pret','견적서').then(()=>{paper();if(off)draw(0)});
+  const size=()=>{const r=Math.min(devicePixelRatio||1,small.matches?1.25:1.5);W=Math.round(C.clientWidth*r);H=Math.round(C.clientHeight*r);if(C.width!==W||C.height!==H){C.width=W;C.height=H}};
+  const ez=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+  let wall=0;draw=(dt,raw=dt)=>{size();T+=dt;wall=lit||run>=0?0:wall+raw;let v=2.2,st=0,k=0,fl=0;
+    if(run>=0){run+=raw;const u=run;const b=ez((u-.1)/.5)*(1-ez((u-1.15)/1.1));v=2.2+95*b;st=15*b;k=ez((u-1)/1.5);fl=ez((u-.35)/.75)*1.7;if(u>2.7)run=-1}
+    else if(lit){k=1;fl=1.7;v=1.5}else if(!off&&wall>3.6&&!calm){go()}
+    D+=v*dt;sx+=(mx-sx)*.05;sy+=(my-sy)*.05;gl.viewport(0,0,W,H);gl.enable(gl.DEPTH_TEST);gl.clear(gl.DEPTH_BUFFER_BIT);
+    for(const[m,a,n]of[[A,vb,0],[B,va,N]]){gl.useProgram(m.p);const u=m.u;gl.uniform1f(u.flood,fl);gl.uniform2f(u.res,W,H);gl.bindVertexArray(a);
+      if(n){gl.uniform1f(u.t,T);gl.uniform1f(u.k,k);gl.uniform1f(u.D,D%4400);gl.uniform1f(u.st,st);gl.uniform1f(u.L,L);gl.uniform1f(u.asp,W/H);gl.uniform2f(u.cam,sx,sy);gl.uniform1f(u.veil,.92-.45*(st/15));gl.uniform1i(u.tex,0);gl.drawArraysInstanced(gl.TRIANGLE_STRIP,0,4,n)}else{gl.disable(gl.DEPTH_TEST);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);gl.enable(gl.DEPTH_TEST)}}};
+  addEventListener('pointermove',e=>{mx=(e.clientX/innerWidth-.5)*2.4;my=-(e.clientY/innerHeight-.5)*1.6},{passive:true});
+  addEventListener('resize',()=>{if(off)draw(0)});draw(0);act(C,(t,dt,raw)=>draw(dt,raw))};wait();
+};requestAnimationFrame(()=>setTimeout(storm,0));
+
+/* 앱 59개가 날아와 숫자 59가 된다 */
+{const f=$('tiles'),five=['1111111','1000000','1000000','1000000','1111111','0000001','0000001','0000001','0000001','1111111'],nine=['1111111','1000001','1000001','1000001','1111111','0000001','0000001','0000001','0000001','1111111'],ic='aivisual localagent lens translate videoedit sub outlier breakdown youtube stock timeshift folder shelf screenshot openasset shortsfix mediavs resolutionviewer musicbox quest aiprogress claudeusage sync settingssync wireless'.split(' ');let n=0,h='';
+for(let r=0;r<10;r++)[five,nine].forEach((g,j)=>[...g[r]].forEach((c,x)=>{if(c==='1'){const q=(n*23)%59,im=q<25;h+=`<i class="${im?'im':''}" style="grid-area:${r+1}/${x+1+j*9};--i:${(n*37)%59};--x:${((n*71)%700)-350}px;--y:${((n*43)%620)-310}px;--r:${(n*97)%360-180}deg">${im?`<img src="media/icons/${ic[q]}.webp" width="176" height="176" alt="">`:''}</i>`;n++}}));f.innerHTML=h}
+/* 코드 줄 */
+{let h='';for(let i=0;i<34;i++){const a=[0,1,2,2,3,2,1][i%7]*18;h+=`<u style="margin-left:${24+a}px;width:${18+(i*37)%44}%;opacity:${[1,.45,.7,.3][i%4]}"></u>`}$('code').innerHTML=h+h}
+/* 숫자 세기 */
+const count=(el,end,txt)=>{if(calm){el.textContent=txt(end);return}const o=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;o.disconnect();const s=performance.now(),D=1900;(function f(n){const p=Math.min(1,(n-s)/D);el.textContent=txt(Math.round(end*(1-Math.pow(1-p,4))));if(p<1)requestAnimationFrame(f)})(s)},{threshold:.6});o.observe(el)};
+count($('lines'),200000,v=>v<10000?v.toLocaleString('ko-KR')+'줄':Math.floor(v/10000)+'만 줄');
+/* 조회수 점 7,930개: 점 하나가 1,000회 */
+{const c=$('dots'),x=c.getContext('2d'),n=7930;let P=null,w=0,h=0,r=1;const pick=(d)=>{const o=document.createElement('canvas');o.width=w;o.height=h;const g=o.getContext('2d');g.fillStyle='#fff';d(g);const a=g.getImageData(0,0,w,h).data,l=[];for(let y=0;y<h;y+=2)for(let q=0;q<w;q+=2)if(a[(y*w+q)*4+3]>128)l.push(q,y);const R=new Float32Array(n*2),m=l.length/2;for(let i=0;i<n;i++){const j=m?Math.floor(i*m/n):0;R[i*2]=l[j*2]||0;R[i*2+1]=l[j*2+1]||0}return R};
+ const set=()=>{r=Math.min(2,devicePixelRatio||1);w=c.width=Math.round(c.clientWidth*r);h=c.height=Math.round(c.clientHeight*r);const s=Math.min(w,h);
+  const tri=pick(g=>{const q=s*.4;g.beginPath();g.moveTo(w/2-q*.72,h/2-q);g.lineTo(w/2+q,h/2);g.lineTo(w/2-q*.72,h/2+q);g.fill()}),txt=pick(g=>{g.font=`800 ${Math.round(w*.36)}px Pret`;g.textAlign='center';g.textBaseline='middle';g.fillText('793만',w/2,h/2)});
+  const sc=new Float32Array(n*2);for(let i=0;i<n;i++){sc[i*2]=((i*7919)%10007)/10007*w;sc[i*2+1]=((i*104729)%10009)/10009*h}P=[sc,tri,txt]};
+ const d=t=>{if(!P||w!==Math.round(c.clientWidth*r))set();const L=9,q=t%L,e=v=>{v=Math.min(1,Math.max(0,v));return v*v*(3-2*v)};x.clearRect(0,0,w,h);x.fillStyle='#fff';const s=Math.max(1.6,1.5*r);for(let i=0;i<n;i++){const dl=(i%97)/97*.5,a=e((q-.2-dl)/1),b=e((q-2.8-dl)/1.1),z=e((q-8-dl)/.6),X=P[0][i*2]+(P[1][i*2]-P[0][i*2])*a+(P[2][i*2]-P[1][i*2])*b+(P[0][i*2]-P[2][i*2])*z,Y=P[0][i*2+1]+(P[1][i*2+1]-P[0][i*2+1])*a+(P[2][i*2+1]-P[1][i*2+1])*b+(P[0][i*2+1]-P[2][i*2+1])*z;x.fillRect(X,Y,s,s)}};
+ document.fonts.load('800 54px Pret','793만').then(()=>{set();if(off)d(6)});act(c,d)}
+
+/* 계산기 */
 const won=v=>{const m=Math.round(v/1e4),e=Math.floor(m/1e4),k=m%1e4;return (e?e+'억 ':'')+(k||!e?k.toLocaleString('ko-KR')+'만 ':'')+'원'};
-const calc=()=>{const n=+$('n').value,h=+$('h').value,c=+$('c').value,H=n*h*52,all=H*c;
-  $('on').textContent=n+'명';$('oh').textContent=h+'시간';$('oc').textContent=c.toLocaleString('ko-KR')+'원';
-  $('now').textContent=$('stay').textContent=won(all);$('back').textContent=won(all*.9);$('mo').textContent=won(all*.9/12);$('d').textContent=Math.floor(H*.9/8).toLocaleString('ko-KR')+'일'};
+$('cal').innerHTML=Array.from({length:260},(_,i)=>`<i style="--d:${i%26+Math.floor(i/26)}"></i>`).join('');const cells=[...$('cal').children];
+const calc=()=>{const n=+$('n').value,h=+$('h').value,c=+$('c').value,H=n*h*52,all=H*c,q=Math.round(260*h/40),k=Math.round(q*.1);
+  $('on').textContent=n+'명';$('oh').textContent=h+'시간';$('oc').textContent=c.toLocaleString('ko-KR')+'원';cells.forEach((e,i)=>e.className=i<k?'k':i<q?'y':'');
+  $('now').textContent=$('stay').textContent=won(all);$('back').textContent=won(all*.9);$('mo').textContent=won(all*.9/12);$('d').textContent=Math.floor(H*.9/8).toLocaleString('ko-KR')+'일';
+  const top=Math.max(all,26830000)*5,w=$('three').querySelectorAll('.ch');[all,26830000,all*.1].forEach((v,j)=>[...w[j].children].forEach((b,i)=>b.style.setProperty('--v',v*(i+1)/top*100)))};
 for(const i of['n','h','c'])$(i).addEventListener('input',calc);calc();
-// 보일 때만 재생한다
-let off=calm,wait=!calm;const hero=$('hero'),vs=[...document.querySelectorAll('video')],seen=new Set();
-const sync=()=>vs.forEach(v=>{if(!off&&seen.has(v)&&!(wait&&v===hero))v.play().catch(()=>{});else v.pause()});
-const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));sync()},{threshold:.2});
-vs.forEach(v=>io.observe(v));
-// 검은 칸이 줄어든 다음 첫 영상을 시작하고, 화면 폭이 바뀌면 맞는 영상으로 바꾼다
-if(wait)setTimeout(()=>{wait=false;sync()},1500);
-matchMedia('(max-width:860px)').addEventListener('change',()=>{hero.load();sync()});
-const B=$('still'),lab=()=>{B.textContent=off?'움직임 켜기':'움직임 멈추기';B.setAttribute('aria-pressed',off)};lab();
+
+/* 주판과 AI: 영수증 20장 더하기 */
+{const V=[12800,45000,8900,23500,67000,15400,9800,31200,54000,7600,18900,42300,26700,88000,13500,5900,36400,71000,19800,24300],sum=V.reduce((a,b)=>a+b),b=$('aba');let h='<path fill="none" stroke="#0f172a" stroke-width="16" d="M14 14h492v352H14z"/><path fill="#0f172a" d="M14 128h492v12H14z"/>';
+ for(let i=0;i<7;i++){const X=68+i*64;h+=`<path stroke="#4c5462" stroke-width="5" d="M${X} 22v336"/>`;for(let j=0;j<5;j++)h+=`<path class="b" fill="#0f172a" d="M${X-28} 0l15-13h26l15 13-15 13h-26z"/>`}b.innerHTML=h;const B=[...b.querySelectorAll('.b')];
+ const put=v=>{const s=String(v).padStart(7,'0');for(let i=0;i<7;i++){const d=+s[i],m=d%5;B[i*5].style.transform=`translateY(${d>4?108:48}px)`;for(let j=0;j<4;j++)B[i*5+1+j].style.transform=`translateY(${(j<m?160:248)+j*28}px)`}};
+ const f=v=>v.toLocaleString('ko-KR')+'원';$('rc').innerHTML=V.map(v=>`<i>${v.toLocaleString('ko-KR')}</i>`).join('');let was=-1;
+ const show=n=>{if(n===was)return;was=n;const v=V.slice(0,n).reduce((a,b)=>a+b,0);put(v);$('asum').textContent=f(v);$('an').textContent=n+'장';const ok=n>0;$('rc').classList.toggle('ok',ok);$('csum').textContent=ok?f(sum):'0원';$('cn').textContent=ok?'20장':'0장'};
+ show(calm?20:0);act($('duel'),t=>{const q=t%14.5;show(q<1?0:Math.min(20,Math.floor((q-1)/.58)+1))})}
+
+/* 마우스가 다니는 길 */
+{const p=$('way'),len=p.getTotalLength(),cur=$('cur'),bx=[...$('path').querySelectorAll('g.s')],pts=[[105,68],[455,58],[115,212],[325,218],[462,292],[285,372],[80,372]];
+ const tab=Array.from({length:201},(_,i)=>p.getPointAtLength(len*i/200)),pt=v=>{const q=v*200,i=Math.min(199,Math.floor(q)),f=q-i;return{x:tab[i].x+(tab[i+1].x-tab[i].x)*f,y:tab[i].y+(tab[i+1].y-tab[i].y)*f}};
+ const at=pts.map(([x,y])=>{let b=0,m=1e9;for(let i=0;i<=200;i++){const q=tab[i],d=(q.x-x)**2+(q.y-y)**2;if(d<m){m=d;b=i/200}}return b});at[0]=0;at[6]=1;
+ p.style.strokeDasharray=len;const set=t=>{const q=t%10.5,i=Math.min(6,Math.floor(q/1.4)),u=Math.min(1,Math.max(0,(q-i*1.4-.45)/.95)),e=u*u*(3-2*u),v=i<6?at[i]+(at[i+1]-at[i])*e:1,o=pt(v);p.style.strokeDashoffset=len*(1-v);cur.setAttribute('transform',`translate(${o.x+26} ${o.y+8})`);bx.forEach((g,j)=>g.classList.toggle('hot',j===i&&u<.1))};
+ if(calm){p.style.strokeDashoffset=0}else{set(0);act($('path'),set)}}
+
+/* 파일 이름 */
+{const R=[['GX010071.MP4','0708_144021.MP4'],['IMG_4402.JPG','0708_151806.JPG'],['GX010072.MP4','0708_152233.MP4'],['DJI_0193.MP4','0709_061540.MP4'],['IMG_4417.JPG','0709_063112.JPG'],['GX020072.MP4','0709_070455.MP4'],['VID_0031.MP4','0709_093018.MP4'],['DJI_0194.MP4','0709_111947.MP4'],['IMG_4460.JPG','0710_080226.JPG'],['GX010080.MP4','0710_094139.MP4'],['VID_0032.MP4','0710_122750.MP4'],['IMG_4471.JPG','0710_175304.JPG']],u=k=>R.concat(R).map((r,i)=>`<li><i style="--h:${(i%12)*47+190}"></i>${r[k]}</li>`).join('');$('rz').innerHTML=u(0);$('ra').innerHTML=u(1);
+ act($('rn'),t=>{$('rk').textContent=(128+Math.floor(t/.8)).toLocaleString('ko-KR')+'개'})}
+
+/* 영상은 보일 때만 재생한다 */
+const vs=[...document.querySelectorAll('video')],seen=new Set(),sync=()=>vs.forEach(v=>{if(!off&&seen.has(v))v.play().catch(()=>{});else v.pause()});
+const io=new IntersectionObserver(es=>{es.forEach(e=>e.isIntersecting?seen.add(e.target):seen.delete(e.target));sync()},{threshold:.2});vs.forEach(v=>io.observe(v));
+/* 상담 띠: 첫 화면을 지나면 나오고 신청 칸에서 사라진다 */
+{let a=true,b=false;const s=()=>$('dock').classList.toggle('on',!a&&!b);new IntersectionObserver(e=>{a=e[0].isIntersecting;s()}).observe($('gl'));new IntersectionObserver(e=>{b=e[0].isIntersecting||e[0].boundingClientRect.top<0;s()}).observe($('start'))}
+const B=$('still'),lab=()=>{B.textContent=off?'움직임 켜기':'움직임 멈추기';B.setAttribute('aria-pressed',off);root.classList.toggle('still',off)};lab();
 B.addEventListener('click',()=>{off=!off;lab();sync()});
+requestAnimationFrame(n=>{last=n;loop(n)});
+/* 흐르는 사진은 구역이 가까워지면 한꺼번에 받아 빈칸이 흐르지 않게 한다 */
+{const o=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.querySelectorAll('img').forEach(i=>i.loading='eager');o.unobserve(e.target)}}),{rootMargin:'1400px'});document.querySelectorAll('.chat,.flow').forEach(e=>o.observe(e))}
+
+/* 맨 위 시계: 보는 사람의 지금 시각. 멈추면 초까지만 보인다 */
+{const t=$('clk').querySelector('.t'),bar=$('clk').querySelector('s');t.innerHTML='00:00:00.000'.split('').map((c,i)=>`<i class="${i>7?'m ':''}${/\d/.test(c)?'':'c'}">${c}</i>`).join('');const I=[...t.children],was=[];
+ const f=()=>{const n=new Date(),p=(v,l=2)=>String(v).padStart(l,'0'),s=`${p(n.getHours())}:${p(n.getMinutes())}:${p(n.getSeconds())}.${p(n.getMilliseconds(),3)}`;for(let i=0;i<12;i++)if(!(off&&i>7)&&was[i]!==s[i])I[i].textContent=was[i]=s[i];if(!off)bar.style.transform=`scaleX(${n.getMilliseconds()/1000})`;requestAnimationFrame(f)};f()}
 </script>
 </body>
 </html>
