@@ -20,7 +20,7 @@
 @font-face{font-family:Pret;font-weight:500;src:url(font/p500.woff2) format("woff2");font-display:block}
 @font-face{font-family:Pret;font-weight:800;src:url(font/p800.woff2) format("woff2");font-display:block}
 /* 노란색은 돌려받은 시간에만 쓴다. 반복 업무는 검정이다. */
-:root{--ink:#16191f;--soft:#4c5462;--paper:#f0f4f7;--slot:#d5d9e1;--sun:#ffc931;--rail:76px;--pad:40px;--in:max(var(--pad),calc(50% - 560px));--gap:8px}
+:root{--ink:#16191f;--soft:#4c5462;--paper:#f0f4f7;--slot:#d5d9e1;--sun:#ffc931;--pad:40px;--in:max(var(--pad),calc(50% - 560px))}
 *{box-sizing:border-box;margin:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font:500 18px/1.65 Pret,system-ui,sans-serif;color:var(--ink);background:var(--paper);word-break:keep-all;overflow-wrap:break-word}
@@ -39,26 +39,22 @@ a{color:inherit}
 .top nav a{display:flex;align-items:center;height:44px;text-decoration:none;font-size:17px}
 .top nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 
-/* 금요일 시간표 */
-.day{width:min(100% - 2*var(--pad),1120px);margin:0 auto;display:grid;grid-template-columns:var(--rail) 1fr;gap:var(--gap) 0}
-.slot{height:60px;background:var(--slot);display:flex;align-items:center;padding:0 36px;font-weight:800}
-.hour{display:flex;align-items:center;color:var(--soft);font-weight:800}
-.after{--h:660px;height:var(--h);position:relative;background:var(--sun);overflow:hidden}
-.hours{height:660px;position:relative;color:var(--soft);font-weight:800}
-.hours span{position:absolute;left:0;line-height:1;transform:translateY(-50%)}
-.hours span:first-child{transform:none}.hours span:last-child{transform:translateY(-100%)}
-.work{position:absolute;inset:0;background:var(--ink);color:#fff;clip-path:inset(0 0 calc(100% - 72px) 0);z-index:2}
-.work .cap{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 36px;font-weight:800;font-size:22px}
-.work .cap b{min-width:5em;text-align:right;font-variant-numeric:tabular-nums}
-.work ul{list-style:none;padding:0 36px;display:grid;grid-template-columns:repeat(4,1fr);gap:0 24px}
-.work li{height:54px;display:flex;align-items:center;border-top:1px solid #343a46;color:#9aa3b2}
-.free{--fs:clamp(44px,5.9vw,74px);--vw:calc(100% - 6.1*var(--fs) - 20px);position:absolute;inset:72px 0 0;padding:44px 0 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) var(--vw);gap:0;align-items:center;border-top:var(--gap) solid var(--paper)}
+/* 첫 화면: 노란 칸에 제목과 영상, 그 아래 지금과 맡긴 뒤를 견주는 막대 두 줄 */
+.day{width:min(100% - 2*var(--pad),1120px);margin:0 auto}
+.free{--fs:clamp(44px,5.9vw,74px);--vw:min(100% - 6.1*var(--fs) - 20px,570px);height:540px;overflow:hidden;background:var(--sun);padding:44px 0 36px 36px;display:grid;grid-template-columns:minmax(0,1fr) var(--vw);align-items:center}
+.cmp{margin-top:28px;display:grid;gap:12px}
+.cmp .row{display:grid;grid-template-columns:150px minmax(0,1fr) 110px;align-items:center;font-weight:800;font-size:20px}
+.cmp .row b{text-align:right;font-size:28px;letter-spacing:-.03em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.cmp .bar{height:60px;position:relative;overflow:hidden;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 20px;white-space:nowrap}
+.cmp .got{background:var(--sun);color:var(--ink);padding-left:calc(10% + 20px)}
+.cmp .got::before{content:"";position:absolute;inset:0;background:var(--ink);transform:scaleX(.1);transform-origin:0 50%}
+.cmp .ex{color:var(--soft);font-size:16px;padding-left:150px;max-width:none}
 .free h1{position:relative;z-index:1;font-size:var(--fs);white-space:nowrap;line-height:1.08;letter-spacing:-.05em}
 .free .sub{margin-top:26px;font-size:clamp(19px,1.6vw,23px);line-height:1.5;font-weight:800}
 /* 첫 화면 영상: 노란 바탕이 칸 색과 같아 테두리 없이 이어진다. 큰 화면과 휴대폰이 서로 다른 영상을 쓴다 */
 .hero{width:100%;height:auto;aspect-ratio:16/15;margin:-44px 0 -36px;align-self:center;background:url(media/hero_pc.jpg) 0 0/100% 100%;-webkit-mask:linear-gradient(90deg,#0000,#000 5%,#000 98%,#0000),linear-gradient(#000 88%,#0000);-webkit-mask-composite:source-in;mask:linear-gradient(90deg,#0000,#000 5%,#000 98%,#0000) intersect,linear-gradient(#000 88%,#0000)}
-.play .work{animation:shrink 1.25s cubic-bezier(.7,0,.15,1) 1s backwards}
-@keyframes shrink{from{clip-path:inset(0 0 0 0)}}
+.play .got::before{animation:shrink 1.25s cubic-bezier(.7,0,.15,1) 1s backwards}
+@keyframes shrink{from{transform:scaleX(1)}}
 
 section{padding:120px var(--in) 0}
 .lead{margin-top:20px;font-size:20px;color:var(--soft)}
@@ -182,13 +178,11 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 @media(max-width:860px){
   .bars{margin:36px 0 48px}.bars li{grid-template-columns:minmax(0,1fr) auto;height:88px;align-content:center;gap:10px;font-size:17px}.bars i{grid-column:1/-1;grid-row:2}.bars u{height:32px}.read,.refund{grid-template-columns:minmax(0,1fr);gap:32px}.read{margin-top:56px}.refund .b{font-size:19px}
   .fix{grid-template-columns:minmax(0,1fr);gap:36px}.fix .b{font-size:19px}.cnt li{grid-template-columns:40px 112px minmax(0,1fr) 52px;gap:0 10px;height:54px;font-size:16px}.cnt img{width:40px;height:40px}
-  :root{--rail:68px;--pad:20px}.day{width:100%}.hours span,.hour{padding-left:20px}.slot,.work .cap,.work ul{padding-left:20px;padding-right:20px}
+  :root{--pad:20px}.day{width:100%}
   body{font-size:17px}
   .top{height:60px}.top nav{gap:18px}.top nav a{font-size:16px}.top nav a:not(:last-child):not(:first-child){display:none}
-  .hour,.hours span{font-size:15px}
-  .hours,.after{height:690px}
-  .work .cap{font-size:17px}.work ul{grid-template-columns:repeat(2,1fr)}
-  .free{--fs:clamp(33px,10.6vw,64px);grid-template-columns:minmax(0,1fr);padding:28px 20px 24px;align-content:space-between}.free>div{display:contents}.free .sub{order:2;margin-top:0;font-size:18px}.free .sub br{display:none}.hero{width:min(100% + 40px,320px);aspect-ratio:1;margin:-36px -20px 0;order:1;justify-self:center;background-image:url(media/hero_m.jpg);-webkit-mask:linear-gradient(#0000,#000 6%,#000 90%,#0000);mask:linear-gradient(#0000,#000 6%,#000 90%,#0000)}
+  .cmp{margin-top:24px;padding:0 20px;gap:16px}.cmp .row{grid-template-columns:minmax(0,1fr) 128px;gap:6px 12px;font-size:18px}.cmp .row b{font-size:24px;line-height:1.2}.cmp .bar{grid-row:2;grid-column:1/-1;height:48px;padding:0 14px;font-size:16px}.cmp .got{padding-left:calc(10% + 12px)}.cmp .ex{padding-left:0;font-size:15px;line-height:1.5}
+  .free{--fs:clamp(33px,10.6vw,64px);grid-template-columns:minmax(0,1fr);height:auto;min-height:470px;padding:28px 20px 24px;align-content:space-between}.free>div{display:contents}.free .sub{order:2;margin-top:0;font-size:18px}.free .sub br{display:none}.hero{width:min(100% + 40px,270px);aspect-ratio:1;margin:-36px -20px 0;order:1;justify-self:center;background-image:url(media/hero_m.jpg);-webkit-mask:linear-gradient(#0000,#000 6%,#000 90%,#0000);mask:linear-gradient(#0000,#000 6%,#000 90%,#0000)}
   section{padding-top:88px}
   .lead{font-size:18px}
   .calc{grid-template-columns:minmax(0,1fr);gap:32px}.calc label{margin-top:28px}
@@ -209,8 +203,8 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
   .say{margin-top:48px;padding:22px 20px}
 }
 @media(max-width:480px){.top nav a:first-child{display:none}.top .who{font-size:18px}}
-@media(max-width:345px){.top .who{font-size:16px}.top{gap:8px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play .work{animation:none}.week .bar{transition:none}}
+@media(max-width:345px){.top .go{padding:0 12px;white-space:nowrap}.top .who{font-size:16px}.top{gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.play .got::before{animation:none}.week .bar{transition:none}}
 /* 글꼴이 늦게 와도 첫 화면이 밀리지 않게 부제를 두 줄 높이로 고정 */
 @media(min-width:370px) and (max-width:480px){.free .sub{height:3em}}
 </style>
@@ -223,14 +217,14 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 
 <main id="top">
 <div class="day">
-  <div class="hour">오전</div><div class="slot">사람이 해야 하는 일</div>
-  <div class="hours" aria-hidden="true"><span style="top:0">1시</span><span style="top:20%">2시</span><span style="top:40%">3시</span><span style="top:60%">4시</span><span style="top:80%">5시</span><span style="top:100%">6시</span></div>
-  <div class="after">
-    <div class="work"><div class="cap"><span>직원의 반복 업무</span><b id="left">30분</b></div><ul id="rows" aria-hidden="true"></ul></div>
     <div class="free">
       <div><h1>복사 붙여넣기에<br>월급을 주고<br>계십니다</h1><p class="sub">그 일을 AI로 10분의 1까지 줄이세요. <br>대표님 대신 만들어 드립니다.</p></div>
       <video class="hero" id="hero" width="1280" height="1200" muted loop playsinline preload="auto" aria-label="실행 키를 누르자 높이 쌓인 서류가 흩어져 시계가 되고, 밤 9시에서 6시로 되감긴 뒤 얇은 한 묶음으로 정리되는 장면. 키의 글자는 완료로 바뀐다"><source src="media/hero_m.mp4" type="video/mp4" media="(max-width:860px)"><source src="media/hero_pc.mp4" type="video/mp4"></video>
     </div>
+  <div class="cmp">
+    <div class="row"><span>지금</span><div class="bar">옮겨 적고, 붙여넣고, 다시 더하기</div><b>5시간</b></div>
+    <div class="row"><span>AI에 맡긴 뒤</span><div class="bar got">4시간 30분을 돌려받습니다</div><b id="left">30분</b></div>
+    <p class="ex">직원이 하루 5시간 쓰던 반복 업무를 예로 들었습니다. 10분의 1은 목표입니다.</p>
   </div>
 </div>
 
@@ -557,8 +551,6 @@ footer.end{min-height:88px;padding:16px var(--in);display:flex;align-items:cente
 <script>
 const $=i=>document.getElementById(i),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 첫 화면: 반복 업무 5시간이 30분으로 줄어든다
-const jobs=['출퇴근 기록 옮겨 적기','급여명세서 한 장씩','파일 열고 복사','붙여넣기','매출 다시 더하기','이름 바꿔 저장','오타 찾기','보고서에 옮기기'];
-for(let i=0;i<48;i++){const l=document.createElement('li');l.textContent=jobs[(i*3+(i>>2))%8];$('rows').append(l)}
 if(!calm){const L=$('left');L.textContent='5시간';const t0=performance.now()+1000,D=1250;
   const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/D)),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2,m=Math.round((300-270*e)/10)*10;
     L.textContent=span(m);if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}
