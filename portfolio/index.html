@@ -2089,10 +2089,12 @@ if(location.hostname==='taetaego.github.io'&&!n.webdriver&&n.doNotTrack!=='1'&&!
     try{fetch(U,{method:'POST',body:b,keepalive:true}).catch(old)}catch(e){old()}};
   const from={kakao:/kakao/,naver:/naver/,google:/google/,instagram:/instagram/,youtube:/youtu/,daangn:/daangn|karrot/,soomgo:/soomgo/,kmong:/kmong/,facebook:/facebook|fb\./,threads:/threads/,tiktok:/tiktok/},r=(q.get('utm_source')||document.referrer).toLowerCase();
   hit('visit');if(matchMedia('(max-width:860px)').matches)hit('phone');hit('from-'+(r?Object.keys(from).find(k=>from[k].test(r))||'etc':'direct'));
+  // 메타 광고 시안마다 따로 센다: 광고 주소의 utm_content=ad1(1안)부터 ad9까지만 받는다. 온 사람 ad1-visit, 상담 단추 ad1-tap, 카카오톡 ad1-talk
+  const ad=(/^ad[1-9]$/.exec(q.get('utm_content'))||[])[0],had=k=>ad&&hit(ad+'-'+k);had('visit');
   // 화면 한가운데에 0.6초 넘게 머문 구역만 본 것으로 친다(단추를 눌러 휙 지나간 구역은 빼려고)
   const T=new Map,io=new IntersectionObserver(L=>L.forEach(x=>{clearTimeout(T.get(x.target));if(x.isIntersecting)T.set(x.target,setTimeout(()=>hit('see-'+x.target.dataset.s),600))}),{rootMargin:'-49% 0px -49% 0px'});
   document.querySelectorAll('main>[data-s]').forEach(e=>io.observe(e));
-  addEventListener('click',e=>{const a=e.target.closest('a[href="#start"],.say');if(a){hit(a.matches('.say')?'talk':'tap-'+(a.closest('[data-s]')||{dataset:{s:'etc'}}).dataset.s);send()}});
+  addEventListener('click',e=>{const a=e.target.closest('a[href="#start"],.say');if(a){const say=a.matches('.say');hit(say?'talk':'tap-'+(a.closest('[data-s]')||{dataset:{s:'etc'}}).dataset.s);had(say?'talk':'tap');send()}});
   setTimeout(send,4000);document.addEventListener('visibilitychange',()=>document.hidden&&send());addEventListener('pagehide',send);
 }}
 </script>
