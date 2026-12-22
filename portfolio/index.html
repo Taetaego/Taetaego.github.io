@@ -1595,7 +1595,7 @@ main :where(section p,details p){text-wrap:pretty}
     </div>
   </div>
   <div class="buy">
-    <h3>좋다는 프로그램은 어림잡아<br>300만 원어치를 사서 써 봤습니다</h3>
+    <h3>좋다는 프로그램은 어림잡아 <br>300만 원어치를 사서 써 봤습니다</h3>
     <dl>
       <div><dt><i class="ic" aria-hidden="true">&#xe30c;</i>컴퓨터 <b>21개</b></dt><dd><ul><li class="on">BetterTouchTool</li><li class="on">Keyboard Maestro</li><li class="on">Alfred 6</li><li>MacWhisper</li><li>Whisper Mate</li><li>CleanShot X</li><li>Elmedia Player</li><li>Yoink</li><li>Magnet</li><li>PopClip</li><li>Default Folder X</li><li>Foldery</li><li>iStat Menus 6</li><li>UpNote</li><li>SimpleMind Pro</li><li>MiMind</li><li>Presentify</li><li>HazeOver</li><li>Pro Mouse</li><li>Text Scanner</li><li>WinSnap</li></ul></dd></div>
       <div><dt><i class="ic" aria-hidden="true">&#xe7ba;</i>휴대폰 <b>11개</b></dt><dd><ul><li>Tasker</li><li>Texpand</li><li>Smart Tools 2</li><li>Moon+ Reader Pro</li><li>Calendar Alarm</li><li>Currency Converter</li><li>Compass</li><li>Linga</li><li>속뜻사전</li><li>동아 새국어사전</li><li>Prime 영한사전</li></ul></dd></div>
@@ -2084,7 +2084,9 @@ if(location.hostname==='taetaego.github.io'&&!n.webdriver&&n.doNotTrack!=='1'&&!
   const day=new Date(Date.now()+324e5).toISOString().slice(0,10),U='https://question-pages-45aae-default-rtdb.asia-southeast1.firebasedatabase.app/pages/v100x/answers.json?x-http-method-override=PATCH&print=silent';
   const seen=new Set((ls(()=>sessionStorage.getItem(K))||'').split(' '));let box={};
   const hit=k=>{if(!seen.has(k)){seen.add(k);box[day+'_'+k+'/at']={'.sv':{increment:1}}}};
-  const send=()=>{if(Object.keys(box).length&&n.sendBeacon(U,new Blob([JSON.stringify(box)],{type:'text/plain'}))){box={};ls(()=>sessionStorage.setItem(K,[...seen].join(' ')))}};
+  // fetch를 먼저 쓴다: 광고 차단이 켜진 브라우저는 sendBeacon을 조용히 막아 하나도 안 세졌다(2026-12-22 진짜 브라우저로 확인). 안 되면 sendBeacon
+  const send=()=>{if(!Object.keys(box).length)return;const b=JSON.stringify(box),old=()=>n.sendBeacon(U,new Blob([b],{type:'text/plain'}));box={};ls(()=>sessionStorage.setItem(K,[...seen].join(' ')));
+    try{fetch(U,{method:'POST',body:b,keepalive:true}).catch(old)}catch(e){old()}};
   const from={kakao:/kakao/,naver:/naver/,google:/google/,instagram:/instagram/,youtube:/youtu/,daangn:/daangn|karrot/,soomgo:/soomgo/,kmong:/kmong/,facebook:/facebook|fb\./,threads:/threads/,tiktok:/tiktok/},r=(q.get('utm_source')||document.referrer).toLowerCase();
   hit('visit');if(matchMedia('(max-width:860px)').matches)hit('phone');hit('from-'+(r?Object.keys(from).find(k=>from[k].test(r))||'etc':'direct'));
   // 화면 한가운데에 0.6초 넘게 머문 구역만 본 것으로 친다(단추를 눌러 휙 지나간 구역은 빼려고)
