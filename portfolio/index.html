@@ -4,16 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>100배속연구소, AI 업무 자동화</title>
-<meta name="description" content="AI, 배우다 지치셨죠? 대표님 일에 맞는 AI는 제가 만들어 드립니다. 하루 8시간 업무 시간을 반으로 줄여드립니다.">
+<meta name="description" content="어제도 하고 오늘도 하신 그 일, 내일도 하시겠습니까? 반복 업무를 반으로 줄여드립니다. 대표님 일에 맞는 AI는 제가 만들어 드립니다.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="100배속연구소">
 <meta property="og:title" content="대표님, 시간 낭비하지 마세요">
-<meta property="og:description" content="AI, 배우다 지치셨죠? 대표님 일에 맞는 AI는 제가 만들어 드립니다. 하루 8시간 업무 시간을 반으로 줄여드립니다.">
+<meta property="og:description" content="어제도 하고 오늘도 하신 그 일, 내일도 하시겠습니까? 반복 업무를 반으로 줄여드립니다. 대표님 일에 맞는 AI는 제가 만들어 드립니다.">
 <meta property="og:image" content="https://taetaego.github.io/portfolio/media/og.jpg">
 <meta property="og:url" content="https://taetaego.github.io/portfolio/">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0f172a">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%2316191f' d='M0 0h32v8H0z'/%3E%3Cpath fill='%23ffc931' d='M0 10h32v22H0z'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="16x16" href="media/favicon/tab-16.png?v=1">
+<link rel="icon" type="image/png" sizes="32x32" href="media/favicon/tab-32.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="media/favicon/home-192.png?v=1">
+<link rel="apple-touch-icon" href="media/favicon/home-180.png?v=1">
 <link rel="preload" href="font/p800.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/p500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="font/ic.woff2" as="font" type="font/woff2" crossorigin>
@@ -426,6 +429,7 @@ section.ten,#three{background-color:#fff}
 @font-face{font-family:Pret3;font-weight:300;src:url(data:font/woff2;base64,d09GMgABAAAAAATMAA4AAAAAC1wAAAR7AAFOmAAAAAAAAAAAAAAAAAAAAAAAAAAAG3QcMAZgAFQKglSCGgE2AiQDHAsQAAQgBY1IByAXJBgQGyMKEZWcdwl+HNhtXAOMHK8SspimFq1Q+Q8CrKsq6TS44s0B5BMCfvDwQNz811gWeGCdtzmgwCIMPJPwk00ea3M/H5WIHINi9nmcQdNrMpLy2/f7/epXu/E3PV8ioREqIVPa5aLnSUQWPIp6ImnKlkgk8UxIlj0zL1RCIpSKeSH6qj022rKwiDgnIuK9PQoCOHJQDG2qUqsRsd3a9+lKbK/2g/oQiwLsiSlr5wF9sHDFKbJQsEjxPw+ppEPQAOH/BEEnIXQDCHTJXORxhryhhwAAgErniVzo0Gt1FVj0KZAn+snJHVTEeWMgAgAAoGKjxg05Trrbrcwl/6Nx/gniKyAAqtHXA+nwgAQaiEUjQCxKOcBjkZR05Np5fxe3W4XDIL5v+EX4Qe0ctbWc6xFuT9wEEAAH1AeGAxbwAAAokvYPI2JPKc+PVUqNdEx3mDvpVdPGt587ju4Oj9ZjhkVpkcMd0zOcka7ydXdYYPx4TCPHjhg5Qviad9n0xEi82G8N/SH6F1937X8x0mnrtu3QatTnUTU7vPc+LM50I1dM96e5VmX5MPnzuJpdOvQb369shtCw/cPocHzxiM2hOkMwliGrQ1dH5EtfKXHA7dT46SG/55y06ePeiT415tL9eaXO0OPm8VK90jXL0KP+cnpkaJauV6njz8vmbPa42ZGcx5cfxz2WD+mrz0dlGOTrtgKo9l9FPUYggJjnr9t+4kLbiFLfLM0C4PmmmQHAuzo9ZlLlvxpLjWqASQIQMPcq+1ioQhXVtojUT8xhvvgKxpnjT/tsq9WRUE3MpgoCmFJRFOGh5LMiOYtGxDZQCiQS0lGKpEAr0hShx1qlJV0yy8mQjoNkBpV4aLPCMkR2mE0WI1c+1W6tN8gP0qnpFCikb6dIYvXXrzcKJ5F/GDHrwyGxhAL/QEVJRQVYIDdg6uPBiOVdEGPLCamQEUBOACwdf+O9UOzhBjllBVUlTV0DRycHXa/iefv5VEcQZoC5PIfFKU9ABEAwhIMI3VX268FZFHxwF5gxs48DTkQABM1XLB8n4+FO3L+LA/bg+EKX4T0B5tnsBioZnScGEXEAgELRFGYUMa3OVimxT8IGzGTaaiGRzj4kUGvFbj6shAARh91TEZ4P9jA4HiSGJFIlO4W7wEZk2rNUhFhj5pDS9hYBBuYWUolW+lbqa6Wp9DlQVdDN8j5JrI2rNRdq71yE2J7TDxPsxs0DTr67CeLr2uAW0XXdKgYsugK2lk7doMxyKwQuSMtcFURSt0C585+sDY3sjW3sjRwcgaEwemZircsqPLQzFERmJ3O4dGasUnkvdlQSLrEtXFjI6coSHcX+2YlNSvBpK1Dg03UXHSVLwGO1rjV1RtQLX7kmHW6o7CZDmM1HtyqXoiyDwUtgw1rmAdYvney5RfeOfJpAOB8/f2nxhIl0Is9NgRfiAUA8enZSr+qAjNQLwh+wNBkWTy4kd9hjRRtjS+viFVbuS/h1K/X/nWVFUfLnL9hbcMIr0nz9FccUm3K2JDi9B8jvrBI/AA==) format('woff2')}
 :root{--pad:max(40px,env(safe-area-inset-left,0px))}
 .top{height:76px;background-color:var(--paper)}
+.top .who{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px}.who-n{display:block;font-weight:800;line-height:1.2}.who-s{display:block;font-size:13px;font-weight:500;line-height:16px;letter-spacing:0;color:var(--soft)}
 .top .go:hover{background:#334155}
 .fs{background-color:var(--paper);text-align:center;padding:14px var(--in) 104px;container-type:inline-size}
 .fs h1{font-size:clamp(64px,min(8.6vw,14.5svh),128px);line-height:1.06;letter-spacing:-.02em}
@@ -681,14 +685,28 @@ mark.w{background-size:0 100%}
 @media(prefers-reduced-motion:reduce){.wl-in i:not(.ic){animation:none}}
 /* 채팅 글의 자간을 물려받아 작은 이름표 글자가 붙던 것 */
 .tpl u{letter-spacing:0}
-/* ── 92: 일정표에 점심 한 줄과 아이콘 ── */
-.sched .dm .ic{font-size:26px}
-.sched .dm b small{margin-left:auto}
-.sched .ds{gap:10px}
-.sched .tn-l .ds{grid-column:2/-1;background-color:var(--paper);border:0;color:#475569;justify-content:center;height:44px}
+/* ── 사흘 일정표: 어제와 오늘은 같은 일, 내일은 AI가 가져간 자리에 돌려받은 시간 ── */
+.d3{margin-top:44px;display:grid;gap:8px}
+.d3-r{display:grid;grid-template-columns:56px repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.d3-h span{font-size:22px;font-weight:800;line-height:1.3;padding-left:4px}
+.d3-t{align-self:center;font-size:17px;font-weight:800;color:var(--soft)}
+.d3-k,.d3-o,.d3-c{height:76px;border-radius:12px;box-sizing:border-box}
+.d3-k,.d3-o,.d3-c em{display:flex;align-items:center;gap:12px;padding:0 20px;font-style:normal;font-size:19px;font-weight:800;line-height:1.3;letter-spacing:-.02em;white-space:nowrap}
+.d3-k{background:var(--ink);color:#fff}
+.d3-o{background:#fff;border:2px solid var(--ink);padding:0 18px}
+.d3-c{position:relative;overflow:hidden;background:var(--sun)}
+.d3-c em{height:100%;color:var(--ink)}
+.d3-c em small{display:block;font-size:14px;font-weight:500;letter-spacing:0}
+.d3-c .d3-k{position:absolute;inset:-1px;height:auto;border-radius:0;transition:transform .7s cubic-bezier(.6,0,.2,1);transition-delay:calc(var(--i)*.4s + .9s)}
+.d3.in .d3-c .d3-k{transform:translateX(101%)}
+.d3 .ic{font-size:26px}
 .tn-n{margin-top:26px;max-width:none;font-size:20px;font-weight:800}
-@media(max-width:860px){.sched .dm .ic{font-size:21px}.sched .ds{gap:6px}.sched .tn-l .ds{height:38px}.tn-n{font-size:17px;margin-top:20px}}
-@media(max-width:360px){.sched .dm .ic{display:none}}
+.tn-n+.fine{margin-top:8px}
+@media(max-width:860px){.d3{margin-top:30px;gap:6px}.d3-r{grid-template-columns:34px repeat(3,minmax(0,1fr));gap:5px}.d3-h span{font-size:17px;padding-left:2px}.d3-t{font-size:14px}.d3-k,.d3-o,.d3-c{height:66px;border-radius:10px}.d3-k,.d3-o,.d3-c em{padding:0 8px;font-size:clamp(13px,3.7vw,17px);gap:6px}.d3-c em small{font-size:12px}.tn-n{font-size:17px;margin-top:20px}.d3-o{padding:0 6px}}
+@media(max-width:560px){.d3 .ic{display:none}}
+@media(max-width:374px){.d3-r{grid-template-columns:28px repeat(3,minmax(0,1fr));gap:4px}.d3-k,.d3-o,.d3-c em{padding:0 5px;letter-spacing:-.02em}.d3-o{padding:0 3px}}
+@media(max-width:345px){section.ten h2{font-size:31px}.d3-c em small{white-space:normal;line-height:1.25}}
+@media(prefers-reduced-motion:reduce){.d3-c .d3-k{transition:none}}
 /* ── 92: 실수 구역. 통장과 장부에서 다른 줄 찾기 ── */
 #miss{background-color:var(--paper)}
 #miss>h2{font-size:clamp(46px,8vw,118px);letter-spacing:-.02em;line-height:1.08}
@@ -1351,7 +1369,7 @@ main :where(section p,details p){text-wrap:pretty}
 <body>
 <div data-s="top" class="clk" id="clk"><p>대표님의 시간은 지금도 갑니다</p><div class="t" aria-hidden="true"></div></div>
 <header class="top">
-  <a class="who" href="#top">100배속연구소</a>
+  <a class="who" href="#top"><b class="who-n">100배속연구소</b><span class="who-s">반복 업무 자동화</span></a>
   <nav aria-label="바로 가기"><a href="#made">만든 것</a><a href="#apps">앱</a><a href="#talk">후기</a><a href="#learn">맡길 일</a><a class="go" href="#start">무료 10분 통화 상담</a></nav>
 </header>
 
@@ -1359,7 +1377,7 @@ main :where(section p,details p){text-wrap:pretty}
 <div data-s="hero" class="fs">
   <h1><span class="fs-a">대표님,</span> <span class="fs-b">시간 <br class="mb">낭비하지 마세요</span></h1>
   <div class="fs-r">
-    <p class="fs-p"><b>AI, 배우다 지치셨죠?</b> <br class="mb">대표님 일에 맞는 AI는 제가 만들어 드립니다.<br><mark>하루 8시간 업무 시간을 반으로 줄여드립니다.</mark><br><b>맞춤형 프로그램이 사람의 실수까지 없앱니다.</b></p>
+    <p class="fs-p"><b>AI, 배우다 지치셨죠?</b> <br class="mb">대표님 일에 맞는 AI는 제가 만들어 드립니다.<br><mark>어제도 하고 오늘도 하신 그 일, <br class="mb">내일도 하시겠습니까?</mark><br><b>맞춤형 프로그램이 사람의 실수까지 없앱니다.</b></p>
     <div class="fs-go" id="fsgo"><a href="#start">무료 10분 통화 상담</a><a class="gh" href="#made">만든 것 보기</a></div>
   </div>
   <div class="ab" id="ab" role="img" aria-label="왼쪽은 월말 정산 하나를 직접 하느라 창 다섯 개를 오가며 실수하고 되돌리는 화면, 오른쪽은 자료를 넣으면 정산, 출퇴근, 영상, 쇼츠, 입찰, 견적서, 블로그, 번역이 차례로 끝나는 화면">
@@ -1438,22 +1456,19 @@ main :where(section p,details p){text-wrap:pretty}
   </ul>
 </section>
 
-<section data-s="ten" class="ten" aria-label="점심을 뺀 하루 8시간 중 반복 업무 4시간을 AI가 맡는 일정표">
-  <p class="hd"><span>대표님이 일하는 시간</span><b class="flip" data-in><i>8시간</i><i>4시간</i></b></p>
-  <div class="sched" data-in>
-    <div class="hr cols"><span></span><span>대표님</span><span>AI</span></div>
-    <div class="hr"><span class="dh">9시</span><span class="dm ds"><i class="ic" aria-hidden="true">&#xe8af;</i>손님 상담</span><span class="da"></span></div>
-    <div class="hr mv" style="--i:0"><span class="dh">10시</span><span class="dm"><b><i class="ic" aria-hidden="true">&#xf1b6;</i>견적서<small>AI</small></b><em><i class="ic" aria-hidden="true">&#xf106;</i>새 손님 찾기</em></span><span class="da"></span></div>
-    <div class="hr"><span class="dh">11시</span><span class="dm ds"><i class="ic" aria-hidden="true">&#xf0d4;</i>거래처 통화</span><span class="da"></span></div>
-    <div class="hr tn-l"><span class="dh">12시</span><span class="dm ds"><i class="ic" aria-hidden="true">&#xe56c;</i>점심</span></div>
-    <div class="hr mv" style="--i:1"><span class="dh">1시</span><span class="dm"><b><i class="ic" aria-hidden="true">&#xe0c9;</i>문의 답장<small>AI</small></b><em><i class="ic" aria-hidden="true">&#xe90f;</i>새 상품 만들기</em></span><span class="da"></span></div>
-    <div class="hr mv" style="--i:2"><span class="dh">2시</span><span class="dm"><b><i class="ic" aria-hidden="true">&#xef63;</i>입금 확인<small>AI</small></b><em><i class="ic" aria-hidden="true">&#xf1a2;</i>가족과 시간</em></span><span class="da"></span></div>
-    <div class="hr"><span class="dh">3시</span><span class="dm ds"><i class="ic" aria-hidden="true">&#xeb91;</i>결정할 일</span><span class="da"></span></div>
-    <div class="hr mv" style="--i:3"><span class="dh">4시</span><span class="dm"><b><i class="ic" aria-hidden="true">&#xea5f;</i>정산<small>AI</small></b><em><i class="ic" aria-hidden="true">&#xe16b;</i>쉬기</em></span><span class="da"></span></div>
-    <div class="hr"><span class="dh">5시</span><span class="dm ds"><i class="ic" aria-hidden="true">&#xf0c5;</i>직접 확인</span><span class="da"></span></div>
+<section data-s="ten" class="ten" aria-label="어제와 오늘 똑같이 하던 반복 업무 네 가지를 내일은 AI가 맡는 사흘 일정표">
+  <h2>어제와 오늘은 똑같아도<br>내일은 다릅니다</h2>
+  <div class="d3" data-in>
+    <div class="d3-r d3-h"><span></span><span>어제</span><span>오늘</span><span>내일</span></div>
+    <div class="d3-r" style="--i:0"><span class="d3-t">아침</span><b class="d3-k"><i class="ic" aria-hidden="true">&#xe0c9;</i>문의 답장</b><b class="d3-k"><i class="ic" aria-hidden="true">&#xe0c9;</i>문의 답장</b><span class="d3-c"><em><i class="ic" aria-hidden="true">&#xe90f;</i><span>새 상품 만들기<small>답장은 AI가</small></span></em><b class="d3-k" aria-hidden="true"><i class="ic" aria-hidden="true">&#xe0c9;</i>문의 답장</b></span></div>
+    <div class="d3-r"><span class="d3-t">낮</span><b class="d3-o"><i class="ic" aria-hidden="true">&#xe8af;</i>손님 상담</b><b class="d3-o"><i class="ic" aria-hidden="true">&#xf0d4;</i>거래처 통화</b><b class="d3-o"><i class="ic" aria-hidden="true">&#xeb91;</i>결정할 일</b></div>
+    <div class="d3-r" style="--i:1"><span class="d3-t">오후</span><b class="d3-k"><i class="ic" aria-hidden="true">&#xf1b6;</i>견적서</b><b class="d3-k"><i class="ic" aria-hidden="true">&#xf1b6;</i>견적서</b><span class="d3-c"><em><i class="ic" aria-hidden="true">&#xf106;</i><span>새 손님 찾기<small>견적서는 AI가</small></span></em><b class="d3-k" aria-hidden="true"><i class="ic" aria-hidden="true">&#xf1b6;</i>견적서</b></span></div>
+    <div class="d3-r" style="--i:2"><span class="d3-t">저녁</span><b class="d3-k"><i class="ic" aria-hidden="true">&#xef63;</i>입금 확인</b><b class="d3-k"><i class="ic" aria-hidden="true">&#xef63;</i>입금 확인</b><span class="d3-c"><em><i class="ic" aria-hidden="true">&#xf1a2;</i><span>가족과 시간<small>입금 확인은 AI가</small></span></em><b class="d3-k" aria-hidden="true"><i class="ic" aria-hidden="true">&#xef63;</i>입금 확인</b></span></div>
+    <div class="d3-r" style="--i:3"><span class="d3-t">밤</span><b class="d3-k"><i class="ic" aria-hidden="true">&#xea5f;</i>정산</b><b class="d3-k"><i class="ic" aria-hidden="true">&#xea5f;</i>정산</b><span class="d3-c"><em><i class="ic" aria-hidden="true">&#xe16b;</i><span>쉬기<small>정산은 AI가</small></span></em><b class="d3-k" aria-hidden="true"><i class="ic" aria-hidden="true">&#xea5f;</i>정산</b></span></div>
   </div>
-  <p class="key4"><span><i class="s1"></i>대표님이 할 일</span><span><i class="s2"></i>반복 업무</span><span><i class="s3"></i>AI가 맡은 일</span><span><i class="s4"></i>돌려받은 시간</span></p>
-  <p class="tn-n">적게 잡아 하루 8시간으로 그렸습니다. <br class="mb">하루 종일 일하신다면 더 많이 돌려받습니다.</p>
+  <p class="key4"><span><i class="s1"></i>대표님이 할 일</span><span><i class="s2"></i>반복 업무</span><span><i class="s4"></i>돌려받은 시간</span></p>
+  <p class="tn-n">어제도 있고 오늘도 있는 일, <br class="mb">그것부터 맡기시면 됩니다.</p>
+  <p class="fine">일정은 예시입니다. AI가 한 일은 대표님이 확인만 하시면 됩니다.</p>
 </section>
 
 <section data-s="miss" id="miss">
@@ -1701,7 +1716,7 @@ main :where(section p,details p){text-wrap:pretty}
       <ol class="lt-k"><li><i class="ic" aria-hidden="true">&#xe89e;</i>열기</li><li><i class="ic" aria-hidden="true">&#xe8f4;</i>읽기</li><li><i class="ic" aria-hidden="true">&#xf1c2;</i>확인</li><li><i class="ic" aria-hidden="true">&#xe5cd;</i>닫기</li></ol>
       <div class="lt-v"><canvas aria-hidden="true"></canvas>
         <div class="lt-c"><p>공원 안내판 제작과 설치</p><dl><div><dt>하는 일</dt><dd>안내판 12개를 만들어 세우기</dd></div><div><dt>금액</dt><dd>38,500,000원</dd></div><div><dt>낼 서류</dt><dd>입찰서, 실적 증명서 등 6가지</dd></div><div><dt>마감</dt><dd>금요일 오전 10시</dd></div><div><dt>참가 지역</dt><dd>강원도 업체만, 우리는 탈락</dd></div></dl></div></div>
-      <p class="lt-t">한 건에 1분씩만 봐도 <br class="mb"><b>하루 8시간씩 21일</b></p>
+      <p class="lt-t">한 건에 1분씩 읽으면 <br class="mb"><b>잠도 안 자고 거의 7일</b></p>
     </figure>
     <figure class="lt-p lt-n">
       <figcaption><span>맡기시면</span><b><span id="ltn">7</span><small>건 남음</small></b></figcaption>
@@ -1945,7 +1960,7 @@ main :where(section p,details p){text-wrap:pretty}
 <section data-s="start" class="start" id="start">
   <h2>혼자 붙잡고 있는 일<br>하나만 알려 주세요</h2>
   <p class="lead">읽으시면서 떠오른 일이 있으실 겁니다. 그 일부터 보내 주세요.</p>
-  <p class="vow2">하루 8시간 업무 시간을 반으로 줄여드립니다.</p>
+  <p class="vow2">어제도 하고 오늘도 하신 그 일, <br class="mb">이제 저에게 맡기세요.</p>
   <a class="say" href="https://open.kakao.com/o/sP8lOi2i" target="_blank" rel="noopener">카카오톡으로 “반복 업무”라고 보내기</a>
   <p class="say-n">카카오톡으로 시간을 정하면 제가 전화드립니다. 10분이면 됩니다.</p>
 </section>
