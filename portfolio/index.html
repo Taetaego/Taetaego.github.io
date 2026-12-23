@@ -780,12 +780,14 @@ mark.w{background-size:0 100%}
 #study{background-color:var(--paper);--pt:150px;--pb:140px}
 #study h2{font-size:clamp(46px,7vw,104px);letter-spacing:-.02em;line-height:1.08}
 #study p{max-width:none}
-#study .sy-l{margin-top:30px;font-size:21px;line-height:1.65;color:var(--soft);max-width:34em}
-.sy-n{list-style:none;padding:0;margin-top:44px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 60px}
-.sy-n li{position:relative;display:flex;align-items:center;gap:18px;min-height:118px;padding:20px 22px;background-color:#fff;border-radius:var(--r)}
-.sy-n li+li::before{content:"";position:absolute;left:-44px;top:50%;width:28px;height:28px;margin-top:-14px;background-image:linear-gradient(var(--ink),var(--ink)),linear-gradient(var(--ink),var(--ink));background-size:28px 6px,6px 28px;background-position:50% 50%;background-repeat:no-repeat}
-.sy-n .ic{width:70px;height:70px;line-height:70px;border-radius:50%;background-color:var(--ink);color:#fff;font-size:38px}
-.sy-n b{font-size:21px;line-height:1.35;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+#study .sy-l{margin-top:30px;font-size:21px;line-height:1.65;color:var(--soft);max-width:44em}
+/* 컴퓨터에서는 남색이 화면 끝까지 간다. 위아래 고정 띠도 남색이라 판으로 두면 띠와 붙어 보인다 */
+.sy-n{margin:72px calc(50% - 50vw) 0;padding:88px max(var(--pad),calc(50vw - 560px)) 92px;background-color:var(--bg);color:#fff}
+.sy-n ol{list-style:none;padding:0;margin:0;display:grid;gap:min(14px,1.5svh)}.sy-n li{font-weight:800;font-size:clamp(56px,min(10.6vw,16.9svh),152px);line-height:1.12;letter-spacing:-.02em;white-space:nowrap}
+#study .sy-n p{margin-top:min(48px,5.3svh);max-width:none;font-weight:800;font-size:clamp(28px,min(3.9vw,6.3svh),56px);line-height:1.3;letter-spacing:-.02em;color:var(--sun)}
+/* 세는 말이라 한 줄씩 차례로 한 번만 켜진다. 스크립트가 꺼져 있거나 옛 브라우저면 처음부터 밝다 */
+.sy-n li,#study .sy-n p{transition:opacity .45s .1s}.sy-n li:nth-child(2){transition-delay:.7s}.sy-n li:nth-child(3){transition-delay:1.3s}#study .sy-n p{transition-delay:2.1s}
+@media(scripting:enabled) and (prefers-reduced-motion:no-preference){.sy-n[data-in]:not(.in) li,#study .sy-n[data-in]:not(.in) p{opacity:.16}}
 .sy-h{font-size:clamp(34px,4.7vw,64px);line-height:1.16;letter-spacing:-.02em;font-weight:800}
 .sy-f{margin-top:130px;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:0 56px;align-items:center}
 .sy-f p{margin-top:26px;font-size:20px;line-height:1.65}
@@ -835,12 +837,10 @@ mark.w{background-size:0 100%}
 #study .sy-e{margin-top:84px;align-items:center}
 .sy-e .go.big{margin-top:26px}
 @media(max-width:1100px) and (min-width:700px){#sybk{grid-template-columns:repeat(2,minmax(0,1fr));font-size:min(17px,(50vw - 90px)/19.1)}#sybk li{grid-column:var(--d);grid-row:var(--s)}}
-@media(max-width:1100px) and (min-width:861px){#sylw{grid-template-columns:repeat(4,minmax(0,1fr))}#sylw b{font-size:19px}.sy-c b{font-size:150px}.sy-p{width:150px}.sy-n{gap:0 44px}.sy-n li{flex-direction:column;align-items:flex-start}.sy-n li+li::before{left:-36px}#syfm{gap:8px 6px}#syfm li{padding:8px 5px}#syfm b span{display:none}#syfm .sum{font-size:34px}}
+@media(max-width:1100px) and (min-width:861px){#sylw{grid-template-columns:repeat(4,minmax(0,1fr))}#sylw b{font-size:19px}.sy-c b{font-size:150px}.sy-p{width:150px}#syfm{gap:8px 6px}#syfm li{padding:8px 5px}#syfm b span{display:none}#syfm .sum{font-size:34px}}
 @media(max-width:860px){
   #study{--pt:92px;--pb:88px}#study h2{font-size:min(12vw,76px)}#study .sy-l{margin-top:22px;font-size:18px}
-  .sy-n{margin-top:30px;grid-template-columns:minmax(0,1fr);gap:26px}.sy-n li{min-height:88px;padding:12px 16px;gap:16px}
-  .sy-n .ic{width:60px;height:60px;line-height:60px;font-size:32px}.sy-n b{font-size:19px}
-  .sy-n li+li::before{left:50%;top:-23px;margin:0 0 0 -10px;width:20px;height:20px;background-size:20px 4px,4px 20px}
+  .sy-n{margin:30px 0 0;padding:36px 22px 38px;border-radius:var(--r)}.sy-n ol{gap:8px}.sy-n li{font-size:min(12.8vw,84px)}#study .sy-n p{margin-top:26px;font-size:min(6.9vw,40px)}
   .sy-h{font-size:min(8.4vw,54px)}
   .sy-f{margin-top:88px;grid-template-columns:minmax(0,1fr);gap:34px}.sy-f p{margin-top:18px;font-size:18px}#study .sy-q{margin-top:16px;font-size:24px}
   #syfm{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px 6px}#syfm li{padding:8px 7px 9px}#syfm .sum{font-size:40px}#syfm b{font-size:13px;padding-bottom:6px}#syfm i{height:21px;gap:4px}
@@ -1367,6 +1367,47 @@ main :where(section p,details p){text-wrap:pretty}
 
 /* 계산기 아래 물음: 좁은 화면에서는 날 수가 한 자리든 두 자리든 늘 두 줄이라 아래가 밀리지 않는다 */
 .wish br{display:none}@media(max-width:480px){.wish br{display:inline}}
+/* 첫 화면: 큰 제목 한 줄, 단추, 진짜 프로그램 화면 하나 */
+.f1{background-color:var(--paper);text-align:center;padding-top:clamp(26px,4.8svh,52px);container-type:inline-size}
+.f1 h1{padding:0 var(--pad);font-size:clamp(56px,min((100cqw - 80px)/10.98,12.6svh),102px);line-height:1.08;letter-spacing:-.02em}
+.f1-p{margin:18px auto 0;padding:0 var(--pad);max-width:none;font-size:24px;line-height:1.5;color:#475569}.f1-p b{font-weight:800;color:var(--ink)}
+.f1 .f1-go{margin:26px var(--pad) 0;justify-content:center}
+.f1-b{--h:300px;margin-top:clamp(34px,5svh,52px);padding:0 var(--pad) 96px;background-image:linear-gradient(var(--paper) var(--h),var(--bg) var(--h))}
+.f1-w{width:min(100%,1120px);margin:0 auto;border-radius:16px;overflow:hidden;background-color:#0a0a0a;box-shadow:0 0 0 1px #334155;text-align:left}
+.f1-w figcaption{margin:0;height:48px;padding:0 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;background-color:var(--card);color:#fff;font-size:17px;line-height:1.2}
+.f1-w figcaption span{color:#cbd5e1;font-size:16px}.f1-w video{background-color:#0a0a0a}
+.f1-q{margin:88px auto 0;display:flex;flex-direction:column;align-items:center;gap:18px;color:#fff;text-decoration:none}
+.f1-q q{quotes:"“" "”";font-weight:800;font-size:clamp(32px,5.2cqw,58px);line-height:1.2;letter-spacing:-.02em}.f1-q span{font-size:19px;color:#b3bbc8}
+.f1-q:hover q{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.18em}
+
+/* 계산기: 제목은 온 폭, 막대와 1년 카드 두 칸, 돌려받는 값은 맨 아래 온 폭 */
+#time h2{font-size:clamp(40px,5.4vw,78px);line-height:1.16}
+#time .calc{margin-top:60px;gap:28px 64px;align-items:center}
+#time .calc label:first-child{margin-top:0}
+#time .fine{max-width:none}#time .fine span{display:inline-block}
+.rtn{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 64px;align-items:center;padding:40px 48px 42px;background-color:var(--sun);border-radius:var(--r)}
+/* 값이 길어지면 글씨만 줄인다. --w는 14-time.js가 잰 글자 폭(em), 줄 높이는 고정이라 아래가 안 밀린다 */
+.rtn-t,.rtn dl{container-type:inline-size}
+.rtn-t{max-width:none;font-weight:800;font-size:30px;line-height:1.3;letter-spacing:-.02em}.rtn-t span,.rtn-t b{display:block}
+.rtn-t b{--f:clamp(56px,6.6vw,92px);height:calc(var(--f)*1.2);font-size:48px;line-height:calc(var(--f)*1.2);white-space:nowrap}.rtn-t i{font-style:normal;font-size:min(var(--f),calc((100cqi - 1em)/var(--w,1)));font-variant-numeric:proportional-nums}
+.rtn dl{--e:20px;--g:36px;margin:0;display:grid}.rtn dl div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:16px 0;font-weight:800;font-size:var(--e)}.rtn dl div+div{border-top:2px solid var(--ink)}
+.rtn dt,.rtn dd{white-space:nowrap}.rtn dd{margin:0;font-size:var(--g);line-height:1.3;letter-spacing:-.02em}.rtn dd i{font-style:normal;font-size:min(var(--g),calc((100cqi - var(--e)*9.8 - 12px)/var(--w,1)));line-height:1;font-variant-numeric:tabular-nums}
+
+/* 직접 하시면, 맡기시면 */
+#two{background-color:var(--paper)}#two h2{text-align:center;font-size:clamp(38px,5vw,72px)}
+
+@media(max-width:1100px){.rtn{grid-template-columns:minmax(0,1fr);gap:20px}}
+@media(max-width:860px){
+  .f1{padding-top:20px}.f1 h1{font-size:min(14.3vw,16svh,92px)}
+  .f1-p{margin-top:14px;font-size:min(4.45vw,19px)}.f1 .f1-go{margin-top:20px}
+  .f1-b{--h:150px;margin-top:26px;padding-bottom:64px}.f1-w{border-radius:12px}
+  .f1-w figcaption{height:40px;padding:0 14px;font-size:15px}.f1-w figcaption span{font-size:13.5px}
+  .f1-q{margin-top:56px;gap:14px}.f1-q q{font-size:min(8.6vw,46px)}.f1-q span{font-size:16px}
+  #time h2{font-size:min(9.2vw,60px)}#time .calc{margin-top:34px;gap:28px}
+  .rtn{grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px 14px}.rtn-t{font-size:21px}.rtn-t b{--f:min(13vw,72px);font-size:28px}
+  .rtn dl{--e:min(4.4vw,18px);--g:min(6.6vw,30px)}.rtn dl div{padding:12px 0}
+  #two h2{font-size:min(7.6vw,50px)}
+}
 </style>
 </head>
 <body>
@@ -1377,12 +1418,42 @@ main :where(section p,details p){text-wrap:pretty}
 </header>
 
 <main id="top">
-<div data-s="hero" class="fs">
-  <h1><span class="fs-a">대표님,</span> <span class="fs-b">시간 <br class="mb">낭비하지 마세요</span></h1>
-  <div class="fs-r">
-    <p class="fs-p"><b>AI, 배우다 지치셨죠?</b> <br class="mb">대표님 일에 맞는 AI는 제가 만들어 드립니다.<br><mark>어제도 하고 오늘도 하신 그 일, <br class="mb">내일도 하시겠습니까?</mark><br><b>맞춤형 프로그램이 시간을 줄이고 <br class="mb">사람의 실수까지 없앱니다.</b></p>
-    <div class="fs-go" id="fsgo"><a href="#start">무료 10분 통화 상담</a><a class="gh" href="#made">만든 것 보기</a></div>
+<div data-s="hero" class="f1">
+  <h1>대표님, 시간 <br class="mb">낭비하지 마세요</h1>
+  <p class="f1-p"><b>AI, 배우다 지치셨죠?</b> <br class="mb">대표님 일에 맞는 AI는 제가 만들어 드립니다.</p>
+  <div class="fs-go f1-go" id="fsgo"><a href="#start">무료 10분 통화 상담</a><a class="gh" href="#made">만든 것 보기</a></div>
+  <div class="f1-b">
+    <figure class="f1-w"><figcaption><b>작업 진행판</b><span>화면 속 업무와 숫자는 예시입니다</span></figcaption>
+      <video class="vw" data-p="media/one.webp" src="media/one.mp4" width="2160" height="1170" muted loop playsinline preload="none" aria-label="견적서 120장을 읽고, 엑셀에 적고, 합계를 맞춰 보는 세 단계가 차례로 끝나는 작업 진행판 화면"></video><video class="vm" data-p="media/one_m.webp" src="media/one_m.mp4" width="1200" height="1000" muted loop playsinline preload="none" aria-label="견적서 120장을 읽고, 엑셀에 적고, 합계를 맞춰 보는 세 단계가 차례로 끝나는 작업 진행판 화면"></video></figure>
+    <a class="f1-q" href="#talk"><q>정말 불을 처음본 <br class="mb">인간이 된 기분입니다</q><span>자동화 후기 중</span></a>
   </div>
+</div>
+<section data-s="time" id="time"><h2>어제도 하고 오늘도 하신 그 일,<br> 내일도 하시겠습니까?</h2><div class="calc">
+  <div>
+    <label for="n">일하는 사람, 대표님 포함 <output id="on">1명</output></label>
+    <input type="range" id="n" min="1" max="20" value="1">
+    <label for="h">한 사람이 한 주에 반복하는 시간 <output id="oh">10시간</output></label>
+    <input type="range" id="h" min="1" max="40" value="10">
+    <label for="c">대표님 한 시간의 값 <output id="oc">30,000원</output></label>
+    <input type="range" id="c" min="11000" max="200000" step="1000" value="30000">
+  </div>
+  <div class="year">
+    <div class="now"><p><span>반복 업무에 묻히는 1년 치 시간 값</span><b id="now">1,560만 원</b></p><p class="ten10"><span>그 일이 10년 동안 반복된다면</span><b><span id="ten">1억 5,600만 원</span></b></p></div>
+    <div class="mon" role="img" aria-label="한 사람의 1년 열두 달 가운데 반복 업무만 하는 달을 지금과 맡기신 뒤로 나란히 그린 그림">
+      <p class="mon-n" id="cam"></p>
+      <p class="mon-h">지금</p><p class="mon-r" id="ca"></p>
+      <p class="mon-h">맡기시면</p><p class="mon-r" id="cb"></p>
+    </div>
+    <p class="mon-t">열두 달 가운데 <b id="m1">3달</b>은 반복 업무만 하십니다. <br>맡기시면 <b id="m2">1.5달</b>로 줄어듭니다.</p>
+    <p class="key3"><span><i style="--c:#0f172a"></i>반복 업무</span><span><i style="--c:#ffc931"></i>돌려받는 시간</span><span><i style="--c:#fff"></i>다른 일</span></p>
+  </div>
+  <div class="rtn"><p class="rtn-t"><span>반으로 줄이면 해마다</span><b><i id="back">780만 원</i>을</b><span>돌려받습니다</span></p>
+    <dl><div><dt>해마다 돌려받는 날</dt><dd><i id="d">32일</i></dd></div><div><dt>한 달 미루면 놓치는 값</dt><dd><i id="mo">65만 원</i></dd></div></dl></div>
+</div><p class="fine">열두 칸은 한 사람의 1년입니다. 시간과 값은 예시이니 대표님 숫자로 바꿔 보세요. 한 주 40시간, 1년 52주, 하루 8시간으로 계산했고 반복 업무가 반으로 줄었을 때의 값입니다. <span>10년 값은 1년 치에 10을 곱했습니다.</span></p>
+<p class="b wish">돌려받은 <span id="d2">32일</span>,<br> 어디에 먼저 쓰시겠습니까?</p>
+<p><a class="go big" href="#start">이 시간부터 되찾기, 무료 10분 통화</a></p></section>
+<section data-s="ab" id="two">
+  <h2>맞춤형 프로그램이 시간을 줄이고<br> 사람의 실수까지 없앱니다</h2>
   <div class="ab" id="ab" role="img" aria-label="왼쪽은 월말 정산 하나를 직접 하느라 창 다섯 개를 오가며 실수하고 되돌리는 화면, 오른쪽은 자료를 넣으면 정산, 출퇴근, 영상, 쇼츠, 입찰, 견적서, 블로그, 번역이 차례로 끝나는 화면">
     <div class="ab-l">
       <div class="ab-h"><b>직접 하시면</b><p><span>클릭<i id="abc">0</i></span><span>실수<i id="abe">0</i></span><span>끝낸 일<i>0</i></span></p></div>
@@ -1410,8 +1481,7 @@ main :where(section p,details p){text-wrap:pretty}
       <ol class="ab-s" id="abs"><li class="ok"><i class="ic" aria-hidden="true">&#xea5f;</i><span>정산</span></li><li class="ok"><i class="ic" aria-hidden="true">&#xea67;</i><span>출퇴근</span></li><li class="ok"><i class="ic" aria-hidden="true">&#xf840;</i><span>영상</span></li><li class="ok"><i class="ic" aria-hidden="true">&#xf06a;</i><span>쇼츠</span></li><li class="ok"><i class="ic" aria-hidden="true">&#xe90e;</i><span>입찰</span></li><li class="ok"><i class="ic" aria-hidden="true">&#xf1b6;</i><span>견적서</span></li><li class="ok"><i class="ic" aria-hidden="true">&#xe745;</i><span>블로그</span></li><li class="ok"><i class="ic" aria-hidden="true">&#xe8e2;</i><span>번역</span></li></ol>
     </div>
   </div>
-  <a class="fs-q" href="#talk"><q>정말 불을 처음본 <br class="mb">인간이 된 기분입니다</q><span>자동화 후기 중</span></a>
-</div>
+</section>
 <div data-s="strip" class="strip" aria-hidden="true"><ul><li><i class="ic" aria-hidden="true">&#xf1b6;</i>견적서 쓰기</li><li><i class="ic" aria-hidden="true">&#xe8b0;</i>세금계산서 발행 요청</li><li><i class="ic" aria-hidden="true">&#xef63;</i>입금 확인</li><li><i class="ic" aria-hidden="true">&#xea5f;</i>월말 정산</li><li><i class="ic" aria-hidden="true">&#xe850;</i>급여 계산</li><li><i class="ic" aria-hidden="true">&#xf5a0;</i>급여명세서 만들기</li><li><i class="ic" aria-hidden="true">&#xea67;</i>출퇴근 정리</li><li><i class="ic" aria-hidden="true">&#xe425;</i>주휴수당 계산</li><li><i class="ic" aria-hidden="true">&#xef6e;</i>영수증 정리</li><li><i class="ic" aria-hidden="true">&#xe1a1;</i>재고 세기</li><li><i class="ic" aria-hidden="true">&#xe558;</i>송장 번호 옮기기</li><li><i class="ic" aria-hidden="true">&#xe26b;</i>매출 차트</li><li><i class="ic" aria-hidden="true">&#xe2eb;</i>가계부</li><li><i class="ic" aria-hidden="true">&#xf1be;</i>시트 100개 합치기</li><li><i class="ic" aria-hidden="true">&#xe9a2;</i>파일 이름 바꾸기</li><li><i class="ic" aria-hidden="true">&#xe415;</i>PDF 합치기</li><li><i class="ic" aria-hidden="true">&#xe5fa;</i>스캔 글자 읽기</li><li><i class="ic" aria-hidden="true">&#xf233;</i>신청 명단 정리</li><li><i class="ic" aria-hidden="true">&#xf083;</i>두 번 지급 찾기</li><li><i class="ic" aria-hidden="true">&#xf1b6;</i>견적서 쓰기</li><li><i class="ic" aria-hidden="true">&#xe8b0;</i>세금계산서 발행 요청</li><li><i class="ic" aria-hidden="true">&#xef63;</i>입금 확인</li><li><i class="ic" aria-hidden="true">&#xea5f;</i>월말 정산</li><li><i class="ic" aria-hidden="true">&#xe850;</i>급여 계산</li><li><i class="ic" aria-hidden="true">&#xf5a0;</i>급여명세서 만들기</li><li><i class="ic" aria-hidden="true">&#xea67;</i>출퇴근 정리</li><li><i class="ic" aria-hidden="true">&#xe425;</i>주휴수당 계산</li><li><i class="ic" aria-hidden="true">&#xef6e;</i>영수증 정리</li><li><i class="ic" aria-hidden="true">&#xe1a1;</i>재고 세기</li><li><i class="ic" aria-hidden="true">&#xe558;</i>송장 번호 옮기기</li><li><i class="ic" aria-hidden="true">&#xe26b;</i>매출 차트</li><li><i class="ic" aria-hidden="true">&#xe2eb;</i>가계부</li><li><i class="ic" aria-hidden="true">&#xf1be;</i>시트 100개 합치기</li><li><i class="ic" aria-hidden="true">&#xe9a2;</i>파일 이름 바꾸기</li><li><i class="ic" aria-hidden="true">&#xe415;</i>PDF 합치기</li><li><i class="ic" aria-hidden="true">&#xe5fa;</i>스캔 글자 읽기</li><li><i class="ic" aria-hidden="true">&#xf233;</i>신청 명단 정리</li><li><i class="ic" aria-hidden="true">&#xf083;</i>두 번 지급 찾기</li></ul><ul><li><i class="ic" aria-hidden="true">&#xf840;</i>영상 편집</li><li><i class="ic" aria-hidden="true">&#xf06a;</i>쇼츠 만들기</li><li><i class="ic" aria-hidden="true">&#xe048;</i>자막 달기</li><li><i class="ic" aria-hidden="true">&#xe8e2;</i>자막 번역</li><li><i class="ic" aria-hidden="true">&#xea0a;</i>유튜브 예약 올리기</li><li><i class="ic" aria-hidden="true">&#xe3f4;</i>썸네일 문구</li><li><i class="ic" aria-hidden="true">&#xe264;</i>제목과 설명글</li><li><i class="ic" aria-hidden="true">&#xe91f;</i>목소리 만들기</li><li><i class="ic" aria-hidden="true">&#xf20a;</i>배경 지우기</li><li><i class="ic" aria-hidden="true">&#xe024;</i>화질 키우기</li><li><i class="ic" aria-hidden="true">&#xe31d;</i>받아쓰기</li><li><i class="ic" aria-hidden="true">&#xe745;</i>블로그 글</li><li><i class="ic" aria-hidden="true">&#xef49;</i>홍보글</li><li><i class="ic" aria-hidden="true">&#xe66a;</i>상세페이지</li><li><i class="ic" aria-hidden="true">&#xe762;</i>랜딩페이지</li><li><i class="ic" aria-hidden="true">&#xe4fc;</i>경쟁 업체 조사</li><li><i class="ic" aria-hidden="true">&#xf4bc;</i>검색량 조사</li><li><i class="ic" aria-hidden="true">&#xe8e5;</i>잘된 영상 찾기</li><li><i class="ic" aria-hidden="true">&#xe405;</i>주제가 만들기</li><li><i class="ic" aria-hidden="true">&#xe666;</i>소개 PDF</li><li><i class="ic" aria-hidden="true">&#xf840;</i>영상 편집</li><li><i class="ic" aria-hidden="true">&#xf06a;</i>쇼츠 만들기</li><li><i class="ic" aria-hidden="true">&#xe048;</i>자막 달기</li><li><i class="ic" aria-hidden="true">&#xe8e2;</i>자막 번역</li><li><i class="ic" aria-hidden="true">&#xea0a;</i>유튜브 예약 올리기</li><li><i class="ic" aria-hidden="true">&#xe3f4;</i>썸네일 문구</li><li><i class="ic" aria-hidden="true">&#xe264;</i>제목과 설명글</li><li><i class="ic" aria-hidden="true">&#xe91f;</i>목소리 만들기</li><li><i class="ic" aria-hidden="true">&#xf20a;</i>배경 지우기</li><li><i class="ic" aria-hidden="true">&#xe024;</i>화질 키우기</li><li><i class="ic" aria-hidden="true">&#xe31d;</i>받아쓰기</li><li><i class="ic" aria-hidden="true">&#xe745;</i>블로그 글</li><li><i class="ic" aria-hidden="true">&#xef49;</i>홍보글</li><li><i class="ic" aria-hidden="true">&#xe66a;</i>상세페이지</li><li><i class="ic" aria-hidden="true">&#xe762;</i>랜딩페이지</li><li><i class="ic" aria-hidden="true">&#xe4fc;</i>경쟁 업체 조사</li><li><i class="ic" aria-hidden="true">&#xf4bc;</i>검색량 조사</li><li><i class="ic" aria-hidden="true">&#xe8e5;</i>잘된 영상 찾기</li><li><i class="ic" aria-hidden="true">&#xe405;</i>주제가 만들기</li><li><i class="ic" aria-hidden="true">&#xe666;</i>소개 PDF</li></ul><ul><li><i class="ic" aria-hidden="true">&#xe90e;</i>나라장터 공고 찾기</li><li><i class="ic" aria-hidden="true">&#xe85d;</i>입찰 서류 챙기기</li><li><i class="ic" aria-hidden="true">&#xea12;</i>크몽 등록</li><li><i class="ic" aria-hidden="true">&#xf05b;</i>크몽 서비스 글</li><li><i class="ic" aria-hidden="true">&#xea4d;</i>채용 글</li><li><i class="ic" aria-hidden="true">&#xea07;</i>홈페이지</li><li><i class="ic" aria-hidden="true">&#xe5c3;</i>앱 만들기</li><li><i class="ic" aria-hidden="true">&#xe614;</i>신청 받기</li><li><i class="ic" aria-hidden="true">&#xeff1;</i>회비 확인</li><li><i class="ic" aria-hidden="true">&#xe156;</i>고객 요청 모으기</li><li><i class="ic" aria-hidden="true">&#xe0c9;</i>문의 답장</li><li><i class="ic" aria-hidden="true">&#xe104;</i>사업계획서 준비</li><li><i class="ic" aria-hidden="true">&#xe80c;</i>후임 교육 자료</li><li><i class="ic" aria-hidden="true">&#xea19;</i>업무 설명서</li><li><i class="ic" aria-hidden="true">&#xe2c8;</i>폴더 정리</li><li><i class="ic" aria-hidden="true">&#xef7a;</i>파일 찾기</li><li><i class="ic" aria-hidden="true">&#xe312;</i>단축키</li><li><i class="ic" aria-hidden="true">&#xe31e;</i>컴퓨터 세팅</li><li><i class="ic" aria-hidden="true">&#xe413;</i>사진 정리</li><li><i class="ic" aria-hidden="true">&#xe7ee;</i>법인 설립 준비</li><li><i class="ic" aria-hidden="true">&#xe90e;</i>나라장터 공고 찾기</li><li><i class="ic" aria-hidden="true">&#xe85d;</i>입찰 서류 챙기기</li><li><i class="ic" aria-hidden="true">&#xea12;</i>크몽 등록</li><li><i class="ic" aria-hidden="true">&#xf05b;</i>크몽 서비스 글</li><li><i class="ic" aria-hidden="true">&#xea4d;</i>채용 글</li><li><i class="ic" aria-hidden="true">&#xea07;</i>홈페이지</li><li><i class="ic" aria-hidden="true">&#xe5c3;</i>앱 만들기</li><li><i class="ic" aria-hidden="true">&#xe614;</i>신청 받기</li><li><i class="ic" aria-hidden="true">&#xeff1;</i>회비 확인</li><li><i class="ic" aria-hidden="true">&#xe156;</i>고객 요청 모으기</li><li><i class="ic" aria-hidden="true">&#xe0c9;</i>문의 답장</li><li><i class="ic" aria-hidden="true">&#xe104;</i>사업계획서 준비</li><li><i class="ic" aria-hidden="true">&#xe80c;</i>후임 교육 자료</li><li><i class="ic" aria-hidden="true">&#xea19;</i>업무 설명서</li><li><i class="ic" aria-hidden="true">&#xe2c8;</i>폴더 정리</li><li><i class="ic" aria-hidden="true">&#xef7a;</i>파일 찾기</li><li><i class="ic" aria-hidden="true">&#xe312;</i>단축키</li><li><i class="ic" aria-hidden="true">&#xe31e;</i>컴퓨터 세팅</li><li><i class="ic" aria-hidden="true">&#xe413;</i>사진 정리</li><li><i class="ic" aria-hidden="true">&#xe7ee;</i>법인 설립 준비</li></ul></div>
 <section data-s="worry" id="worry">
   <h2>AI, 이렇게<br>해 보셨죠?</h2>
@@ -1501,30 +1571,6 @@ main :where(section p,details p){text-wrap:pretty}
   </ul>
 </section>
 
-<section data-s="time" id="time"><div class="calc">
-  <div>
-    <h2>혼자 하시는 일이<br>1년에 얼마일까요?</h2>
-    <label for="n">일하는 사람, 대표님 포함 <output id="on">1명</output></label>
-    <input type="range" id="n" min="1" max="20" value="1">
-    <label for="h">한 사람이 한 주에 반복하는 시간 <output id="oh">10시간</output></label>
-    <input type="range" id="h" min="1" max="40" value="10">
-    <label for="c">대표님 한 시간의 값 <output id="oc">30,000원</output></label>
-    <input type="range" id="c" min="11000" max="200000" step="1000" value="30000">
-  </div>
-  <div class="year">
-    <div class="now"><p><span>반복 업무에 묻히는 1년 치 시간 값</span><b id="now">1,560만 원</b></p><p class="ten10"><span>그 일이 10년 동안 반복된다면</span><b><mark id="ten">1억 5,600만 원</mark></b></p></div>
-    <div class="mon" role="img" aria-label="한 사람의 1년 열두 달 가운데 반복 업무만 하는 달을 지금과 맡기신 뒤로 나란히 그린 그림">
-      <p class="mon-n" id="cam"></p>
-      <p class="mon-h">지금</p><p class="mon-r" id="ca"></p>
-      <p class="mon-h">맡기시면</p><p class="mon-r" id="cb"></p>
-    </div>
-    <p class="mon-t">열두 달 가운데 <b id="m1">3달</b>은 반복 업무만 하십니다. <br>맡기시면 <b id="m2">1.5달</b>로 줄어듭니다.</p>
-    <p class="key3"><span><i style="--c:#0f172a"></i>반복 업무</span><span><i style="--c:#ffc931"></i>돌려받는 시간</span><span><i style="--c:#fff"></i>다른 일</span></p>
-    <dl><div><dt>해마다 돌려받는 시간 값</dt><dd id="back">780만 원</dd></div><div><dt>해마다 돌려받는 날</dt><dd id="d">32일</dd></div><div><dt>한 달 미루면 놓치는 값</dt><dd id="mo">65만 원</dd></div></dl>
-  </div>
-</div><p class="fine">열두 칸은 한 사람의 1년입니다. 시간과 값은 예시이니 대표님 숫자로 바꿔 보세요. 한 주 40시간, 1년 52주, 하루 8시간으로 계산했고 반복 업무가 반으로 줄었을 때의 값입니다. 10년 값은 1년 치에 10을 곱했습니다.</p>
-<p class="b wish">돌려받은 <span id="d2">32일</span>,<br> 어디에 먼저 쓰시겠습니까?</p>
-<p><a class="go big" href="#start">이 시간부터 되찾기, 무료 10분 통화</a></p></section>
 
 <section data-s="learn" id="learn">
   <h2>문서부터 영상, 현장까지<br>전부 다 잡아 드립니다</h2>
@@ -1546,8 +1592,8 @@ main :where(section p,details p){text-wrap:pretty}
 
 <section data-s="study" id="study">
   <h2>내가 하는 일도<br>자동화가 될까?</h2>
-  <p class="sy-l">업종은 달라도 자동화의 본질은 똑같습니다. <mark>두 번 이상 반복되는 일</mark>을 알아차리고 바꾸는 것입니다. 그러려면 세 가지가 있어야 합니다.</p>
-  <ul class="sy-n"><li><i class="ic" aria-hidden="true">&#xe863;</i><b>반복을 알아차리고 바꾸려는 노력</b></li><li><i class="ic" aria-hidden="true">&#xe97a;</i><b>자동화에 관한 지식</b></li><li><i class="ic" aria-hidden="true">&#xe31e;</i><b>컴퓨터를 다루는 지식</b></li></ul>
+  <p class="sy-l">업종은 달라도 자동화의 본질은 똑같습니다. <mark>두 번 이상 반복되는 일</mark>을 알아차리고 바꾸는 것입니다.</p>
+  <div class="sy-n" data-in><ol><li>한 번 하면 일</li><li>두 번 하면 반복</li><li>세 번 하면 낭비</li></ol><p>세 번 하기 전에 맡기세요.</p></div>
   <div class="sy-f">
     <div><h3 class="sy-h">저도 신고서 22장을<br>손으로 적었습니다</h3>
       <p>180m, 3만 톤 유조선을 탈 때였습니다. 중국에 입국하려면 선원 22명의 검역신고서를 한 장씩 손으로 적어야 했습니다.</p>
@@ -2021,6 +2067,7 @@ const one=(m,i)=>Math.max(0,Math.min(1,m-i)),fill=(id,a,b)=>[...$(id).children].
 const calc=()=>{const n=+$('n').value,h=+$('h').value,c=+$('c').value,H=n*h*52,all=H*c;
   $('on').textContent=n+'명';$('oh').textContent=h+'시간';$('oc').textContent=c.toLocaleString('ko-KR')+'원';fill('ca',h*.3,0);fill('cb',h*.15,h*.3);$('m1').textContent=sp(h);$('m2').textContent=h*.3<1?+(h*3.25).toFixed(1)+'일':+(h*.15).toFixed(1)+'달';$('ten').textContent=won(all*10);
   $('now').textContent=$('stay').textContent=won(all);$('back').textContent=$('half').textContent=won(all*.5);$('mo').textContent=won(all*.5/12);$('d2').textContent=$('d').textContent=Math.floor(H*.5/8).toLocaleString('ko-KR')+'일';
+  for(const i of['back','d','mo']){const e=$(i);e.style.setProperty('--w',(e.getBoundingClientRect().width/parseFloat(getComputedStyle(e).fontSize)).toFixed(2))}
   const top=Math.max(all,26830000)*5,w=$('three').querySelectorAll('.ch');[all,26830000,all*.5].forEach((v,j)=>[...w[j].children].forEach((b,i)=>b.style.setProperty('--v',v*(i+1)/top*100)))};
 for(const i of['n','h','c'])$(i).addEventListener('input',calc);calc();
 /* 공고 1만 건: 왼쪽은 한 건을 끝까지 읽고, 오른쪽은 조건 넷으로 거른다 */
@@ -2047,7 +2094,7 @@ for(const i of['n','h','c'])$(i).addEventListener('input',calc);calc();
 /* 영상은 보일 때만 재생한다 */
 const vs=[...document.querySelectorAll('video')],seen=new Set(),sync=()=>vs.forEach(v=>{if(!off&&seen.has(v))v.play().catch(()=>{});else v.pause()});
 /* 들어올 때마다 처음부터 튼다 */
-vs.forEach(v=>watch(v,()=>{seen.add(v);try{v.currentTime=0}catch(e){}sync()},()=>{seen.delete(v);sync()}));
+vs.forEach(v=>watch(v,()=>{seen.add(v);try{v.currentTime=0}catch(e){}sync()},()=>{seen.delete(v);sync()},v.closest(".f1")?0.1:0.5));
 /* 상담 띠: 첫 화면의 상담 버튼이 위로 사라지면 나오고, 신청 구역의 버튼이 띠 위로 올라오면 사라진다 */
 {let a=true,b=false;const s=()=>$('dock').classList.toggle('on',!a&&!b);new IntersectionObserver(e=>{a=e.at(-1).isIntersecting;s()},{rootMargin:'-56px 0px 99999px 0px'}).observe($('fsgo'));new IntersectionObserver(e=>{b=e.at(-1).isIntersecting;s()},{rootMargin:'99999px 0px -84px 0px'}).observe(document.querySelector('#start .say'))}
 const B=$('still'),lab=()=>{B.textContent=off?'움직임 켜기':'움직임 멈추기';B.setAttribute('aria-pressed',off);root.classList.toggle('still',off)};lab();
