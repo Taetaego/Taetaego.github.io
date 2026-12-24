@@ -1359,8 +1359,8 @@ main :where(section p,details p){text-wrap:pretty}
 .lk-b button:focus-visible{outline:0}
 .lk-b button:focus-visible .lk-h{outline:3px solid #fff;outline-offset:4px}
 .lk-h::after{content:"";position:absolute;inset:-4px;border:4px solid var(--sun);border-radius:50%;opacity:0}
-@media(hover:hover){.lk-b button:hover .lk-h::after{opacity:1}}
-.lk.hint .lk-h::after{animation:lkhint .9s calc(var(--i)*.16s) ease-out both}
+/* 안내 링은 손가락으로 누르는 화면에서만 처음 한 번. 마우스를 올렸을 때는 없음 */
+@media(hover:none){.lk.hint .lk-h::after{animation:lkhint .9s calc(var(--i)*.16s) ease-out both}}
 .lk-b :nth-child(1) .lk-h{--i:0}.lk-b :nth-child(2) .lk-h{--i:1}.lk-b :nth-child(3) .lk-h{--i:2}.lk-b :nth-child(4) .lk-h{--i:3}
 @keyframes lkhint{0%{opacity:0;transform:scale(.8)}35%{opacity:1;transform:none}100%{opacity:0;transform:scale(1.22)}}
 /* 숫자와 막대: 넓은 화면은 한 판에 나란히, 좁아지면 위아래. 동전은 이 판 뒤로 떨어진다. 숫자 크기는 --d 하나로, 1천만 원과 1억 원이 넘으면 한 단계씩 줄인다 */
