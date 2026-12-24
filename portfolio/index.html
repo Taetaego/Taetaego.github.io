@@ -1423,7 +1423,7 @@ main :where(section p,details p){text-wrap:pretty}
  .ways b.lg{font-size:clamp(28px,9vw,40px)}
 }
 @media(max-width:374px){.lk-e{font-size:12.5px}}
-@media(max-width:345px){.lk-y{font-size:14px}.lk-c .go.big{padding:10px 6px;font-size:16.5px}}
+@media(max-width:345px){.lk-y{font-size:14px}.lk-c .go.big{padding:10px 6px;font-size:16.5px}[data-z="1"] .lk-u{--d:31.5px}[data-z="2"] .lk-u{--d:27px}}
 @media(prefers-reduced-motion:reduce){.hint .lk-f,.jar-g.shut .jar-p{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -1446,7 +1446,7 @@ main :where(section p,details p){text-wrap:pretty}
   </div>
 </div>
 <section data-s="time" id="time"><h2>어제도 하고 오늘도 하신 그 일,<br> 내일도 하시겠습니까?</h2>
-<div class="lk" id="lk" data-cut="0">
+<div class="lk" id="lk" data-cut="0" data-z="1">
   <div class="lk-t"><h3>돈이 새는 구멍을 눌러 막아 보세요</h3><p>쓰신 시간을 돈으로 바꿔 본 예시입니다</p></div>
   <div class="lk-g"><canvas aria-hidden="true"></canvas><div class="lk-b" role="group" aria-label="돈이 새는 구멍 네 개">
     <button type="button" aria-pressed="false"><b>문의<br> 답장</b><span class="lk-h" aria-hidden="true">막음<svg class="lk-f" viewBox="-3 11 93 87"><path d="M38.8 91.4Q34.4 91.4 30.5 89.5 26.6 87.6 23.9 84.1L4.8 59.5Q3.2 57.5 3.6 54.9 3.9 52.3 5.9 50.7L6.3 50.4Q9.3 48 13.2 47.7 17 47.4 20.4 49.4L25 52V23.5Q25 21.1 26.7 19.4 28.4 17.7 30.8 17.7 33.2 17.7 34.9 19.4 36.6 21.1 36.6 23.5V42.1H64.5Q72.3 42.1 77.8 47.6 83.4 53.2 83.4 61V73.6Q83.4 81 78.2 86.2 73 91.4 65.6 91.4Z"/></svg></span></button>
@@ -1455,18 +1455,18 @@ main :where(section p,details p){text-wrap:pretty}
     <button type="button" aria-pressed="false"><b>매출<br> 정산</b><span class="lk-h" aria-hidden="true">막음</span></button>
   </div></div>
   <div class="lk-u"><div class="lk-n">
-    <dl><div><dt>해마다 새는 돈</dt><dd id="lka">556만 원</dd></div><div class="y"><dt>막은 돈</dt><dd id="lkb">0원</dd></div></dl>
-    <p class="lk-y">이대로 10년이면 새는 돈 <b id="lkt">5,564만 원</b></p>
-    <p class="lk-e">하루 30분 × 구멍 <span id="lkc">4</span>개 × 한 해 260일 × <span id="lkw">10,700원</span></p>
+    <dl><div><dt>해마다 새는 돈</dt><dd id="lka">2,080만 원</dd></div><div class="y"><dt>막은 돈</dt><dd id="lkb">0원</dd></div></dl>
+    <p class="lk-y">이대로 10년이면 새는 돈 <b id="lkt">2억 800만 원</b></p>
+    <p class="lk-e">하루 30분 × 구멍 <span id="lkc">4</span>개 × 한 해 260일 × <span id="lkw">40,000원</span></p>
   </div>
   <div class="lk-c">
-    <label for="lkr">대표님 한 시간의 값 <output id="lko" for="lkr">새해 최저시급</output></label>
-    <input type="range" id="lkr" min="0" max="19" value="0">
+    <label for="lkr">대표님 한 시간의 값 <output id="lko" for="lkr">40,000원</output></label>
+    <input type="range" id="lkr" min="0" max="14" value="4">
     <a class="go big" href="#start">어디부터 막을지 묻기, 무료 10분 통화</a>
   </div></div>
   <p class="lk-v" aria-live="polite"></p>
 </div>
-<p class="fine">구멍 하나에 하루 30분, 주 5일로 잡았습니다. 누른 구멍은 다 막힌 것으로 계산합니다. 실제로 얼마나 막을 수 있는지는 일을 보고 말씀드립니다. 한 시간 값은 최저시급에서 시작하니, 막대를 움직여 대표님 값으로 바꿔 보세요.</p></section>
+<p class="fine">구멍 하나에 하루 30분, 주 5일로 잡았습니다. 누른 구멍은 다 막힌 것으로 계산합니다. 실제로 얼마나 막을 수 있는지는 일을 보고 말씀드립니다. 한 시간 값은 연봉 1억 원으로 친 40,000원에서 시작하니, 막대를 움직여 대표님 값으로 바꿔 보세요.</p></section>
 <section data-s="ab" id="two">
   <h2>맞춤형 프로그램이 시간을 줄이고<br> 사람의 실수까지 없앱니다</h2>
   <div class="ab" id="ab" role="img" aria-label="왼쪽은 월말 정산 하나를 직접 하느라 창 다섯 개를 오가며 실수하고 되돌리는 화면, 오른쪽은 자료를 넣으면 정산, 출퇴근, 영상, 쇼츠, 입찰, 견적서, 블로그, 번역이 차례로 끝나는 화면">
@@ -1945,7 +1945,7 @@ main :where(section p,details p){text-wrap:pretty}
   <h2>대표님 앞에는<br>세 가지 길이 있습니다</h2>
   <p class="lead">위에서 보신 구멍을 어떻게 할지 고르실 수 있습니다.</p>
   <ol class="ways">
-    <li data-in><div class="jar"><div class="jar-g"><canvas aria-hidden="true"></canvas></div></div><h3>그대로 둔다</h3><b id="stay">556만 원</b><span>해마다 새는 돈</span><p>하루 두 시간을 위 계산기의 한 시간 값으로 계산했습니다. 내년에도 같은 시간이 들어갑니다.</p></li>
+    <li data-in><div class="jar"><div class="jar-g"><canvas aria-hidden="true"></canvas></div></div><h3>그대로 둔다</h3><b id="stay">2,080만 원</b><span>해마다 새는 돈</span><p>하루 두 시간을 위 계산기의 한 시간 값으로 계산했습니다. 내년에도 같은 시간이 들어갑니다.</p></li>
     <li data-in><div class="jar"><div class="jar-g"><canvas aria-hidden="true"></canvas></div></div><h3>직원을 뽑는다</h3><b>2,683만 원</b><span>해마다 나가는 월급</span><p>하루 8시간, 최저임금으로만 계산했습니다. 하루 두 시간만 사람을 쓰셔도 <span id="aid">556만 원</span>이 나갑니다. 사람이 꼭 해야 하는 일이라면 이 길이 맞습니다.</p></li>
     <li class="sun" data-in><div class="jar"><div class="jar-g"><canvas aria-hidden="true"></canvas><span class="jar-p" aria-hidden="true">막음</span></div></div><h3>맡겨서 막는다</h3><b>값은 상담에서</b><span>얼마나 막을지와 함께 먼저 말씀드립니다</span><p>줄일 일을 하나도 못 찾으면 전액 돌려드립니다. 만들어 드린 것이 고장 나면 한 달 동안 무료로 고쳐 드립니다.</p></li>
   </ol>
@@ -2113,7 +2113,7 @@ const jar=(()=>{const rnd=(a,b)=>a+Math.random()*(b-a),lim=(v,a,b)=>v<a?a:v>b?b:
    pose(){for(let i=0;i<50;i++)J.tick(1/60);J.draw()}};
   return J}})();
 /* 계산기: 구멍 하나 = 하루 30분, 한 해 260일 = 130시간. 손님이 바꾸는 값은 한 시간의 값 하나 */
-{const LOW=+'10,700'.replace(/\D/g,''),WAGE=[LOW,12000,14000,16000,18000,20000,25000,30000,35000,40000,45000,50000,60000,70000,80000,90000,100000,120000,150000,200000],
+{const LOW=+'10,700'.replace(/\D/g,''),WAGE=[20000,25000,30000,35000,40000,45000,50000,60000,70000,80000,90000,100000,120000,150000,200000],
  lk=$('lk'),gb=lk.querySelector('.lk-g'),bs=[...lk.querySelectorAll('.lk-b button')],hs=bs.map(b=>b.lastElementChild),bar=$('lkr'),
  num=v=>v.toLocaleString('ko-KR'),pay=()=>WAGE[+bar.value],one=()=>130*pay(),fat=()=>Math.log(pay()/LOW)/Math.log(2e5/LOW),
  won=v=>{const m=Math.floor(v/1e4+1e-6),e=Math.floor(m/1e4),k=m%1e4;return m?(e?num(e)+'억 ':'')+(k?num(k)+'만 ':'')+'원':'0원'};
@@ -2130,7 +2130,7 @@ const jar=(()=>{const rnd=(a,b)=>a+Math.random()*(b-a),lim=(v,a,b)=>v<a?a:v>b?b:
   hole=i=>{if(all)return;if(off){end();paint(0);return J.pose()}J.open[i]=1;on=i+1;roll(A,on*one(),i<3?340:430);roll(T,on*one()*10,i<3?340:430);if(on<4)setTimeout(hole,360,i+1);else{all=true;setTimeout(()=>{if(!cut())lk.classList.add('hint')},520)}};
  bs.forEach((b,i)=>b.onclick=()=>{end();lk.classList.remove('hint');J.plug[i]=J.plug[i]?0:1;b.setAttribute('aria-pressed',J.plug[i]?'true':'false');paint(420);tell();pose()});
  /* 글씨 크기는 막대 값에서 나올 수 있는 가장 큰 돈으로 정한다. 그래서 구멍을 눌러도 크기가 그대로다 */
- const rate=ms=>{const o=4*one();lk.dataset.z=o>=1e8?2:o>=1e7?1:0;$('stay').classList.toggle('lg',o>=1e8);const w=num(pay())+'원',t=(pay()===LOW?'새해 최저시급 ':'')+w;$('lko').textContent=pay()===LOW?'새해 최저시급':w;$('lkw').textContent=w;bar.setAttribute('aria-valuetext',t);bar.style.setProperty('--f',+bar.value/19);roll($('stay'),o,ms)};
+ const rate=ms=>{const o=4*one();lk.dataset.z=o>=1e8?2:o>=1e7?1:0;$('stay').classList.toggle('lg',o>=1e8);const w=num(pay())+'원';$('lko').textContent=w;$('lkw').textContent=w;bar.setAttribute('aria-valuetext',w);bar.style.setProperty('--f',+bar.value/(WAGE.length-1));roll($('stay'),o,ms)};
  bar.oninput=()=>{end();rate(260);paint(260);tell();pose();ways()};
  /* 세 가지 길: 구멍 크기와 떨어지는 수가 돈의 크기를 따른다. 셋째 통은 잠깐 새다가 막힌다 */
  const cost=[()=>4*one(),()=>+'26830000'.replace(/\D/g,''),()=>4*one()],J3=[...document.querySelectorAll('#three .jar-g')].map((box,i)=>{const s=()=>cost[i]()/(520*LOW),
