@@ -2409,7 +2409,7 @@ if(g){const B=[...g.querySelectorAll('button')],set=v=>{g.classList.toggle('w',!
  put('L',14,'R',14,3,'');put('U',14,'W',14,3,'');put('AB',14,'AC',14,3,'');put('L',29,'R',29,3,'');put('U',29,'W',29,3,'');put('AB',29,'AC',29,3,'');
  put('A',30,'H',31,4,'합계와 평균');for(const c of'IJKLMNOPQRSTWZ')put(c,30,c,31,4);put('U',30,'V',31,4);put('X',30,'Y',31,4);for(const c of['AA','AB','AC'])put(c,30,c,31,4);put('AD',30,'AK',31,4,'');
  let W=0,h=0,r=1,X=[],Y=[],gw=0,hb=0,fb=0,Z0=4.5,t=-1,end=9,beg=0,now={},old={},m=7,z=1,sel=null,raf=0,cam=true;
- const size=()=>{const p=C.parentNode;W=p.clientWidth;h=p.clientHeight;r=Math.min(3,devicePixelRatio||1);C.width=W*r;C.height=h*r;const s=W<700;gw=s?22:30;hb=s?17:20;fb=s?26:30;const u=s?2.62:Math.max(3.4,(W-gw)/(W>1100?265:240.6)),v=(h-fb-hb)/RH.reduce((a,b)=>a+b);X=pre(CW,u);Y=pre(RH,v);
+ const size=()=>{const p=C.parentNode;W=p.clientWidth;h=p.clientHeight;r=Math.min(3,devicePixelRatio||1);C.width=W*r;C.height=h*r;const s=W<700;gw=s?22:30;hb=s?17:20;fb=s?26:30;const u=s?(W-gw)/Math.max(102.2,...[15,16,17,18,23,29,31,33].map(i=>pre(CW,1)[i]).filter(p=>p*2.55<=W-gw)):Math.max(3.4,(W-gw)/(W>1100?265:240.6)),v=(h-fb-hb)/RH.reduce((a,b)=>a+b);X=pre(CW,u);Y=pre(RH,v);
    const k=s?gw+X[8]-H.offsetWidth:gw+X[4];H.style.left=k+'px';H.style.top=fb+hb+Y[6]-46+'px';H.style.setProperty('--p',gw+X[6]-k+'px')};
  /* 고른 칸 표시는 늘 수식 줄에 적힌 칸을 따라간다 */
  const FX=[['I14','IFERROR(DAY(AM15),"")'],['L15','IFERROR(DAY(AN15),"")'],['P15','IFERROR(O15/(AN15*24),"")'],['AG15','AG12-SUM(X14:AA15)'],['AF16','AF15-U15+AH16'],['P21','IFERROR(O21/(AN21*24),"")'],['N25','IFERROR(MINUTE(AN25),"")'],['O30','SUM(O15:O28)']];
