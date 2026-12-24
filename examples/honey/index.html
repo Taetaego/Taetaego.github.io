@@ -255,6 +255,15 @@ dialog h2{font-size:clamp(23px,2.6vw,30px);line-height:1.35;margin-top:6px}
   .jar{width:min(66vw,31svh);bottom:10px}
   .guide{font-size:15px}
 }
+/* 작은 아이폰처럼 더 짧은 화면: 제목과 소개를 한 줄씩 줄여 병과 단추를 첫 화면 안에 둔다 */
+@media (max-width:700px) and (max-height:638px){
+  .hero{min-height:480px}
+  h1{top:58px;font-size:min(10.6vw,44px)}
+  h1 br,.copy br{display:none}
+  .copy{top:calc(58px + min(10.6vw,44px)*2.4 + 10px)}
+  .copy p{font-size:16px}
+}
+@media (max-width:345px) and (max-height:638px){.copy p{font-size:15px}.jar{width:50vw}}
 @media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
 </style></head><body>
 <aside class="ex" aria-label="예시 안내"><p>100배속연구소가 만든 예시 페이지입니다</p><a href="../">다른 예시 보기</a></aside>

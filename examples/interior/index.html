@@ -25,8 +25,8 @@ canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 h1,.still h2{position:absolute;font-weight:800;font-size:var(--fs);line-height:1.08;letter-spacing:-.045em;white-space:nowrap;color:#26292b}
 .lead{position:absolute;font-weight:600;color:#1f2224;white-space:nowrap;line-height:1.6}
 .wide .wallbox{mix-blend-mode:multiply}
-.wide h1{left:21.6%;top:24%}
-.wide .lead{left:22%;top:calc(24% + var(--fs)*2.16 + var(--iw)*.022);font-size:max(16px,calc(var(--iw)*.0126))}
+.wide h1{left:var(--hx,21.6%);top:24%}
+.wide .lead{left:calc(var(--hx,21.6%) + .4%);top:calc(24% + var(--fs)*2.16 + var(--iw)*.022);font-size:max(16px,calc(var(--iw)*.0126))}
 .tall h1{left:0;right:0;text-align:center;color:var(--wall);text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .tall .lead{left:0;right:20%;text-align:center;font-size:14px;color:#141617}
 header{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,2.6vw,40px);z-index:3}
@@ -47,9 +47,12 @@ header{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space
 .weeks i{position:absolute;inset:0;background:var(--tape);transform-origin:left;transform:scaleX(0)}
 .weeks span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.4em}
 .weeks .on{color:#fff;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
-.hint{position:absolute;right:clamp(16px,2.6vw,40px);bottom:86px;text-align:right;color:#fff;font:400 14px/1.7 O,P;background:rgba(23,25,26,.72);padding:6px 12px 7px;z-index:2}
-.hint b span{grid-area:1/1;visibility:hidden}.hint b span.on{visibility:visible}
-.hint b{display:grid;word-spacing:normal;font:600 22px/1.6 P}
+/* 안내 두 줄: 큰 말은 방이 고쳐지기 시작하면 사라지고(다 고친 방을 가리지 않게), 3D 그림이라는 말은 끝까지 남는다. 자리는 그대로라 밀림이 없다 */
+.hint{position:absolute;right:clamp(16px,2.6vw,40px);bottom:86px;text-align:right;color:#fff;font:400 14px/24px O,P;z-index:2;display:grid}
+.hint b,.hint span{background:rgba(23,25,26,.72);padding:0 12px}
+.hint span{padding:3px 12px 5px;clip-path:inset(0);transition:clip-path .35s}
+.hint.off b{opacity:0}.hint.off span{clip-path:inset(0 0 0 calc(100% - 12em))}
+.hint b{word-spacing:normal;font:600 22px/35px P;padding-top:6px;transition:opacity .35s}
 .tall header{padding:12px 16px}
 .tall .week{word-spacing:-.22em}
 .tall .call{padding:0 16px;font-size:15px}
@@ -57,9 +60,23 @@ header{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space
 .tall .weeks{left:10px;right:10px;bottom:12px;grid-template-columns:repeat(5,1fr);gap:4px}
 .tall .weeks button{height:48px;font-size:13px;word-spacing:-.3em}
 .tall .weeks span{flex-direction:column;gap:0}
-.tall .hint{top:var(--hy);bottom:auto;right:14px;font-size:13px}
-.tall .hint b{font-size:17px}
+.tall .hint{top:var(--hy);bottom:auto;right:14px;font-size:13px;line-height:22px}
+.tall .hint b{font-size:17px;line-height:27px}
 .tall .shop{font-size:14px;padding:10px 11px 9px}
+/* 짧은 휴대폰(메모지가 다 고친 방의 가구를 덮는 높이): 제목이 보이는 동안과 가구가 들어온 뒤에는 메모지를 접어 방을 보인다 */
+.short .note{background:none;box-shadow:none}
+.short .note::before{content:"";position:absolute;inset:0;z-index:-1;background:var(--wall);box-shadow:0 14px 30px rgba(10,12,14,.32);transform-origin:50% 100%;transition:transform .35s,opacity .2s}
+.short .memo,.short .size{transition:opacity .25s .15s}
+.short .week,.short .hint{transition:transform .35s}
+.short:not(.open) .note::before{transform:scaleY(0);opacity:0}
+.short:not(.open) .memo,.short:not(.open) .size{opacity:0;transition:none}
+.short:not(.open) .week{transform:translateY(145px) rotate(-1.6deg)}
+.short:not(.open) .hint{transform:translateY(139px)}
+@media (max-width:345px){.tall header{padding:12px 10px;gap:8px}.tall .call{padding:0 11px;font-size:14px}.tall .shop{font-size:13px;padding:10px 9px 9px}.tall .weeks button{font-size:12px;letter-spacing:-.03em}}
+/* 눕힌 휴대폰처럼 아주 낮은 화면: 주 이름표만 남긴다 */
+.low .note{background:none;box-shadow:none;padding:0;height:0;bottom:98px}
+.low .memo,.low .size{display:none}
+.low .hint b{font-size:17px;line-height:27px}
 .weeks button:focus-visible{outline:none;box-shadow:none}
 .weeks button:focus-visible::after{content:"";position:absolute;inset:3px;border:3px solid #1d2021;outline:2px solid #fff;outline-offset:-5px}
 .tape:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #1d2021}
@@ -314,7 +331,7 @@ form .send output{font-weight:600}
   <div class="wallbox"><h1>같은 방,<br>5주 뒤</h1><p class="lead">20년 된 아파트, 들어가기 전에 고칩니다.<br>견적서와 공사 일정표를 먼저 드립니다.</p></div>
   <header><p class="shop">오래된 아파트 인테리어</p><button type="button" class="tape call">현장 방문 신청하기</button></header>
   <div class="note"><p class="week tape"></p><p class="memo"></p><p class="size"><span>거실 4.8m × 6.0m</span><span class="day"></span></p></div>
-  <p class="hint"><b>화면을 내리면 방이 고쳐집니다</b>3D로 그린 예시입니다</p>
+  <p class="hint"><b>화면을 내리면 방이 고쳐집니다</b><span>3D로 그린 예시입니다</span></p>
   <nav class="weeks" aria-label="공사 5주"></nav>
  </div>
 </div>
@@ -687,7 +704,7 @@ const 주=[
 const $=s=>document.querySelector(s);
 if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.still img').forEach(i=>i.src=i.dataset.src);return}
 const stage=$('.stage'),track=$('.track'),cv=$('canvas'),g=cv.getContext('2d'),box=$('.wallbox'),h1=box.querySelector('h1'),lead=box.querySelector('.lead');
-const nav=$('.weeks'),week=$('.week'),memo=$('.memo'),day=$('.day'),hint=$('.hint b'),shop=$('.shop');
+const nav=$('.weeks'),week=$('.week'),memo=$('.memo'),day=$('.day'),hint=$('.hint'),shop=$('.shop');
 주.forEach((w,i)=>{const b=document.createElement('button');b.type='button';const [a,...r]=w[2].split(' ');const t='<em style="font-style:normal">'+a+'</em><em style="font-style:normal">'+r.join(' ')+'</em>';
  b.innerHTML='<span>'+t+'</span><i></i><span class="on">'+t+'</span>';b.setAttribute('aria-label',w[2]+'로 가기');
  b.onclick=()=>{const f=i==0?1:w[1];scrollTo({top:track.offsetTop+(f-1)/71*(track.offsetHeight-stage.offsetHeight)*.96,behavior:'smooth'})};nav.appendChild(b)});
@@ -708,10 +725,15 @@ function layout(){
  stage.classList.toggle('tall',tall);stage.classList.toggle('wide',!tall);
  const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
  if(tall){const w=Math.max(W,(H-150)*780/1100*.9),h=w*1100/780;const y=-Math.max(0,h-(H-170))*.55;const fs=Math.min(Math.max(W*.158,48),96);const y2=Math.max(y+Math.max(0,Math.min(44,(H-700)*.35)),110+fs*2.16+14-h*.26);R={x:(W-w)/2,y:y2,w,h};
-  stage.style.setProperty('--fs',fs+'px');h1.style.top=66-R.y+'px';lead.style.top=Math.min(h*.358,H-318-R.y-52)+'px';
+  stage.style.setProperty('--fs',fs+'px');h1.style.top=66-R.y+'px';const 짧=H<y2+h*.7+239;stage.classList.toggle('short',짧);stage.classList.remove('low');lead.style.top=Math.min(h*.358,H-(짧?179:318)-R.y-52)+'px';
   stage.style.setProperty('--hy',(H-318)+'px');
  }else{const s=Math.max(W/1440,H/810),w=1440*s,h=810*s;R={x:(W-w)/2,y:(H-h)/2,w,h};
-  stage.style.setProperty('--fs',w*.085+'px');h1.style.top='';lead.style.top=''}
+  // 소개 글이 메모지 뒤로 들어가지 않게, 낮은 화면에서는 제목을 줄이거나 메모지 오른쪽으로 옮긴다
+  const 줄=Math.max(16,w*.0126)*3.2,맞=((H-275-R.y-h*.24-줄)/w-.022)/2.16,옮=(Math.min(40,Math.max(16,W*.026))+376-R.x)/w;let 큰=.085,왼=.216,낮=H<480;
+  if(!낮&&맞<큰){if(맞>=.07)큰=맞;else if(옮<=.335)왼=옮;else if(맞>=.058)큰=맞;else 낮=true}
+  if(낮){큰=.075;왼=Math.max(.216,(222-R.x)/w)}
+  stage.classList.remove('short');stage.classList.toggle('low',낮);stage.style.setProperty('--hx',왼*100+'%');
+  stage.style.setProperty('--fs',w*큰+'px');h1.style.top='';lead.style.top=''}
  stage.style.setProperty('--iw',R.w+'px');
  Object.assign(box.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});
  if(was!==tall||!set){set=sets[tall?'m':'d'];preload()}
@@ -752,7 +774,7 @@ function ui(n){
  if(k!==주차){주차=k;week.textContent=주[k][2];memo.textContent=주[k][3]}
  day.textContent=(k+1)+'주차 / 5주';
  주.forEach((w,i)=>{let p=Math.max(0,Math.min(1,(n-w[0])/(w[1]-w[0])));if(i===k)p=Math.max(p,.14);fills[i].style.transform=`scaleX(${p})`;ons[i].style.setProperty('--p',p*100+'%')});
- const 말=n<6?0:n<70?1:2;[...hint.children].forEach((e,i)=>e.classList.toggle('on',i===말))}
+ hint.classList.toggle('off',n>=12);stage.classList.toggle('open',n>=14&&n<64)}
 // 작업등이 켜지는 한 장면
 function start(){if(started)return;started=1;기다림();if(frame()>1.5){켬=1;cur=-1;draw();return}
  const K=[[0,0],[220,0],[280,.75],[340,.08],[430,.1],[500,.95],[560,.55],[1150,1]];let t0;

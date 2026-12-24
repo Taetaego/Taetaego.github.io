@@ -95,8 +95,8 @@ h2{font:400 clamp(38px,4.6vw,68px)/1.12 Do,Tx,sans-serif;letter-spacing:-.012em;
 
 /* 만드는 사람: 바탕 없이 로고와 글만 */
 .maker{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:0 32px;align-items:center}
-.maker img{grid-column:span 5;height:auto;object-fit:contain}
-.maker div{grid-column:span 7}
+.maker img{grid-column:span 4;height:auto;object-fit:contain}
+.maker div{grid-column:span 8}
 .maker p{margin-top:18px;max-width:27em;font-size:20px;color:var(--sub)}
 .go{display:inline-flex;align-items:center;min-height:48px;margin-top:14px;font-size:19px;font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px}.go:hover{text-decoration-thickness:4px}
 
