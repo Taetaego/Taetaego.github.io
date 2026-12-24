@@ -1,0 +1,431 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!-- 코멘트칸 없음: 손님이 보는 예시 페이지 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>말랑할 때 보냅니다 | 답례떡 떡집</title>
+<meta name="description" content="새벽 네 시에 쌀을 빻아 그날 도착하는 답례떡. 돌, 결혼, 개업 답례 한 상자 여섯 개.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="말랑할 때 보냅니다"><meta property="og:description" content="새벽에 빚어 그날 보내는 답례떡 떡집"><meta property="og:type" content="website">
+<meta property="og:image" content="https://taetaego.github.io/examples/rice-cake/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/bagel.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/plex400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/plex600.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:Bagel;src:url(assets/bagel.woff2) format("woff2");font-display:block}
+@font-face{font-family:Plex;font-weight:400;src:url(assets/plex400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(assets/plex600.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Dodum;src:url(assets/dodum.woff2) format("woff2");font-display:swap}
+@font-face{font-family:GaeguL;src:url(assets/gaegu_l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:JuaL;src:url(assets/jua_l.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Gaegu;src:url(assets/gaegu.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Jua;src:url(assets/jua.woff2) format("woff2");font-display:swap}
+:root{--벚꽃:#F7B9C4;--팥:#5B2A2E;--쌀:#FBF8F1}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--벚꽃)}
+body{color:var(--팥);font:18px/1.7 Plex,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+.hero,.끝{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.name{position:absolute;left:clamp(20px,3vw,44px);top:clamp(16px,3.2vh,32px);font:400 clamp(22px,2vw,30px)/1.2 Bagel,sans-serif}
+.kinds{position:absolute;right:clamp(20px,3vw,44px);top:clamp(16px,3.2vh,32px);font-size:18px;line-height:36px}
+.큰{position:absolute;left:0;right:0;top:var(--제목위);font:400 var(--제목)/1 Bagel,sans-serif;text-align:center;letter-spacing:-.01em}
+.큰 .줄{display:block;white-space:nowrap;height:1.02em}
+.큰 .자{display:inline-block;will-change:transform}
+.큰 .틈{display:inline-block;width:.2em}
+.큰 i{display:inline-block;width:0;height:0}
+.foot{display:flex;align-items:center;gap:28px;position:absolute;left:50%;transform:translateX(-50%);bottom:clamp(24px,4.6vh,52px);width:max-content;max-width:calc(100% - 32px);text-align:center}
+.foot p{font-size:clamp(20px,1.85vw,28px);font-weight:600;line-height:1.55}
+.foot br.폰{display:none}
+.go{display:inline-flex;align-items:center;justify-content:center;height:60px;border:0;border-radius:99px;background:var(--팥);color:var(--쌀);font:600 20px/1 Plex,sans-serif;padding:0 34px 2px;white-space:nowrap;cursor:pointer;position:relative;z-index:3;transition:transform .5s cubic-bezier(.3,2.6,.4,1)}
+.go:hover{transform:scale(1.05,.96)}
+.go:active{transform:scale(1.12,.86);transition-duration:.08s}
+.go:focus-visible{outline:3px solid var(--팥);outline-offset:4px}
+.hero>canvas,.끝>canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+.잡음,.잡음 *{cursor:grabbing!important}
+.손{cursor:grab}
+.알림{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--쌀);border-radius:99px;padding:10px 22px;font-size:16px;white-space:nowrap;z-index:5;opacity:0;pointer-events:none;transition:opacity .25s}
+.알림.on{opacity:1}
+main>section:not(.hero):not(.끝):not(.새벽){padding:clamp(72px,12vh,150px) 20px}
+.폭{max-width:1080px;margin:0 auto}
+h2{font:400 clamp(36px,5.2vw,70px)/1.2 Bagel,sans-serif;margin-bottom:22px}
+h2:focus{outline:none}
+.설{max-width:30em}
+.숨{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+.굳{background:var(--쌀)}
+.둘{display:grid;grid-template-columns:1fr 1fr;gap:clamp(12px,4vw,64px);margin-top:48px}
+.눌러{border:0;background:none;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:22px;touch-action:manipulation;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
+.눌러 .몸{display:block;position:relative;width:min(100%,460px);aspect-ratio:720/568;transform-origin:50% 92%}
+.눌러 .몸::before{content:"";position:absolute;left:4%;right:4%;bottom:-3%;height:24%;border-radius:50%;background:radial-gradient(closest-side,rgba(91,42,46,.34),rgba(91,42,46,0));z-index:0}
+.눌러 canvas{position:relative;display:block;width:100%;height:100%}
+.눌러 .손끝{position:absolute;left:50%;top:43%;width:22%;aspect-ratio:1;margin:-11% 0 0 -11%;border:3px solid rgba(255,252,246,.95);border-radius:50%;box-shadow:0 2px 10px rgba(91,42,46,.35);opacity:0;pointer-events:none}
+.눌러 .밑{font:400 clamp(20px,2.4vw,30px)/1.35 Bagel,sans-serif}
+.눌러 small{display:block;font:400 16px/1.7 Plex,sans-serif;margin-top:6px}
+.눌러:focus-visible,summary:focus-visible,.고를 button:focus-visible,.칸:focus-visible,.손질 button:focus-visible,.주문:focus-visible,#문구:focus-visible,fieldset input:focus-visible+span{outline:3px solid var(--팥);outline-offset:3px}
+
+.새벽{height:770vh}
+.새벽판{position:sticky;top:0;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#1B1E46;color:var(--쌀)}
+.새벽판.밝음{color:var(--팥)}
+.새벽판 h2{position:absolute;left:clamp(20px,5vw,80px);top:clamp(22px,4vh,44px);font-size:clamp(22px,2.4vw,34px)}
+.때{position:absolute;inset:0}
+.시{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto;align-content:center;column-gap:4vw;padding:80px clamp(20px,5vw,80px) 60px;opacity:0;transition:opacity .35s}
+.시.on{opacity:1}
+.시각{font:400 clamp(150px,min(25vw,38vh),380px)/.95 Bagel,sans-serif;white-space:nowrap}
+.시각 small{font-size:.45em;margin-left:.06em}
+.일{grid-column:1;margin-top:20px}
+.일 h3{font:400 clamp(30px,3.6vw,52px)/1.3 Bagel,sans-serif}
+.일 p{max-width:22em;margin-top:8px}
+.장면{grid-column:2;grid-row:1/3;position:relative;align-self:center;justify-self:center;width:min(100%,560px,62vh*1.2);display:flex;justify-content:center}
+.장면 img{display:block;max-width:100%}
+.장면 canvas{display:block;width:100%;height:auto}
+.장면 .시루{display:block;position:relative;width:86%;margin:0 auto;filter:drop-shadow(0 26px 20px rgba(0,0,0,.3))}
+.시루 img{width:100%;height:auto}
+.시루 .뚜껑{position:absolute;left:0;top:0;transform-origin:50% 40%}
+.시 canvas.김{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:3}
+.시8 .장면{width:min(100%,660px,70vh*1.25)}
+.담은{position:relative;display:block;width:100%}
+.담은 .바탕{width:100%;filter:drop-shadow(0 24px 20px rgba(0,0,0,.28))}
+.담은 img:not(.바탕){position:absolute;left:var(--x);top:var(--y);width:25%;transform:translate(-50%,-50%);filter:drop-shadow(2px 5px 3px rgba(91,42,46,.35))}
+.담은 em{position:absolute;left:4%;right:4%;top:86%;height:11.5%;display:flex;align-items:center;justify-content:center;overflow:hidden;background:var(--쌀);border-block:3px solid #C4503F;border-radius:3px;box-shadow:0 2px 5px rgba(91,42,46,.3);color:var(--팥);font:400 16px/1.2 Dodum,sans-serif;font-style:normal}
+.담은 em span{white-space:nowrap}
+.시계{position:absolute;left:clamp(20px,5vw,80px);right:clamp(20px,5vw,80px);bottom:26px;display:flex;gap:8px}
+.시계 span{flex:1;height:6px;border-radius:3px;background:rgba(127,100,130,.35);overflow:hidden}
+.시계 i{display:block;height:100%;background:currentColor;transform:scaleX(0);transform-origin:left}
+.새벽.줄임{height:auto}
+.줄임 .새벽판{position:static;height:auto;min-height:0;overflow:visible}
+.줄임 .새벽판 h2{position:static;padding:56px 20px 30px;margin:0}
+.줄임 .때{position:static}
+.줄임 .시{position:static;opacity:1;padding-top:56px;padding-bottom:56px}
+.줄임 .시5{position:relative}.줄임 canvas.김{opacity:.55}
+.줄임 .시4{background:#1B1E46;color:var(--쌀)}.줄임 .시5{background:#3B3470;color:var(--쌀)}.줄임 .시6{background:#6E5086;color:var(--쌀)}.줄임 .시7{background:#E79BAB;color:var(--팥)}.줄임 .시8{background:#F7B9C4;color:var(--팥);overflow:hidden}.줄임 .시{overflow:hidden}
+.줄임 .시계{display:none}
+
+.담기{background:var(--벚꽃)}
+.짜임{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(24px,4vw,60px);margin-top:36px;align-items:start}
+.상자{position:relative;container-type:inline-size}
+.상자 .바탕{display:block;width:100%;height:auto;aspect-ratio:1140/940;filter:drop-shadow(0 20px 18px rgba(91,42,46,.25))}
+.칸{position:absolute;left:var(--x);top:var(--y);width:27%;aspect-ratio:1;margin:-13.5% 0 0 -13.5%;border:0;border-radius:50%;background:none;cursor:pointer;display:grid;place-items:center}
+.칸 img{width:92%;filter:drop-shadow(2px 5px 3px rgba(91,42,46,.4));pointer-events:none}
+.띠지{position:absolute;left:4.5%;right:4.5%;top:87.6%;height:9.6%;background:var(--쌀);border-radius:3px;box-shadow:0 2px 5px rgba(91,42,46,.25);display:flex;align-items:center;justify-content:center;overflow:hidden;font-family:Dodum,sans-serif;line-height:1.15}
+.띠지 span{white-space:nowrap;display:inline-block;flex:none}
+.띠지[data-글씨=Gaegu]{font-family:Gaegu,cursive}
+.띠지[data-글씨=Jua]{font-family:Jua,sans-serif}
+.띠지.빔{color:#8d6468}
+.고를{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);gap:8px 4px;margin-top:26px}
+.고를 button{width:100%;border:0;background:none;color:inherit;font:400 14px/1.35 Plex,sans-serif;cursor:grab;display:flex;flex-direction:column;align-items:center;gap:6px;padding:6px 0;border-radius:14px;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+.고를 img{width:min(74px,88%);height:auto;touch-action:none;filter:drop-shadow(2px 6px 4px rgba(91,42,46,.3));transition:transform .25s cubic-bezier(.3,2.4,.4,1)}
+.고를 button:hover img{transform:scale(1.09,.93)}
+.끄는{position:fixed;z-index:10;transform:translate(-50%,-50%) scale(1.08);pointer-events:none;filter:drop-shadow(6px 16px 10px rgba(91,42,46,.35))}
+.손질{display:flex;gap:10px;margin-top:14px;justify-content:center}
+.손질 button{font:400 16px/1 Plex,sans-serif;height:44px;padding:0 20px;border-radius:99px;border:1.5px solid var(--팥);background:none;color:var(--팥);cursor:pointer}
+.제{display:block;font-weight:600;font-size:16px;margin-bottom:8px;float:left;width:100%}
+fieldset{border:0;margin-top:24px}
+#문구{width:100%;height:54px;border:1.5px solid var(--팥);border-radius:12px;background:var(--쌀);color:var(--팥);font:400 17px Plex,sans-serif;padding:0 14px}
+fieldset label{float:left;width:33.333%;cursor:pointer;position:relative}
+fieldset input{position:absolute;opacity:0;width:1px;height:1px}
+fieldset label span{display:flex;align-items:center;justify-content:center;height:50px;border:1.5px solid var(--팥);margin-left:-1.5px;white-space:nowrap;font-size:17px}
+fieldset label:first-of-type span{border-radius:12px 0 0 12px;margin-left:0}
+fieldset label:last-of-type span{border-radius:0 12px 12px 0}
+fieldset input:checked+span{background:var(--팥);color:var(--쌀)}
+.셈{clear:both;margin-top:28px;padding-top:18px;border-top:2px dashed var(--팥);font-variant-numeric:tabular-nums}
+.오른 fieldset::after{content:"";display:block;clear:both}
+.셈 div{display:flex;justify-content:space-between;align-items:baseline;height:52px}
+.셈 b{display:inline-block;width:5em;text-align:right;margin-right:4px;font-weight:600}
+.셈 .큰값 b{font:400 clamp(34px,3.4vw,44px)/1 Bagel,sans-serif;width:5.6em}
+.주문{width:100%;height:62px;margin-top:30px;border:2px solid var(--팥);border-radius:99px;padding:0 6px 2px;background:none;color:var(--팥);font:600 20px/1 Plex,sans-serif;cursor:pointer}
+.주문.다{background:var(--팥);color:var(--쌀)}
+
+.사람{background:#4F6A3A;color:var(--쌀)}
+.사람 .폭{display:flex;gap:clamp(28px,7vw,110px);align-items:center;justify-content:center}
+.떡살{flex:1 1 0;min-width:0;max-width:600px;border:0;background:none;color:inherit;font:400 16px/1.6 Plex,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.떡살 canvas{display:block;width:100%;height:auto;aspect-ratio:880/760}
+.떡살 span{display:block}
+.사람 p{max-width:27em}
+
+.날{background:var(--쌀)}
+.날 ol{--원:128px;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px}
+.날 li{position:relative;padding:0 24px 0 0}
+.날 li i{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;width:var(--원);height:var(--원);margin-bottom:18px;border:3px solid var(--팥);border-radius:50%;background:var(--벚꽃)}
+.날 li i img{width:80%;height:auto}
+.날 li:not(:last-child)::after{content:"";position:absolute;left:calc(var(--원) / 2);top:calc(var(--원) / 2 - 2px);width:100%;height:4px;background:var(--팥)}
+.날 b{display:block;font:400 clamp(26px,2.8vw,38px)/1.3 Bagel,sans-serif;margin-bottom:8px;font-weight:400}
+.날 span{display:block;max-width:17em}
+.보관{margin-top:48px;padding:22px 26px;background:#F6C945;border-radius:6px;max-width:34em}
+
+.값{background:var(--쌀)}
+.값 .폭{max-width:640px}
+.값 table{width:100%;border-collapse:collapse;margin:30px 0 20px;font-variant-numeric:tabular-nums}
+.값 thead th{font-size:15px;font-weight:400;padding-bottom:8px}
+.값 th{text-align:left}
+.값 th:last-child,.값 td{text-align:right}
+.값 thead{border-bottom:3px solid var(--팥)}
+.값 tbody th,.값 td{padding:20px 0;border-bottom:1.5px solid var(--팥);font-weight:600;font-size:clamp(19px,2.2vw,24px)}
+.값 td{font:400 clamp(30px,4.4vw,46px)/1 Bagel,sans-serif}
+
+main>section.돌{background:var(--팥);color:var(--쌀);padding-top:clamp(56px,8vh,100px)}
+.돌 .폭{max-width:760px}
+.돌 h2{font-size:clamp(30px,4vw,52px)}
+.돌 dl div{display:grid;grid-template-columns:7em 1fr;gap:16px;padding:18px 0;border-top:1px solid rgba(251,248,241,.35)}
+.돌 dt{font-weight:600;color:#F7B9C4}
+
+.물음{background:var(--쌀)}
+.물음 .폭{max-width:760px}
+details{border-bottom:1.5px solid rgba(91,42,46,.3)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:20px 0;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:30px;height:30px;border:2px solid var(--팥);border-radius:50%;background:linear-gradient(var(--팥),var(--팥)) center/14px 3px no-repeat,linear-gradient(var(--팥),var(--팥)) center/3px 14px no-repeat,var(--벚꽃)}
+details[open] summary::after{background:linear-gradient(var(--팥),var(--팥)) center/14px 3px no-repeat,var(--벚꽃)}
+details p{padding:0 0 22px;max-width:34em}
+
+.끝{background:var(--벚꽃)}
+.단추들{display:inline-flex;gap:12px}
+.go.옅{background:var(--쌀);color:var(--팥)}
+footer{font-size:13px;text-align:center;padding:28px 20px}
+@media (max-width:899px){
+  .짜임{grid-template-columns:1fr;max-width:560px;margin-left:auto;margin-right:auto}
+  .시{grid-template-columns:1fr;grid-template-rows:auto auto 1fr;align-content:start;padding:76px 20px 56px;text-align:center}
+  .시각{font-size:clamp(130px,min(42vw,22vh),260px)}
+  .일{margin:6px auto 0}
+  .장면{grid-column:1;grid-row:3;width:min(100%,420px,36vh*1.25);margin-top:14px}
+  .날 ol{grid-template-columns:1fr}
+  .날 ol{--원:96px}
+  .날 li{display:grid;grid-template-columns:var(--원) 1fr;column-gap:18px;align-content:start;padding:0 0 32px}
+  .날 li i{grid-row:1/3;margin:0}
+  .날 li b{align-self:end}
+  .날 li:not(:last-child)::after{left:calc(var(--원) / 2 - 2px);top:calc(var(--원) / 2);width:4px;height:100%}
+}
+@media (max-width:999px) and (orientation:portrait),(max-width:699px){
+  .foot{display:block;bottom:auto;top:calc(var(--제목위) + var(--제목) * 2.04 + 26px);width:100%}
+  .foot br.폰{display:inline}
+  .foot p{margin:0 auto 16px}
+}
+@media (max-width:699px){
+  .kinds{display:none}
+  .사람 .폭{flex-direction:column;align-items:flex-start}
+  .고를{grid-template-columns:repeat(3,1fr)}
+  .끝 .단추들{flex-direction:column;align-items:center}
+  .foot{display:block;bottom:auto;top:calc(var(--제목위) + var(--제목) * 2.04 + 22px);width:100%}
+  .foot p{font-size:19px;margin:0 auto 16px}
+  .foot br.폰{display:inline}
+  .go{font-size:19px}
+}
+/* 맨 위 예시 띠. <html class="noex">이면 사라진다 */
+:root{--ex:44px}.noex{--ex:0px}.noex .ex{display:none}
+.ex{display:flex;align-items:center;justify-content:center;gap:12px;height:44px;padding:0 10px;background:var(--팥);color:var(--쌀);font-size:clamp(13px,3.6vw,14px);line-height:20px;white-space:nowrap}
+.ex a{display:inline-flex;align-items:center;height:44px;color:inherit;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ex a:focus-visible{outline:3px solid var(--쌀);outline-offset:-4px}
+.hero{height:calc(100vh - var(--ex));height:calc(100svh - var(--ex))}
+/* 마지막 구역의 떡은 글과 단추 뒤로만 지나간다 */
+.끝{isolation:isolate}
+.끝>canvas{z-index:0}
+.끝>.큰,.끝>.foot{z-index:1}
+footer{padding:52px 20px 40px}
+#창제목{text-wrap:balance}
+.exq{font:400 clamp(22px,2.6vw,32px)/1.4 Bagel,sans-serif;margin-bottom:18px}
+.exgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;margin-bottom:30px}
+.exk{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 26px 2px;border-radius:99px;background:var(--팥);color:var(--쌀);font:600 18px/1 Plex,sans-serif;text-decoration:none;white-space:nowrap}
+.exgo a:not(.exk){display:inline-flex;align-items:center;height:44px;color:inherit;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+.exgo a:focus-visible,.창 a:focus-visible,.창 button:focus-visible,.창 select:focus-visible{outline:3px solid var(--팥);outline-offset:3px}
+/* 주문과 문의를 누르면 뜨는 창: 가게 주인에게 어떻게 도착하는지 보여 준다 */
+.창{margin:auto;width:min(880px,calc(100% - 32px));max-width:none;max-height:calc(100% - 32px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:18px;padding:30px 28px 26px;background:var(--쌀);color:var(--팥);text-align:center}
+.창::backdrop{background:rgba(48,18,22,.6)}
+.창작{font-size:14px;line-height:1.6}
+.창 h2{font-size:clamp(23px,3vw,32px);line-height:1.35;margin:8px 0 20px}
+.창 table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:15px;line-height:1.45;font-variant-numeric:tabular-nums;background:#fff;color:#222}
+.창 th,.창 td{border:1px solid #C9C9C9;padding:8px 6px;height:38px;font-weight:400;vertical-align:middle;overflow-wrap:anywhere}
+.창 .열,.창 .번{background:#EFEFEF;color:#555;font-size:13px}
+.창 .열{height:26px;padding:2px}
+.창 .번{width:34px;padding:2px}
+.창 .이름{font-weight:600}
+.창 .값칸{border:2px solid var(--팥)}
+.창 .넓표 .한줄{white-space:nowrap;padding-inline:2px}
+.창 .좁표{display:none}
+.창날{display:flex;align-items:center;justify-content:center;gap:10px;margin-bottom:14px;font-size:16px;font-weight:600}
+.창날 select{height:44px;min-width:210px;border:1.5px solid var(--팥);border-radius:12px;background:#fff;color:var(--팥);font:400 16px Plex,sans-serif;padding:0 12px}
+@media (max-width:699px) and (max-height:720px){.창 .창날{margin-bottom:10px}.창 .창끝{margin:8px 0 10px}.창 th,.창 td{height:32px;padding-block:4px}}
+@media (max-width:899px){.창 .넓표{display:none}.창 .좁표{display:table}.창 .좁표 .이름{width:5.8em}}
+.창끝{margin:16px 0 18px;font-size:16px}
+.창단{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+.닫기{height:52px;padding:0 26px 2px;border:1.5px solid var(--팥);border-radius:99px;background:none;color:var(--팥);font:600 18px/1 Plex,sans-serif;cursor:pointer}
+@media (max-width:699px){
+  .새벽{height:460vh}
+  .창{margin:auto auto 0;width:100%;max-height:calc(100% - 24px);border-radius:20px 20px 0 0;padding:20px 16px calc(18px + env(safe-area-inset-bottom))}
+  .창 h2{margin:6px 0 14px}
+  .창 .넓표{display:none}
+  .창 .좁표{display:table}
+  .창 th,.창 td{height:34px;padding:6px}
+  .창 .좁표 .이름{width:5.8em}
+  .창끝{margin:12px 0 14px}
+  .창단{flex-direction:column}
+}
+@media (prefers-reduced-motion:no-preference){.창[open]{animation:올라옴 .28s ease-out}@keyframes 올라옴{from{opacity:0;transform:translateY(28px)}}}
+</style></head><body>
+<aside class="ex" aria-label="예시 안내"><p>100배속연구소가 만든 예시 페이지입니다</p><a href="../">다른 예시 보기</a></aside>
+<main>
+<section class="hero" data-블록="첫 화면">
+  <p class="name">답례떡 떡집</p>
+  <p class="kinds">돌, 결혼, 개업 답례</p>
+  <h1 class="큰" aria-label="말랑할 때 보냅니다"><span class="줄" aria-hidden="true"><span class="자">말</span><span class="자">랑</span><span class="자">할</span><span class="틈"></span><span class="자">때</span><i></i></span><span class="줄" aria-hidden="true"><span class="자">보</span><span class="자">냅</span><span class="자">니</span><span class="자">다</span><i></i></span></h1>
+  <div class="foot">
+    <p>새벽 네 시에 쌀을 빻아<br class="폰"> 그날 도착하는 답례떡</p>
+    <button class="go" type="button" data-상자로>내 상자 채워 보기</button>
+  </div>
+  <canvas aria-hidden="true"></canvas>
+</section>
+<section class="굳" data-블록="고민, 비교">
+  <div class="폭">
+    <h2>아침에 받은 떡이<br>저녁이면 굳습니다</h2>
+    <p class="설">떡은 식으면서 쌀 전분이 다시 단단해집니다. 그래서 미리 만들어 두지 않고 받는 날 새벽에 빚습니다. 두 떡을 꾹 눌러 보세요.</p>
+    <div class="둘">
+      <button type="button" class="눌러 말랑" data-말랑="1" aria-pressed="false" aria-label="오늘 새벽에 빚은 떡 눌러 보기. 손가락 자국이 푹 들어갑니다">
+        <span class="몸"><canvas width="720" height="568" aria-hidden="true"></canvas><i class="손끝" aria-hidden="true"></i></span>
+        <span class="밑">오늘 새벽에 빚은 떡<small>눌러 보면 푹 들어갑니다</small></span>
+      </button>
+      <button type="button" class="눌러 굳은" data-말랑="0" aria-pressed="false" aria-label="하루 지난 떡 눌러 보기. 거의 들어가지 않습니다">
+        <span class="몸"><canvas width="720" height="568" aria-hidden="true"></canvas><i class="손끝" aria-hidden="true"></i></span>
+        <span class="밑">하루 지난 떡<small>거의 안 들어갑니다</small></span>
+      </button>
+    </div>
+  </div>
+</section>
+<section class="새벽" data-블록="흐름" aria-labelledby="새벽제목">
+  <div class="새벽판">
+    <h2 id="새벽제목">받는 날 새벽에 하는 일</h2>
+    <div class="때">
+<article class="시 on 시4"><p class="시각">4<small>시</small></p><div class="일"><h3>쌀을 빻습니다</h3><p>전날 밤에 불려 둔 쌀을 건져 곱게 빻습니다.</p></div><div class="장면"><canvas class="쌀판" width="900" height="640" role="img" aria-label="흰쌀이 쏟아져 쌓이는 모습"></canvas></div></article>
+<article class="시 시5"><p class="시각">5<small>시</small></p><div class="일"><h3>찝니다</h3><p>빻은 쌀가루를 시루에 올려 김을 올립니다.</p></div><div class="장면"><span class="시루" role="img" aria-label="김이 오르고 뚜껑이 들썩이는 대나무 시루"><img src="assets/steam_body.webp" alt="" width="640" height="512" loading="lazy"><img class="뚜껑" src="assets/steam_lid.webp" alt="" width="640" height="512" loading="lazy"></span></div><canvas class="김" aria-hidden="true"></canvas></article>
+<article class="시 시6"><p class="시각">6<small>시</small></p><div class="일"><h3>빚습니다</h3><p>한 김 식힌 반죽을 치대 한 알씩 빚습니다. 송편은 빚은 뒤에 한 번 더 찝니다.</p></div><div class="장면"><canvas class="빚판" width="480" height="388" role="img" aria-label="쑥 반죽을 눌러 펴고 소를 넣어 접고 집어 송편을 빚는 모습"></canvas></div></article>
+<article class="시 시7"><p class="시각">7<small>시</small></p><div class="일"><h3>담습니다</h3><p>여섯 알을 한 상자에 담고 띠지를 두릅니다.</p></div><div class="장면"><span class="담은" role="img" aria-label="여섯 칸에 떡이 담긴 상자"><img class="바탕" src="assets/box.webp" alt="" loading="lazy"><img src="assets/honey_pink_top.webp" alt="" loading="lazy" style="--x:19.25%;--y:23.34%"><img src="assets/song_green_top.webp" alt="" loading="lazy" style="--x:50%;--y:23.34%"><img src="assets/honey_white_top.webp" alt="" loading="lazy" style="--x:80.75%;--y:23.34%"><img src="assets/song_yellow_top.webp" alt="" loading="lazy" style="--x:19.25%;--y:60.63%"><img src="assets/honey_green_top.webp" alt="" loading="lazy" style="--x:50%;--y:60.63%"><img src="assets/jeol_top.webp" alt="" loading="lazy" style="--x:80.75%;--y:60.63%"><em><span></span></em></span></div></article>
+<article class="시 시8"><p class="시각">8<small>시</small></p><div class="일"><h3>보냅니다</h3><p>받는 시각에 맞춰 출발합니다.</p></div><div class="장면"><canvas class="상자판" width="1200" height="880" role="img" aria-label="나무 뚜껑이 덮이고 띠지를 두른 상자가 차곡차곡 쌓이는 모습"></canvas></div></article>
+    </div>
+    <div class="시계" aria-hidden="true"><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span><span><i></i></span></div>
+  </div>
+</section>
+<section class="담기" id="상자" data-블록="구성, 맛보기">
+  <div class="폭">
+    <h2 tabindex="-1">내 상자 채우기</h2>
+    <p class="설">떡을 누르거나 끌어서 여섯 칸에 담아 보세요. 담긴 떡을 누르면 빠집니다.</p>
+    <div class="짜임">
+      <div class="왼">
+        <div class="상자">
+          <img class="바탕" src="assets/box.webp" alt="위에서 본 여섯 칸 나무 상자" loading="lazy">
+          <button type="button" class="칸" style="--x:19.25%;--y:23.34%"></button><button type="button" class="칸" style="--x:50%;--y:23.34%"></button><button type="button" class="칸" style="--x:80.75%;--y:23.34%"></button><button type="button" class="칸" style="--x:19.25%;--y:60.63%"></button><button type="button" class="칸" style="--x:50%;--y:60.63%"></button><button type="button" class="칸" style="--x:80.75%;--y:60.63%"></button>
+          <p class="띠지" data-글씨="Dodum"><span></span></p>
+        </div>
+        <ul class="고를" aria-label="담을 떡"><li><button type="button" data-떡="honey_pink"><img src="assets/honey_pink_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>분홍 꿀떡</span></button></li><li><button type="button" data-떡="honey_green"><img src="assets/honey_green_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>쑥 꿀떡</span></button></li><li><button type="button" data-떡="honey_white"><img src="assets/honey_white_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>흰 꿀떡</span></button></li><li><button type="button" data-떡="song_green"><img src="assets/song_green_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>쑥 송편</span></button></li><li><button type="button" data-떡="song_yellow"><img src="assets/song_yellow_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>치자 송편</span></button></li><li><button type="button" data-떡="wind"><img src="assets/wind_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>바람떡</span></button></li><li><button type="button" data-떡="kong"><img src="assets/kong_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>콩고물 경단</span></button></li><li><button type="button" data-떡="sesame"><img src="assets/sesame_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>흑임자 경단</span></button></li><li><button type="button" data-떡="jeol"><img src="assets/jeol_top.webp" alt="" width="260" height="260" loading="lazy" draggable="false"><span>절편</span></button></li></ul>
+        <p class="손질"><button type="button" class="알아서">알아서 채워 주기</button><button type="button" class="비우기">비우기</button></p>
+      </div>
+      <div class="오른">
+        <label class="제" for="문구">띠지에 찍을 문구, 24자까지</label>
+        <input id="문구" type="text" maxlength="24" value="첫돌을 축하해 주셔서 고맙습니다" autocomplete="off">
+        <fieldset class="글씨"><legend class="제">글씨</legend>
+          <label><input type="radio" name="글씨" value="Dodum" checked><span>또박또박</span></label>
+          <label><input type="radio" name="글씨" value="Gaegu"><span style="font-family:GaeguL;font-size:21px">손글씨</span></label>
+          <label><input type="radio" name="글씨" value="Jua"><span style="font-family:JuaL;padding-top:3px">동글동글</span></label>
+        </fieldset>
+        <fieldset class="수"><legend class="제">상자 수</legend>
+          <label><input type="radio" name="수" value="30" checked><span>30상자</span></label>
+          <label><input type="radio" name="수" value="50"><span>50상자</span></label>
+          <label><input type="radio" name="수" value="100"><span>100상자</span></label>
+        </fieldset>
+        <dl class="셈" aria-live="polite"><div><dt>한 상자</dt><dd><b class="한값">6,900</b>원</dd></div><div class="큰값"><dt>합계</dt><dd><b class="합">207,000</b>원</dd></div></dl>
+        <button type="button" class="주문">떡을 골라 주세요</button>
+        <p class="말 숨" role="status"></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="값" data-블록="가격">
+  <div class="폭">
+    <h2>한 상자 여섯 알 값</h2>
+    <table>
+      <thead><tr><th scope="col">주문하는 상자 수</th><th scope="col">한 상자</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">30상자부터</th><td>6,900원</td></tr>
+        <tr><th scope="row">50상자부터</th><td>6,500원</td></tr>
+        <tr><th scope="row">100상자부터</th><td>6,200원</td></tr>
+      </tbody>
+    </table>
+    <p>30상자부터 받습니다. 띠지 문구 값은 따로 받지 않고, 배송비는 받는 곳을 알려 주시면 주문 전에 말씀드립니다.</p>
+  </div>
+</section>
+<section class="사람" data-블록="사람">
+  <div class="폭">
+    <button type="button" class="떡살" aria-label="떡살로 꽃무늬 다시 찍기"><canvas width="880" height="760" aria-hidden="true"></canvas><span>누르면 다시 찍습니다</span></button>
+    <div>
+      <h2>주문을 받은 손이<br>떡까지 빚습니다</h2>
+      <p>새벽에 불을 켠 사람이 쌀을 빻고, 빚고, 포장합니다. 얼려 둔 떡을 녹여 보내지 않습니다. 띠지 문구는 두르기 전에 주문서와 한 글자씩 맞춰 봅니다.</p>
+    </div>
+  </div>
+</section>
+<section class="날" data-블록="순서">
+  <div class="폭">
+    <h2>잔치 사흘 전까지<br>알려 주세요</h2>
+    <ol>
+      <li><i><img src="assets/icon_paper.webp" alt="" width="240" height="208" loading="lazy"></i><b>사흘 전까지</b><span>상자 수, 띠지 문구, 받는 날과 시각을 정합니다.</span></li>
+      <li><i><img src="assets/icon_bowl.webp" alt="" width="240" height="208" loading="lazy"></i><b>전날 밤</b><span>주문한 만큼 쌀을 씻어 불립니다.</span></li>
+      <li><i><img src="assets/icon_box.webp" alt="" width="240" height="164" loading="lazy"></i><b>받는 날</b><span>새벽에 빚어 정한 시각에 닿게 보냅니다.</span></li>
+    </ol>
+    <p class="보관">받은 떡은 <strong>실온에서 하루</strong> 안에 드세요. 남으면 <strong>바로 얼리고</strong>, 드시기 <strong>두 시간 전</strong>에 꺼내 두면 됩니다.</p>
+  </div>
+</section>
+<section class="돌" data-블록="보장">
+  <div class="폭">
+    <h2>굳어서 갔거나 늦으면<br>떡값을 돌려드립니다</h2>
+    <dl>
+      <div><dt>늦었을 때</dt><dd>정한 시각보다 늦게 도착하면 돌려드립니다.</dd></div>
+      <div><dt>굳었을 때</dt><dd>받고 두 시간 안에 사진을 보내 주시면 확인하고 돌려드립니다.</dd></div>
+      <div><dt>제외</dt><dd>받는 분이 늦게 받았거나, 받은 뒤 냉장고에 두어 굳은 떡은 돌려드리기 어렵습니다.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="물음" data-블록="질문">
+  <div class="폭">
+    <h2>자주 묻는 것</h2>
+    <details><summary>30상자와 50상자 사이도 주문할 수 있나요?</summary><p>됩니다. 30상자부터는 원하는 수만큼 받고, 값은 넘긴 구간의 값을 씁니다. 40상자라면 한 상자 6,900원입니다.</p></details>
+    <details><summary>떡 여섯 알을 마음대로 섞을 수 있나요?</summary><p>섞을 수 있습니다. 한 가지로 여섯 칸을 채워도 됩니다. 한 주문 안의 상자는 같은 구성으로 담습니다.</p></details>
+    <details><summary>띠지 문구는 언제까지 바꿀 수 있나요?</summary><p>받는 날 사흘 전까지 바꿀 수 있습니다. 그 뒤에는 인쇄를 시작합니다.</p></details>
+    <details><summary>알레르기가 있는 사람도 먹을 수 있나요?</summary><p>콩, 참깨, 흑임자를 쓰고 같은 작업대에서 만듭니다. 해당 알레르기가 있으면 드시지 않는 것이 좋습니다.</p></details>
+  </div>
+</section>
+<section class="끝" data-블록="마지막">
+  <h2 class="큰" aria-label="말랑할 때 받으세요"><span class="줄" aria-hidden="true"><span class="자">말</span><span class="자">랑</span><span class="자">할</span><span class="틈"></span><span class="자">때</span><i></i></span><span class="줄" aria-hidden="true"><span class="자">받</span><span class="자">으</span><span class="자">세</span><span class="자">요</span><i></i></span></h2>
+  <div class="foot">
+    <p>잔치 날이 정해졌다면<br class="폰"> 상자부터 채워 보세요</p>
+    <span class="단추들"><button class="go" type="button" data-상자로>내 상자 채우기</button><button class="go 옅" type="button" data-문의>날짜 문의하기</button></span>
+  </div>
+  <canvas aria-hidden="true"></canvas>
+</section>
+</main>
+<footer>
+<p class="exq">대표님 가게 페이지도 만들어 드립니다</p>
+<p class="exgo"><a class="exk" href="https://open.kakao.com/o/sPxb7M2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a><a href="../">다른 예시 보기</a></p>
+100배속연구소가 만든 예시 페이지입니다. 실제 가게가 아니며 상품과 값은 예로 넣은 것입니다.</footer>
+<dialog class="창" aria-labelledby="창제목">
+  <p class="창작">여기까지가 예시입니다. 실제로 보내지지 않았습니다.</p>
+  <h2 id="창제목">실제 가게라면 손님이 적은 내용이 대표님 표에 이렇게 쌓입니다</h2>
+  <p class="창날"><label for="받는날">받는 날</label><select id="받는날"><option value="">날짜를 골라 주세요</option></select></p>
+  <div class="표"></div>
+  <p class="창끝">손님께 받을 내용을 가게에 맞게 정해 드립니다.</p>
+  <p class="창단"><a class="exk" href="https://open.kakao.com/o/sPxb7M2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a><button type="button" class="닫기">예시로 돌아가기</button></p>
+</dialog>
+<div class="알림" role="status"></div>
+<script>
+/* 제목 크기는 글꼴이 오기 전에 정해 밀림이 없게 한다 */
+(window.제목크기=function(el){
+  el=el||document.documentElement;
+  var 띠=el.classList&&el.classList.contains('끝')?0:parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex'))||0;
+  var w=document.documentElement.clientWidth,h=Math.max(560,innerHeight-띠),폰=w<700;
+  var f=폰?Math.min(w*.238,h*.14):Math.min(w*.2,h*.29);
+  var 위=폰?Math.round(h*.305):Math.round(Math.max(h*.24,(h-130-f*2.04)*.62));
+  if(!폰&&h>w){f=w*.225;위=Math.round((h-130-f*2.04)*.54)}
+  /* 마지막 구역은 좁거나 세로인 화면에서 제목을 올려, 단추 아래에 떡이 쌓일 칸을 낸다 */
+  if(el.classList&&el.classList.contains('끝')&&(폰||h>w))위=Math.round(h*.17);
+  el.style.setProperty('--제목',Math.round(f)+'px');
+  el.style.setProperty('--제목위',위+'px');
+})();
+</script>
+<script src="assets/shapes.js"></script>
+<script src="assets/matter.min.js"></script>
+<script src="assets/hero.js"></script>
+<script src="assets/page.js"></script>
+<script src="assets/scenes.js"></script>
+</body></html>

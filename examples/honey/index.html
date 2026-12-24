@@ -1,0 +1,396 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!-- 코멘트칸 없음: 손님이 보는 예시 페이지 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>아까시꿀 | 기울이면 천천히 옵니다</title><meta name="description" content="물을 타지 않은 아까시꿀 한 가지. 250g, 500g, 1kg."><meta name="robots" content="noindex">
+<meta property="og:title" content="기울이면 천천히 옵니다"><meta property="og:description" content="물을 타지 않은 아까시꿀 한 가지"><meta property="og:type" content="website">
+<meta property="og:image" content="https://taetaego.github.io/examples/honey/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/songmyung.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/gowun.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/gowunb.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"SM";src:url(assets/songmyung.woff2) format("woff2");font-display:block}
+@font-face{font-family:"GB";src:url(assets/gowun.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"GB";font-weight:700;src:url(assets/gowunb.woff2) format("woff2");font-display:swap}
+*{margin:0;padding:0;box-sizing:border-box}
+:root{--ex:44px}
+.noex{--ex:0px}
+.noex .ex{display:none}
+html{background:#DCE8EC}
+.ex{height:44px;display:flex;align-items:center;justify-content:center;gap:clamp(8px,2vw,20px);padding:0 8px;background:#FFFDF6;color:#5A2A00;font-size:min(14px,3.3vw);line-height:1;white-space:nowrap}
+.ex a{color:inherit;text-decoration:underline;text-underline-offset:3px;height:44px;display:flex;align-items:center}
+body{font-family:"GB",serif;color:#5A2A00;word-break:keep-all;-webkit-text-size-adjust:100%}
+.hero{position:relative;height:calc(100vh - var(--ex));height:calc(100svh - var(--ex));min-height:656px;overflow:hidden;background:linear-gradient(180deg,#D3E3E9 0%,#DCE8EC 50%,#E8EFEE 100%);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.wall{position:absolute;inset:0;width:100%;height:100%;display:block}
+h1{position:absolute;left:5vw;--fs:min(11.4vw,20vh);top:clamp(140px,21vh,230px);font-family:"SM",serif;font-weight:400;font-size:var(--fs);line-height:1.14;letter-spacing:-.015em;white-space:nowrap}
+h1 span{display:block}
+h1 br{display:none}
+.copy{position:absolute;left:calc(5vw + 6px);top:calc(clamp(140px,21vh,230px) + min(11.4vw,20vh)*2.28 + 22px)}
+.copy p{font-size:clamp(20px,1.8vw,27px);line-height:1.6}
+.row{display:flex;align-items:center;gap:22px;margin-top:20px}
+.copy br{display:none}
+button{font-family:"GB",serif;touch-action:manipulation;cursor:pointer}
+.go{font-weight:700;font-size:20px;line-height:1;color:#FFFDF6;background:#5A2A00;border:0;border-radius:999px;height:60px;padding:0 36px}
+.go:hover{background:#43200A}
+.go:focus-visible{outline:3px solid #5F7F3B;outline-offset:3px}
+.amt{display:inline-block;width:3.5em;font-family:"SM",serif;font-size:58px;line-height:60px;height:60px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.poured{display:flex;align-items:flex-start;gap:12px;height:60px;white-space:nowrap}
+.cap{width:3.2em;height:60px;font-size:20px;line-height:60px;position:relative;top:12px}
+.row .go{min-width:252px;position:relative;z-index:4}
+.go.picked{animation:picked .5s ease-out}
+@keyframes picked{from{transform:scale(.94)}60%{transform:scale(1.04)}to{transform:none}}
+.said{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.fill-cv,.pour,.guide{position:absolute;left:0;top:0}
+.fill-cv{width:0;height:0;pointer-events:none}
+.pour{width:0;height:0;z-index:3;background:none;border:0;border-radius:40px;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pour:focus-visible{outline:3px dashed #5A2A00;outline-offset:0}
+.guide{visibility:hidden;z-index:3;pointer-events:none;display:flex;align-items:center;gap:8px;padding:0 20px 0 12px;height:56px;border-radius:999px;background:#5A2A00;color:#FFFDF6;font-weight:700;font-size:19px;line-height:1;white-space:nowrap;box-shadow:0 8px 24px rgba(90,42,0,.3)}
+.guide[hidden]{display:none}
+.guide svg{width:32px;height:32px;animation:tap 1.5s ease-in-out 2}
+.guide::after{content:"";position:absolute;inset:-4px;border:3px solid #5A2A00;border-radius:999px;opacity:0;animation:ring 1.5s ease-out 2}
+@keyframes tap{35%,65%{transform:translateY(6px) scale(.9)}}
+@keyframes ring{30%{opacity:.8;transform:scale(1)}100%{opacity:0;transform:scale(1.18,1.45)}}
+.jar{position:absolute;pointer-events:none;right:1vw;bottom:34px;width:min(41vw,66vh);height:auto;aspect-ratio:1000/770}
+#honey{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;display:block}
+.still{position:absolute;left:0;top:0;width:100%;pointer-events:none;display:none}
+.nogl h1,.nogl .copy{z-index:2}
+@media (max-width:700px){
+  h1{left:20px;top:92px;font-size:min(15.2vw,62px);line-height:1.2}
+  h1 br{display:inline}
+  .copy{left:20px;right:20px;top:calc(92px + min(15.2vw,62px)*3.6 + 18px)}
+  .copy p{font-size:18px}
+  .copy br{display:inline}
+  .row{display:block;margin-top:10px}
+  .go{font-size:18px;height:54px;padding:0 24px 3px}
+  .poured{gap:10px;height:48px;margin-bottom:6px}
+  .cap{height:48px;font-size:17px;line-height:48px;top:8px}
+  .amt{font-size:44px;line-height:48px;height:48px}
+  .row .go{min-width:214px}
+  .guide{font-size:16px;height:48px;padding:0 14px 0 8px;gap:4px}
+  .guide svg{width:28px;height:28px}
+  .jar{right:auto;left:0;bottom:56px;width:min(74vw,40svh)}
+}
+/* 아래 구역 */
+h2{font-family:"SM",serif;font-weight:400;font-size:clamp(34px,4.6vw,64px);line-height:1.25;letter-spacing:-.015em}
+h3{font-family:"SM",serif;font-weight:400;font-size:clamp(25px,2.2vw,32px);line-height:1.3}
+.sec{padding:clamp(72px,10vw,144px) 20px;font-size:18px;line-height:1.75}
+.in{max-width:1160px;margin:0 auto}
+.lead{margin-top:18px;max-width:30em}
+.melt{background:#FFFDF6}
+.melt .in{display:grid;grid-template-columns:1fr minmax(0,460px);gap:64px;align-items:center}
+#melt{position:relative;width:100%;aspect-ratio:900/1098}
+#melt img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .25s linear,filter .4s}
+#melt img:first-child{opacity:1}
+.temp{margin-top:40px}
+.temp output{display:block;font-family:"SM",serif;font-size:56px;line-height:1.1;font-variant-numeric:tabular-nums}
+.temp input{width:100%;max-width:30em;height:44px;cursor:pointer;display:block;-webkit-appearance:none;appearance:none;background:none}
+.temp input::-webkit-slider-runnable-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#EFE3C2,#FFC53D 55%,#C9690A)}
+.temp input::-webkit-slider-thumb{-webkit-appearance:none;width:34px;height:34px;margin-top:-12px;border-radius:50%;background:#5A2A00;border:4px solid #FFFDF6;box-shadow:0 2px 8px rgba(90,42,0,.35)}
+.temp input::-moz-range-track{height:10px;border-radius:5px;background:linear-gradient(90deg,#EFE3C2,#FFC53D 55%,#C9690A)}
+.temp input::-moz-range-thumb{width:26px;height:26px;border-radius:50%;background:#5A2A00;border:4px solid #FFFDF6}
+.temp input:focus-visible{outline:3px solid #5F7F3B;outline-offset:3px}
+.say{min-height:5.3em;max-width:30em;font-weight:700}
+.how{margin-top:12px;max-width:30em;border-top:1px solid #E5D3AE;padding-top:18px}
+.label{background:#DCE8EC}
+.label .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}
+.tag{background:#fff;color:#1d1d1b;padding:26px 24px 30px;transform:rotate(-1.2deg);box-shadow:0 18px 40px rgba(60,80,90,.2)}
+.tag caption{text-align:left;font-weight:700;border-bottom:4px solid #1d1d1b;padding-bottom:8px}
+.tag table{width:100%;border-collapse:collapse}
+.tag th,.tag td{text-align:left;vertical-align:top;padding:11px 8px 11px 0;border-bottom:1px solid #bbb;font-weight:400}
+.tag th{width:6.5em}
+.tag .look{background:linear-gradient(transparent 12%,#FFDC6B 12% 88%,transparent 88%);font-weight:700}
+.note{margin-top:14px;font-size:15px}
+.label dl{margin-top:28px}
+.label dt{font-family:"SM",serif;font-size:26px}
+.label dd{margin:4px 0 22px;max-width:28em}
+.taste{background:#F6F1E4}
+.taste ul{list-style:none;margin-top:48px}
+.taste li{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:56px;align-items:center;padding:30px 0;border-bottom:2px solid #D9C79C}
+.taste li:nth-child(2){grid-template-columns:minmax(0,1fr) minmax(0,480px)}
+.taste li:nth-child(2) img{order:2}
+.taste li:nth-child(2) div{justify-self:end}
+.taste li:last-child{border:0}
+.taste img{width:100%;height:auto;display:block}
+.taste li p{max-width:24em;margin-top:8px}
+.one{background:#FFC53D;text-align:center}
+.one h2{max-width:20em;margin:0 auto;font-size:clamp(30px,4.4vw,62px)}
+.one p{max-width:32em;margin:28px auto 0}
+.make{background:#EAF0E4}
+.path{position:relative;margin-top:56px}
+.path>svg{position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.stop{display:grid;grid-template-columns:1fr 380px 1fr;gap:36px;align-items:center;min-height:400px}
+.make h3{font-size:clamp(30px,3.2vw,44px)}
+.make .words p{font-size:21px;line-height:1.75;margin-top:8px}
+.art .fill{position:absolute;left:0;top:0;clip-path:inset(0 0 100% 0);transition:clip-path 1.1s ease-in}
+.art.on .fill{clip-path:inset(0 0 0 0)}
+.stop .art{grid-column:2;grid-row:1;position:relative;z-index:1}
+.stop .art svg,.stop .art img{display:block;width:100%;height:auto}
+.stop .words{grid-column:1;grid-row:1;justify-self:end;max-width:19em;text-align:right}
+.stop:nth-of-type(even) .words{grid-column:3;justify-self:start;text-align:left}
+.days{display:flex;margin-top:18px;border-top:3px solid #5F7F3B;font-size:17px}
+.days span{flex:1;padding-top:6px;text-align:center}
+.days b{display:block;height:10px;margin:-12px 0 6px;font-weight:400}
+.days .on b{background:#FFFDF6;border:2px solid #5F7F3B;border-radius:6px}
+.buy{background:#FFFDF6}
+fieldset{border:0}
+legend{position:absolute;width:1px;height:1px;overflow:hidden}
+.shelf{display:grid;grid-template-columns:repeat(3,1fr);align-items:end;margin-top:48px;max-width:860px;margin-left:auto;margin-right:auto}
+.shelf img.plank{position:absolute;left:-3%;width:106%;opacity:1;margin:0;transform:none;height:auto;top:calc(330px - .3 * 1.06 * min(860px,100vw - 40px) * .185);pointer-events:none}
+.shelf{position:relative}
+.shelf label{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;cursor:pointer;text-align:center}
+.shelf input{position:absolute;opacity:0;width:1px;height:1px}
+.shelf .pic{width:100%;height:330px;display:flex;align-items:flex-end;justify-content:center}
+.shelf img{width:var(--w);max-width:none;height:auto;display:block;margin-bottom:-6px;opacity:.82;transition:opacity .2s,transform .2s;transform-origin:50% 100%}
+.shelf input:checked~.pic img{opacity:1;transform:translateY(-8px)}
+.shelf .g{font-family:"SM",serif;font-size:34px;line-height:1.2;margin-top:64px;padding:0 12px .12em;border-radius:999px;border:2px solid transparent}
+main>section:has(.shelf){overflow-x:clip}
+.shelf input:checked~.g{background:#5A2A00;color:#FFFDF6}
+.shelf input:focus-visible~.g{outline:3px solid #5F7F3B;outline-offset:3px}
+.shelf .won{font-weight:700;font-size:20px;margin-top:6px;font-variant-numeric:tabular-nums}
+.shelf .per{font-size:14px}
+.order{max-width:560px;margin:56px auto 0}
+.line{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:56px;border-bottom:1px solid #E5D3AE}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:48px;height:48px;border-radius:50%;border:2px solid #5A2A00;background:none;color:#5A2A00;font-size:24px;line-height:1}
+.step button:disabled{opacity:.3;cursor:default}
+.step output{width:3.2em;text-align:center;font-weight:700}
+.line input[type=checkbox]{width:24px;height:24px;accent-color:#5A2A00;vertical-align:-5px;margin-right:10px}
+.line label{cursor:pointer;padding:12px 0}
+.total{border-bottom:0;margin-top:8px}
+.total strong{font-family:"SM",serif;font-weight:400;font-size:44px;min-width:4.6em;text-align:right}
+.order .go,.end .go{width:100%;margin-top:14px}
+button:focus-visible,summary:focus-visible{outline:3px solid #5F7F3B;outline-offset:3px}
+.back{background:#4E6B2F;color:#FFFDF6;padding-top:64px;padding-bottom:72px}
+.back .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:56px}
+.back h2{font-size:clamp(30px,3.4vw,46px)}
+.back dl>div{display:grid;grid-template-columns:9em 1fr;gap:20px;padding:18px 0;border-top:1px solid rgba(255,253,246,.4)}
+.back dt{font-weight:700}
+.faq{background:#DCE8EC}
+.faq .in{max-width:760px}
+.faq details{border-bottom:2px solid #B5CBD2}
+.faq summary{cursor:pointer;padding:20px 40px 20px 0;font-weight:700;list-style:none;position:relative}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";position:absolute;right:6px;top:16px;font-size:28px;font-weight:400}
+.faq details[open] summary::after{content:"−"}
+.faq details p{padding:0 0 22px;max-width:32em}
+.end{background:linear-gradient(180deg,#FFFDF6,#FFE29A);text-align:center;padding-bottom:20px}
+.end .go{width:auto;margin-top:32px;padding:0 48px}
+#done-h{text-wrap:balance}
+.exq{text-wrap:balance;margin-top:88px;font-family:"SM",serif;font-size:clamp(26px,2.8vw,36px);line-height:1.35}
+.exgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 28px;margin-top:20px}
+.exgo a{color:inherit;display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.exgo .exk{height:52px;padding:0 32px 1px;border-radius:999px;background:#5A2A00;color:#FFFDF6;font-weight:700;text-decoration:none}
+.exgo a:focus-visible,.ex a:focus-visible{outline:3px solid #5F7F3B;outline-offset:2px}
+dialog{margin:auto;width:min(720px,calc(100vw - 32px));max-height:calc(100svh - 32px);overflow:auto;overscroll-behavior:contain;border:0;border-radius:20px;background:#FFFDF6;color:#5A2A00;padding:28px 32px 32px;box-shadow:0 30px 80px rgba(40,20,0,.35);font-size:17px;line-height:1.6}
+dialog::backdrop{background:rgba(50,28,4,.5)}
+dialog[open]{animation:dlg .28s ease-out}
+@keyframes dlg{from{opacity:0;transform:translateY(14px)}}
+dialog .small{font-size:14px}
+dialog h2{font-size:clamp(23px,2.6vw,30px);line-height:1.35;margin-top:6px}
+.sheet{width:100%;border-collapse:collapse;margin-top:18px;table-layout:fixed;font-size:16px;color:#222;background:#fff;font-variant-numeric:tabular-nums}
+.sheet th,.sheet td{border:1px solid #D4D4D4;height:38px;padding:0 6px;text-align:center;vertical-align:middle;white-space:nowrap;font-weight:400}
+.sheet thead th,.sheet tbody th{background:#F1F1F1;color:#555;font-size:13px}
+.sheet tbody th,.sheet thead th:first-child{width:36px}
+.sheet .head td{font-weight:700}
+.sheet .mine td{font-weight:700;border:2px solid #222}
+.sheet.tall{display:none}
+.sheet.wide{font-size:14px}
+.sheet.wide td{padding:0 3px}
+.sheet .addr{white-space:normal;line-height:1.35}
+.after{margin-top:14px}
+.act{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.act>*{flex:1 1 220px;height:52px;display:flex;align-items:center;justify-content:center;border-radius:999px;font:700 17px/1 "GB",serif;padding:0 16px 3px;border:2px solid #5A2A00;text-decoration:none;cursor:pointer}
+.act a{background:#5A2A00;color:#FFFDF6}
+.act button{background:none;color:#5A2A00}
+.act a:focus-visible{outline:3px solid #5F7F3B;outline-offset:3px}
+.endin{display:flex;align-items:center;justify-content:center;gap:56px;max-width:1000px;margin:0 auto}
+.spoon{width:min(460px,46%);height:auto}
+.foot{margin-top:56px;font-size:13px;line-height:1.6}
+@media (max-width:860px){
+  .melt .in,.label .in,.back .in{grid-template-columns:minmax(0,1fr);gap:40px}
+  .melt .in{display:flex;flex-direction:column;align-items:stretch;gap:0}
+  .melt .in>div:first-child{display:contents}
+  .melt .jarbox{order:1;max-width:270px;width:74%;margin:24px auto 0}
+  .melt .temp{order:2;margin-top:8px}
+  .melt .say{order:3}
+  .melt .how{order:4}
+  .taste li,.taste li:nth-child(2){grid-template-columns:minmax(0,1fr);gap:8px}
+  .taste li:nth-child(2) img{order:0}
+  .taste li:nth-child(2) div{justify-self:start}
+  .stop{grid-template-columns:1fr;gap:14px;min-height:0;margin-bottom:56px;justify-items:center}
+  .stop .art{grid-column:1;grid-row:1;width:min(340px,84vw)}
+  .make .words p{font-size:18px}
+  .stop .words,.stop:nth-of-type(even) .words{grid-column:1;grid-row:2;justify-self:center;text-align:center;padding:4px 6px 10px;width:100%}
+  .days{text-align:center}
+  .endin{flex-direction:column;gap:20px}
+  .spoon{width:min(360px,86vw)}
+  .shelf{margin-left:-12px;margin-right:-12px}
+  .shelf .pic{height:200px}
+  .shelf img.plank{top:calc(200px - .3 * 1.06 * (100vw - 16px) * .185)}
+  .shelf img{width:calc(var(--w)*.56)}
+  .shelf .g{font-size:26px;margin-top:34px}
+  .shelf .won{font-size:17px}
+  .shelf .per{font-size:13px;line-height:1.5}
+  .back dl>div{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){#melt img,.art .fill{transition:none}.art .fill{clip-path:none}dialog[open],.go.picked,.guide svg,.guide::after{animation:none}}
+@media (min-width:701px) and (max-width:1000px) and (orientation:portrait){.jar{width:52vw;right:-1vw}h1{--fs:10.4vw}.copy{top:calc(clamp(140px,21vh,230px) + 10.4vw*2.28 + 22px)}}
+@media (min-width:1100px){.shelf .g{padding-bottom:.24em}}
+@media (max-width:700px){.end .go{padding-bottom:3px}
+  dialog{margin:auto 0 0;width:100%;max-width:100%;max-height:calc(100svh - 24px);border-radius:22px 22px 0 0;padding:20px 18px 24px}
+  dialog[open]{animation-name:up}
+  .sheet.wide{display:none}
+  .sheet.tall{display:table}
+  .sheet{margin-top:12px;font-size:15px}
+  .sheet th,.sheet td{height:30px}
+  .act{gap:8px;margin-top:14px}
+  .act>*{flex-basis:100%;height:48px}
+}
+@keyframes up{from{transform:translateY(100%)}}
+@media (max-width:700px) and (max-height:720px){
+  .hero{min-height:596px}
+  h1{top:60px;font-size:46px}
+  .copy{top:calc(60px + 166px + 12px)}
+  .jar{width:min(66vw,31svh);bottom:10px}
+  .guide{font-size:15px}
+}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
+</style></head><body>
+<aside class="ex" aria-label="예시 안내"><p>100배속연구소가 만든 예시 페이지입니다</p><a href="../">다른 예시 보기</a></aside>
+<main>
+<section class="hero" data-블록="첫 화면">
+  <canvas class="wall" aria-hidden="true"></canvas>
+  <img class="jar" src="assets/jar.webp" width="1000" height="770" alt="꿀을 따라 담는 유리병, 옆에 놓인 코르크 뚜껑과 꿀 뜨는 나무 막대">
+  <h1><span>기울이면</span> <span>천천히 <br>옵니다</span></h1>
+  <div class="copy">
+    <p>물을 타지 않은 <br>아까시꿀 한 가지</p>
+    <div class="row"><span class="poured"><span class="cap" id="cap">담은 양</span><output class="amt" aria-labelledby="cap">0g</output></span><button type="button" class="go">용량 고르기</button></div>
+    <p class="said" role="status"></p>
+  </div>
+  <canvas class="fill-cv" width="1000" height="770" aria-hidden="true"></canvas>
+  <img class="still" alt="">
+  <canvas id="honey" aria-hidden="true"></canvas>
+  <button type="button" class="pour" aria-label="꿀 따르기. 누르고 있으면 병이 차고, 손을 떼면 가까운 병이 골라집니다"></button>
+  <p class="guide"><svg viewBox="0 0 32 32" aria-hidden="true" fill="#FFFDF6" stroke="#5A2A00" stroke-width="1.4" stroke-linejoin="round"><path d="M12 6.5a2.4 2.4 0 0 1 4.8 0V15l.9.1v-2a2.1 2.1 0 0 1 4.2 0v2.700l.8.1v-1.5a2 2 0 0 1 4 0v6.3c0 5.6-3.200 9.3-8.4 9.3-3.4 0-5.500-1.3-7.400-4.200L7 20.200c-1-1.600-.6-3 .5-3.700 1.200-.7 2.500-.3 3.400.8l1.100 1.400z"/></svg><span>꾹 누르고 계세요</span></p>
+</section>
+<section class="sec melt" data-블록="고민, 그림">
+  <div class="in">
+    <div>
+      <h2>하얗게 굳은 꿀은<br>상한 걸까</h2>
+      <p class="lead">아닙니다. 꿀 속 포도당이 알갱이로 모여 굳은 것입니다. 포도당이 많은 꿀일수록 먼저 굳고, 아까시꿀은 잘 굳지 않는 쪽입니다. 그래도 서늘한 곳에 오래 두면 굳을 수 있습니다.</p>
+      <div class="temp">
+        <label for="deg">병을 담글 물의 온도를 밀어 보세요</label>
+        <output id="degv">18도</output>
+        <input id="deg" type="range" min="10" max="60" step="1" value="18">
+        <p class="say" id="say" aria-live="polite"></p>
+      </div>
+      <p class="how">되돌리는 법: 뚜껑을 살짝 열고, 따뜻한 물을 받은 그릇에 병째 담가 둡니다. 물이 식으면 갈아 주고 가끔 저어 줍니다. 끓는 물에 넣거나 전자레인지에 돌리지 않습니다.</p>
+    </div>
+    <div class="jarbox"><div id="melt" role="img" aria-label="온도를 올리면 병 속의 뿌연 꿀 알갱이가 가장자리부터 풀려 맑아집니다"><img src="assets/melt0.webp" width="900" height="1098" alt="" loading="lazy"><img src="assets/melt1.webp" width="900" height="1098" alt="" loading="lazy"><img src="assets/melt2.webp" width="900" height="1098" alt="" loading="lazy"><img src="assets/melt3.webp" width="900" height="1098" alt="" loading="lazy"><img src="assets/melt4.webp" width="900" height="1098" alt="" loading="lazy"></div></div>
+  </div>
+</section>
+<section class="sec label" data-블록="비교">
+  <div class="in">
+    <div>
+      <h2>물을 탔는지는<br>병 뒤를 봅니다</h2>
+      <dl>
+        <dt>식품유형</dt><dd>벌꿀이라고 적혀 있는지 봅니다. 사양벌꿀은 벌에게 설탕을 먹여 얻은 꿀로, 따로 적게 되어 있습니다.</dd>
+        <dt>원재료명</dt><dd>꿀 말고 다른 이름이 함께 적혀 있지 않은지 봅니다.</dd>
+      </dl>
+      <p>숟가락에서 늘어지는 길이나 휴지에 번지는 모양은 온도에 따라 달라져서 믿을 기준이 못 됩니다.</p>
+    </div>
+    <div>
+      <div class="tag"><table><caption>식품 표시</caption>
+        <tr><th>제품명</th><td>아까시꿀</td></tr>
+        <tr><th>식품유형</th><td><span class="look">벌꿀</span></td></tr>
+        <tr><th>원재료명</th><td><span class="look">아까시꿀</span></td></tr>
+        <tr><th>내용량</th><td>500g</td></tr>
+        <tr><th>보관 방법</th><td>햇빛을 피해 실온에</td></tr>
+      </table></div>
+      <p class="note">보는 곳을 알려 드리려고 만든 예시 표시입니다.</p>
+    </div>
+  </div>
+</section>
+<section class="sec taste" data-블록="맛보기">
+  <div class="in">
+    <h2>처음 열면<br>이렇게 드셔 보세요</h2>
+    <ul>
+      <li><img src="assets/tteok.webp" width="900" height="666" alt="나무 접시에 올린 가래떡 위에 흘린 꿀" loading="lazy"><div><h3>갓 구운 가래떡에</h3><p>겉이 바삭해진 떡을 꿀에 찍습니다. 떡의 온기에 꿀이 풀리면서 꽃 향이 올라옵니다.</p></div></li>
+      <li><img src="assets/yogurt.webp" width="900" height="666" alt="흰 그릇의 요거트 위에 둥글게 두른 꿀" loading="lazy"><div><h3>달지 않은 요거트에</h3><p>한 숟갈을 위에 얹고 젓지 않은 채 떠먹습니다. 신맛과 단맛이 따로 왔다가 섞입니다.</p></div></li>
+      <li><img src="assets/tea.webp" width="900" height="666" alt="찻잔과 받침, 그 앞에 놓인 꿀 뜨는 나무 막대" loading="lazy"><div><h3>따뜻한 물에</h3><p>끓인 물을 한 김 식힌 뒤 꿀을 풉니다. 바닥에 가라앉은 것은 숟가락으로 저어 올립니다.</p></div></li>
+    </ul>
+  </div>
+</section>
+<section class="sec one" data-블록="사람">
+  <h2>아까시꽃이 피는 동안만 뜨고,<br>그 꿀 한 가지만 담습니다</h2>
+  <p>여러 꿀을 섞어 가짓수를 늘리지 않습니다. 그해에 뜬 만큼 나누고, 다 나가면 다음 꽃철을 기다려 달라고 말씀드립니다.</p>
+</section>
+<section class="sec make" data-블록="순서">
+  <div class="in">
+    <h2>한 병이 되기까지</h2>
+    <div class="path">
+      <svg class="flow" aria-hidden="true"></svg>
+      <div class="stop"><div class="art"><img src="assets/acacia.webp" width="760" height="699" alt="흰 아까시꽃 송이가 늘어진 가지" loading="lazy"></div><div class="words"><h3>꽃이 핍니다</h3><p>아까시꽃은 5월 초부터 중순 사이에 피고, 한 나무의 꽃은 한두 주면 집니다. 비가 오면 벌이 나가지 못해 그만큼 뜨는 꿀이 줄어듭니다.</p><div class="days" aria-label="5월 중순 무렵이 꽃철"><span><b></b>5월 초순</span><span class="on"><b></b>중순</span><span><b></b>하순</span></div></div></div>
+      <div class="stop"><div class="art"><img src="assets/hive.webp" width="760" height="806" alt="나무 벌통과 그 위로 꺼낸 벌집 틀" loading="lazy"></div><div class="words"><h3>꿀을 뜹니다</h3><p>벌이 날갯짓으로 물기를 날리고 밀랍으로 덮어 두면, 벌집 틀을 꺼내 통에 걸고 돌려 꿀만 빼냅니다.</p></div></div>
+      <div class="stop"><div class="art"><img src="assets/sieve.webp" width="760" height="699" alt="유리그릇 위에 걸친 체에서 꿀이 내려오는 모습" loading="lazy"></div><div class="words"><h3>거릅니다</h3><p>고운 체에 천천히 내려 밀랍 조각을 걸러 냅니다. 물을 더하거나 센 불에 끓이지 않습니다.</p></div></div>
+      <div class="stop"><div class="art"><img src="assets/jarm_a.webp" width="760" height="1034" alt="뚜껑을 열어 둔 유리병에 꿀이 흘러 들어가 쌓이는 모습" loading="lazy"><img class="fill" src="assets/jarm_b.webp" width="760" height="1034" alt="" loading="lazy"></div><div class="words"><h3>병에 담습니다</h3><p>씻어 말린 유리병에 담고 뚜껑을 닫습니다. 닫은 병은 햇빛이 들지 않는 곳에 둡니다.</p></div></div>
+    </div>
+  </div>
+</section>
+<section class="sec buy" id="price" data-블록="구성, 가격">
+  <div class="in">
+    <h2>용량과 개수를<br>고르세요</h2>
+    <p class="lead">병 크기는 실제 비율 그대로입니다. 큰 병일수록 100g 값이 낮습니다.</p>
+    <fieldset><legend>용량</legend><div class="shelf"><img class="plank" src="assets/shelf.webp" width="1800" height="333" alt="" loading="lazy"><label style="--w:151px"><input type="radio" name="size" value="14000" data-name="250g"><span class="pic"><img src="assets/jarc.webp" width="480" height="607" alt="" loading="lazy"></span><span class="g">250g</span><span class="won">14,000원</span><span class="per">100g에 5,600원</span></label><label style="--w:190px"><input type="radio" name="size" value="24000" data-name="500g" checked><span class="pic"><img src="assets/jarc.webp" width="480" height="607" alt="" loading="lazy"></span><span class="g">500g</span><span class="won">24,000원</span><span class="per">100g에 4,800원</span></label><label style="--w:240px"><input type="radio" name="size" value="42000" data-name="1kg"><span class="pic"><img src="assets/jarc.webp" width="480" height="607" alt="" loading="lazy"></span><span class="g">1kg</span><span class="won">42,000원</span><span class="per">100g에 4,200원</span></label></div></fieldset>
+    <div class="order">
+      <div class="line"><span>개수</span><div class="step"><button type="button" id="less" aria-label="한 병 빼기">−</button><output id="cnt" class="num" aria-live="polite">1병</output><button type="button" id="more" aria-label="한 병 더하기">+</button></div></div>
+      <div class="line"><label><input type="checkbox" id="wrap">선물 포장 (주문 한 번에)</label><span class="num">3,000원</span></div>
+      <div class="line"><span>꿀</span><span class="num" id="sub">24,000원</span></div>
+      <div class="line"><span>배송비 (50,000원부터 무료)</span><span class="num" id="ship">3,500원</span></div>
+      <div class="line total"><span>합계</span><strong class="num" id="sum" aria-live="polite">27,500원</strong></div>
+      <button type="button" class="go" id="buy">주문하기</button>
+    </div>
+  </div>
+</section>
+<section class="sec back" data-블록="보장">
+  <div class="in">
+    <h2>깨져서 가면<br>다시 보냅니다</h2>
+    <dl>
+      <div><dt>병이 깨졌을 때</dt><dd>받은 날부터 7일 안에 사진 한 장을 보내 주세요. 새 병을 다시 보내거나 값을 돌려 드립니다.</dd></div>
+      <div><dt>마음이 바뀌었을 때</dt><dd>뜯지 않은 병은 받은 날부터 7일 안에 돌려보낼 수 있습니다. 돌려보내는 배송비는 손님이 냅니다.</dd></div>
+      <div><dt>보내는 날</dt><dd>평일 오후 2시 전 주문은 그날 보냅니다. 그 뒤와 주말 주문은 다음 평일에 보냅니다.</dd></div>
+      <div><dt>선물 포장</dt><dd>종이 상자에 완충재를 채우고 끈으로 묶습니다. 값이 적힌 종이는 넣지 않습니다.</dd></div>
+    </dl>
+  </div>
+</section>
+<section class="sec faq" data-블록="질문">
+  <div class="in">
+    <h2>자주 묻는 것</h2>
+    <details open><summary>아기에게 먹여도 되나요</summary><p>돌 전 아기에게는 꿀을 먹이지 않습니다. 꿀에 섞여 있을 수 있는 균의 씨가 아기 장에서 자랄 수 있기 때문입니다. 익히거나 물에 타도 마찬가지입니다.</p></details>
+    <details><summary>어디에 두어야 하나요</summary><p>뚜껑을 닫아 햇빛이 들지 않는 실온에 둡니다. 냉장고에 넣으면 더 빨리 굳습니다.</p></details>
+    <details><summary>숟가락은 아무거나 써도 되나요</summary><p>물기 없는 깨끗한 숟가락을 씁니다. 물이 섞이면 맛이 변할 수 있습니다.</p></details>
+    <details><summary>받는 사람에게 바로 보낼 수 있나요</summary><p>네. 주문할 때 받는 분의 자리를 따로 적으면 됩니다. 선물 포장을 고르면 값이 적힌 종이 없이 갑니다.</p></details>
+  </div>
+</section>
+<section class="sec end" data-블록="마지막">
+  <div class="endin"><img class="spoon" src="assets/spoon.webp" width="900" height="1278" alt="기울인 나무 숟갈에서 꿀이 길게 늘어져 바닥에 고이는 모습" loading="lazy">
+  <div><h2>한 숟갈 떠서<br>기울여 보세요</h2>
+  <button type="button" class="go" id="again">용량 고르기</button></div></div>
+  <p class="exq">대표님 가게 페이지도 만들어 드립니다</p>
+  <p class="exgo"><a class="exk" href="https://open.kakao.com/o/sPxb7M2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a><a href="../">다른 예시 보기</a></p>
+  <p class="foot">100배속연구소가 만든 예시 페이지입니다. 실제 가게가 아니며 상품과 값은 예로 넣은 것입니다.</p>
+</section>
+</main>
+<dialog id="done" aria-labelledby="done-h">
+  <p class="small">여기까지가 예시입니다. 실제로 보내지지 않았습니다.</p>
+  <h2 id="done-h">실제 가게라면 손님이 적은 내용이 대표님 표에 이렇게 쌓입니다</h2>
+  <table class="sheet wide"><colgroup><col style="width:36px"><col style="width:13%"><col style="width:21%"><col style="width:29%"><col style="width:10%"><col style="width:10%"><col style="width:17%"></colgroup><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th><th scope="col">C</th><th scope="col">D</th><th scope="col">E</th><th scope="col">F</th></tr></thead><tbody><tr class="head"><th scope="row">1</th><td>받은 때</td><td>연락처</td><td>받는 곳</td><td>용량</td><td>개수</td><td>합계</td></tr><tr class="mine"><th scope="row">2</th><td data-v="0"></td><td>010-0000-0000</td><td class="addr">○○시 ○○구 <span style="white-space:nowrap">○○로 00</span></td><td data-v="1"></td><td data-v="2"></td><td data-v="3"></td></tr><tr><th scope="row">3</th><td></td><td></td><td></td><td></td><td></td><td></td></tr><tr><th scope="row">4</th><td></td><td></td><td></td><td></td><td></td><td></td></tr></tbody></table>
+  <table class="sheet tall"><thead><tr><th></th><th scope="col">A</th><th scope="col">B</th></tr></thead><tbody><tr class="mine"><th scope="row">1</th><td>받은 때</td><td data-v="0"></td></tr><tr class="mine"><th scope="row">2</th><td>연락처</td><td>010-0000-0000</td></tr><tr class="mine"><th scope="row">3</th><td>받는 곳</td><td class="addr">○○시 ○○구 <span style="white-space:nowrap">○○로 00</span></td></tr><tr class="mine"><th scope="row">4</th><td>용량</td><td data-v="1"></td></tr><tr class="mine"><th scope="row">5</th><td>개수</td><td data-v="2"></td></tr><tr class="mine"><th scope="row">6</th><td>합계</td><td data-v="3"></td></tr><tr><th scope="row">7</th><td></td><td></td></tr><tr><th scope="row">8</th><td></td><td></td></tr></tbody></table>
+  <p class="after">손님께 받을 내용을 가게에 맞게 정해 드립니다.</p>
+  <div class="act"><a href="https://open.kakao.com/o/sPxb7M2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a><button type="button" id="back">예시로 돌아가기</button></div>
+</dialog>
+<script src="assets/honey.js"></script>
+<script src="assets/page.js"></script>
+<script src="assets/pour.js"></script>
+</body></html>

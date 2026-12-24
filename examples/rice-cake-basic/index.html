@@ -1,0 +1,174 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!-- 코멘트칸 없음: 손님이 보는 페이지 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>답례떡 떡집 | 전화와 문자로 주문합니다</title>
+<meta name="description" content="받는 날 새벽에 빚는 답례떡. 30상자부터 받습니다.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<meta property="og:title" content="답례떡 떡집"><meta property="og:description" content="받는 날 새벽에 빚는 답례떡. 30상자부터 받습니다."><meta property="og:type" content="website">
+<meta property="og:image" content="https://taetaego.github.io/examples/rice-cake-basic/og.jpg">
+<style>
+@font-face{font-family:Bagel;src:url(assets/bagel.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Serif;font-weight:700;src:url(assets/serif.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:400;src:url(assets/plex400.woff2) format("woff2");font-display:swap}
+@font-face{font-family:Plex;font-weight:600;src:url(assets/plex600.woff2) format("woff2");font-display:swap}
+:root{--벚꽃:#F9E3E6;--팥:#4A2024;--쌀:#FBF8F1;--선:#DCCFC4;--ex:44px}
+.noex{--ex:0px}.noex .ex{display:none}
+*{margin:0;padding:0;box-sizing:border-box}
+html{background:var(--쌀);-webkit-text-size-adjust:100%}
+body{color:var(--팥);font:400 17px/1.75 Plex,sans-serif;word-break:keep-all;overflow-wrap:break-word}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.ex{display:flex;align-items:center;justify-content:center;gap:12px;height:44px;padding:0 10px;background:var(--팥);color:var(--쌀);font-size:clamp(13px,3.6vw,14px);line-height:20px;white-space:nowrap;border-bottom:1px solid #7A4A4F}
+.ex a{display:inline-flex;align-items:center;height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.ex a:focus-visible{outline-offset:-4px}
+h1,h2,h3{font-family:Serif,serif;font-weight:700;letter-spacing:-.01em}
+
+/* 첫 화면: 휴대폰은 사진 위, 글 아래. 넓으면 글 왼쪽, 사진 오른쪽 */
+.처음{display:flex;flex-direction:column}
+.처음 picture{display:block;order:-1;height:clamp(220px,calc(100svh - var(--ex) - 392px),470px);background:#2E1215}
+.처음 img{width:100%;height:100%;object-fit:cover;object-position:50% 56%}
+.소개{padding:24px 22px 30px}
+.가게{font:400 25px/1.3 Bagel,sans-serif}
+.처음 h1{font-size:clamp(34px,10.4vw,44px);line-height:1.26;margin:12px 0 10px}
+.알림줄{font-size:17px;line-height:1.65}
+.단추{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px;max-width:440px}
+.단추 a{display:flex;align-items:center;justify-content:center;height:60px;border:2px solid var(--팥);border-radius:8px;font-weight:600;font-size:19px;line-height:1;padding-bottom:2px;text-decoration:none;white-space:nowrap}
+.단추 .전화{background:var(--팥);color:var(--쌀)}
+.번호{margin-top:12px;font-size:14px;line-height:1.6}
+.번호 b{display:block;font-weight:600;font-size:20px;font-variant-numeric:tabular-nums}
+
+section:not(.처음){padding:76px 22px}
+h2{font-size:clamp(30px,8vw,46px);line-height:1.3;margin-bottom:28px}
+.떡값 figure img{width:100%;height:auto;border-radius:4px}
+.이름{list-style:none;margin:14px 0 52px}
+.이름 li{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:15px;line-height:2}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+caption{text-align:left;font-weight:600;padding-bottom:10px}
+th,td{padding:16px 0;border-bottom:1px solid var(--선);text-align:right;font-weight:400;vertical-align:baseline}
+thead th{font-size:14px;padding:0 0 8px;border-bottom:2px solid var(--팥)}
+tr>:first-child{text-align:left}
+tbody th{font-weight:600;white-space:nowrap}
+td{white-space:nowrap}
+tbody td:nth-child(2){font:700 clamp(21px,6vw,30px)/1.2 Serif,serif}
+.덧{margin-top:18px;font-size:15px}
+
+.차례{background:var(--벚꽃)}
+.차례 ol{list-style:none;border-top:2px solid var(--팥)}
+.차례 li{padding:24px 0;border-bottom:1px solid #D9B5BA}
+.차례 h3{font-size:25px;line-height:1.35;margin-bottom:6px}
+.차례 .덧{margin-top:24px;font-size:17px}
+
+.길{background:var(--팥);color:var(--쌀)}
+.길 address{font-style:normal;font:700 clamp(23px,6vw,32px)/1.55 Serif,serif}
+.길 .가는법{margin:12px 0 40px}
+.길 dl{border-top:1px solid #8B5C61}
+.길 dl div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:18px 0;border-bottom:1px solid #8B5C61}
+.길 dt{font-weight:600}
+.길 dd{text-align:right;font-variant-numeric:tabular-nums}
+.길 .덧{font-size:15px}
+
+.물음 h3{font-size:21px;line-height:1.5;margin-bottom:8px}
+.물음 .답{padding:26px 0;border-top:1px solid var(--선)}
+.물음 .단추{margin-top:28px}
+
+footer{padding:52px 20px 40px;text-align:center;background:var(--벚꽃);font-size:14px}
+.exq{font:700 clamp(21px,2.6vw,28px)/1.45 Serif,serif;margin-bottom:18px;word-break:keep-all;text-wrap:balance}
+.exgo{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 24px;margin-bottom:30px}
+.exk{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 28px 2px;border-radius:8px;background:var(--팥);color:var(--쌀);font:600 17px/1 Plex,sans-serif;text-decoration:none}
+.exgo a:not(.exk){display:inline-flex;align-items:center;height:44px;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+
+@media(min-width:900px){
+  body{font-size:18px}
+  .처음{display:grid;grid-template-columns:minmax(460px,44%) 1fr;height:calc(100svh - var(--ex));min-height:620px}
+  .처음 picture{order:1;height:100%;min-height:0}
+  .처음 img{object-position:50% 50%}
+  .소개{display:flex;flex-direction:column;justify-content:center;padding:100px clamp(40px,5.5vw,96px) 40px;position:relative}
+  .가게{position:absolute;left:clamp(40px,5.5vw,96px);top:40px;font-size:30px}
+  .처음 h1{font-size:clamp(46px,4.6vw,70px);margin:0 0 22px}
+  .알림줄{font-size:20px}
+  .단추{margin-top:34px}
+  .번호{margin-top:20px}
+  section:not(.처음){padding:128px max(48px,calc(50% - 560px));display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);column-gap:72px;align-items:start}
+  h2{margin:0}
+  .떡값 .머리{grid-column:1/-1;margin-bottom:56px}
+  .떡값 .사진{grid-column:2;grid-row:2}
+  .떡값 .표{grid-column:1;grid-row:2;align-self:start}
+  .이름{margin-bottom:0}
+}
+</style></head><body>
+<aside class="ex" aria-label="예시 안내"><p>100배속연구소가 만든 예시 페이지입니다</p><a href="../">다른 예시 보기</a></aside>
+<main>
+<section class="처음" data-블록="첫 화면">
+  <div class="소개">
+    <p class="가게">답례떡 떡집</p>
+    <h1>받는 날 새벽에<br>빚는 답례떡</h1>
+    <p class="알림줄">30상자부터 받습니다.<br>받는 날 사흘 전까지 알려 주세요.</p>
+    <div class="단추"><a class="전화" href="tel:01000000000">전화하기</a><a href="sms:01000000000">문자 보내기</a></div>
+    <p class="번호"><b>010-0000-0000</b>예시 번호라 실제로 연결되지 않습니다.</p>
+  </div>
+  <picture><source media="(max-width:899px)" srcset="assets/hero_s.webp"><img src="assets/hero.webp" width="1400" height="1500" alt="꿀떡, 송편, 절편 여섯 알을 담은 나무 상자와 띠지를 두른 뚜껑" fetchpriority="high"></picture>
+</section>
+<section class="떡값" data-블록="구성, 가격" aria-labelledby="값제목">
+  <div class="머리"><h2 id="값제목">떡과 값</h2><p>한 상자에 여섯 알이 들어갑니다. 아홉 가지 가운데 골라 섞으실 수 있습니다.</p></div>
+  <div class="사진">
+    <figure><img src="assets/tray.webp" width="960" height="902" alt="떡 아홉 가지를 세 줄로 놓은 모습" loading="lazy"></figure>
+    <ul class="이름">
+      <li><span>분홍 꿀떡</span><span>쑥 꿀떡</span><span>흰 꿀떡</span></li>
+      <li><span>쑥 송편</span><span>치자 송편</span><span>바람떡</span></li>
+      <li><span>콩고물 경단</span><span>흑임자 경단</span><span>절편</span></li>
+    </ul>
+  </div>
+  <div class="표">
+    <table>
+      <thead><tr><th scope="col">상자 수</th><th scope="col">한 상자</th><th scope="col">그 수만큼의 합계</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">30상자</th><td>6,900원</td><td>207,000원</td></tr>
+        <tr><th scope="row">50상자</th><td>6,500원</td><td>325,000원</td></tr>
+        <tr><th scope="row">100상자</th><td>6,200원</td><td>620,000원</td></tr>
+      </tbody>
+    </table>
+    <p class="덧">띠지 문구 값은 따로 받지 않습니다. 배송비는 받는 곳을 알려 주시면 주문 전에 말씀드립니다.</p>
+  </div>
+</section>
+<section class="차례" data-블록="순서" aria-labelledby="차례제목">
+  <h2 id="차례제목">주문하는 차례</h2>
+  <div>
+    <ol>
+      <li><h3>사흘 전까지</h3><p>전화나 문자로 상자 수, 띠지 문구, 받는 날과 시각을 알려 주세요.</p></li>
+      <li><h3>전날 밤</h3><p>주문하신 만큼 쌀을 씻어 불립니다.</p></li>
+      <li><h3>받는 날</h3><p>새벽에 빚어 정한 시각에 닿게 보냅니다.</p></li>
+    </ol>
+    <p class="덧">받은 떡은 실온에서 하루 안에 드세요. 남으면 바로 얼리고, 드시기 두 시간 전에 꺼내 두시면 됩니다.</p>
+  </div>
+</section>
+<section class="길" data-블록="안내" aria-labelledby="길제목">
+  <h2 id="길제목">오시는 길과<br>여는 시간</h2>
+  <div>
+    <address>○○시 ○○구 ○○로 00, 1층</address>
+    <p class="가는법">버스 정류장 ‘○○ 앞’에서 내려 걸어서 3분입니다.</p>
+    <dl>
+      <div><dt>월요일부터 토요일</dt><dd>오전 8시~오후 6시</dd></div>
+      <div><dt>일요일</dt><dd>쉽니다</dd></div>
+    </dl>
+    <p class="덧">주소와 가는 길, 여는 시간은 예로 넣은 것입니다.</p>
+  </div>
+</section>
+<section class="물음" data-블록="질문" aria-labelledby="물음제목">
+  <h2 id="물음제목">자주 묻는 것</h2>
+  <div>
+    <div class="답"><h3>30상자와 50상자 사이도 주문할 수 있나요?</h3><p>됩니다. 30상자부터는 원하시는 수만큼 받고, 값은 넘긴 구간의 값을 씁니다. 40상자라면 한 상자 6,900원입니다.</p></div>
+    <div class="답"><h3>떡 여섯 알을 마음대로 섞을 수 있나요?</h3><p>섞을 수 있습니다. 한 가지로 여섯 칸을 채워도 됩니다. 한 주문 안의 상자는 같은 구성으로 담습니다.</p></div>
+    <div class="답"><h3>띠지 문구는 언제까지 바꿀 수 있나요?</h3><p>받는 날 사흘 전까지 바꾸실 수 있습니다. 그 뒤에는 인쇄를 시작합니다.</p></div>
+    <div class="답"><h3>알레르기가 있는 사람도 먹을 수 있나요?</h3><p>콩, 참깨, 흑임자를 쓰고 같은 작업대에서 만듭니다. 해당 알레르기가 있으면 드시지 않는 것이 좋습니다.</p></div>
+    <div class="단추"><a class="전화" href="tel:01000000000">전화하기</a><a href="sms:01000000000">문자 보내기</a></div>
+  </div>
+</section>
+</main>
+<footer>
+<p class="exq">대표님 가게 페이지도 만들어 드립니다</p>
+<p class="exgo"><a class="exk" href="https://open.kakao.com/o/sPxb7M2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a><a href="../">다른 예시 보기</a></p>
+<p>100배속연구소가 만든 예시 페이지입니다. 실제 가게가 아니며 상품과 값은 예로 넣은 것입니다.</p>
+</footer>
+</body></html>

@@ -1,0 +1,769 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8">
+<!-- 코멘트칸 없음: 손님이 보는 예시 페이지 -->
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>같은 방, 5주 뒤 | 오래된 아파트 인테리어</title>
+<meta name="description" content="20년 된 아파트를 들어가기 전에 고칩니다. 뜯어낸 방이 5주 동안 고쳐지는 모습을 내려 보면서 확인하세요.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="같은 방, 5주 뒤"><meta property="og:description" content="20년 된 아파트를 들어가기 전에 고칩니다."><meta property="og:type" content="website">
+<meta property="og:image" content="https://taetaego.github.io/examples/interior/og.jpg">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="assets/p800.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:P;src:url(assets/p800.woff2) format("woff2");font-weight:800;font-display:swap}
+@font-face{font-family:P;src:url(assets/p600.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:P;src:url(assets/p400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:O;src:url(assets/orbit.woff2) format("woff2");font-display:swap}
+:root{--ex:44px;--wall:#F2F3F1;--conc:#9A9C9B;--tape:#336FC8;--pencil:#3A3D3F}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#2b2d2e;color:var(--pencil);font:400 16px/1.65 P,system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;border:0;background:none;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #fff;outline-offset:2px;box-shadow:0 0 0 6px #1d2021}
+.track{height:640vh;height:640svh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#17191a}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wallbox{position:absolute;pointer-events:none;left:0;top:0;width:0;height:0}
+h1,.still h2{position:absolute;font-weight:800;font-size:var(--fs);line-height:1.08;letter-spacing:-.045em;white-space:nowrap;color:#26292b}
+.lead{position:absolute;font-weight:600;color:#1f2224;white-space:nowrap;line-height:1.6}
+.wide .wallbox{mix-blend-mode:multiply}
+.wide h1{left:21.6%;top:24%}
+.wide .lead{left:22%;top:calc(24% + var(--fs)*2.16 + var(--iw)*.022);font-size:max(16px,calc(var(--iw)*.0126))}
+.tall h1{left:0;right:0;text-align:center;color:var(--wall);text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.tall .lead{left:0;right:20%;text-align:center;font-size:14px;color:#141617}
+header{position:absolute;left:0;right:0;top:0;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px clamp(16px,2.6vw,40px);z-index:3}
+.shop{background:var(--wall);color:#232628;font-weight:600;font-size:16px;line-height:1.2;padding:11px 14px 10px;white-space:nowrap;clip-path:polygon(0 7%,3px 0,calc(100% - 4px) 4%,100% 26%,calc(100% - 3px) 52%,100% 80%,calc(100% - 4px) 100%,5px 94%,0 100%,3px 68%,0 40%)}
+/* 찢어 붙인 테이프 조각 */
+.tape{display:inline-flex;align-items:center;justify-content:center;background:var(--tape);color:#fff;font-weight:600;line-height:1.2;
+ clip-path:polygon(0 6%,4px 0,calc(100% - 3px) 3%,100% 18%,calc(100% - 5px) 34%,100% 52%,calc(100% - 3px) 70%,100% 88%,calc(100% - 6px) 100%,6px 96%,0 100%,4px 80%,1px 62%,5px 46%,0 30%)}
+.call{height:44px;padding:0 22px;font-size:16px;white-space:nowrap}
+.call:hover{background:#2860b3}
+.note{position:absolute;left:clamp(16px,2.6vw,40px);bottom:96px;width:348px;background:var(--wall);padding:30px 22px 18px;box-shadow:0 14px 30px rgba(10,12,14,.32);z-index:2}
+.week,.weeks,.size,.hint,.still figcaption b{word-spacing:-.22em}
+.week{position:absolute;left:14px;top:-16px;height:36px;padding:0 18px;font:400 17px/1 O,P;transform:rotate(-1.6deg);white-space:nowrap}
+.memo{font-size:16px;height:5.0em;line-height:1.65}
+.size{margin-top:8px;border-top:1px solid #c9cbc8;padding-top:8px;font:400 14px/1.4 O,P;color:#4c5052;display:flex;justify-content:space-between;gap:8px}
+.weeks{position:absolute;left:clamp(16px,2.6vw,40px);right:clamp(16px,2.6vw,40px);bottom:22px;display:grid;grid-template-columns:12fr 14fr 14fr 16fr 16fr;gap:6px;z-index:2}
+.weeks button{height:50px;position:relative;background:rgba(242,243,241,.93);color:var(--pencil);font:400 15px/1.2 O,P;white-space:nowrap;overflow:hidden;
+ clip-path:polygon(0 8%,3px 0,calc(100% - 2px) 4%,100% 30%,calc(100% - 4px) 55%,100% 78%,calc(100% - 3px) 100%,4px 95%,0 100%,3px 66%,0 40%)}
+.weeks i{position:absolute;inset:0;background:var(--tape);transform-origin:left;transform:scaleX(0)}
+.weeks span{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:.4em}
+.weeks .on{color:#fff;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.hint{position:absolute;right:clamp(16px,2.6vw,40px);bottom:86px;text-align:right;color:#fff;font:400 14px/1.7 O,P;background:rgba(23,25,26,.72);padding:6px 12px 7px;z-index:2}
+.hint b span{grid-area:1/1;visibility:hidden}.hint b span.on{visibility:visible}
+.hint b{display:grid;word-spacing:normal;font:600 22px/1.6 P}
+.tall header{padding:12px 16px}
+.tall .week{word-spacing:-.22em}
+.tall .call{padding:0 16px;font-size:15px}
+.tall .note{left:16px;right:16px;width:auto;bottom:74px}
+.tall .weeks{left:10px;right:10px;bottom:12px;grid-template-columns:repeat(5,1fr);gap:4px}
+.tall .weeks button{height:48px;font-size:13px;word-spacing:-.3em}
+.tall .weeks span{flex-direction:column;gap:0}
+.tall .hint{top:var(--hy);bottom:auto;right:14px;font-size:13px}
+.tall .hint b{font-size:17px}
+.tall .shop{font-size:14px;padding:10px 11px 9px}
+.weeks button:focus-visible{outline:none;box-shadow:none}
+.weeks button:focus-visible::after{content:"";position:absolute;inset:3px;border:3px solid #1d2021;outline:2px solid #fff;outline-offset:-5px}
+.tape:focus-visible{outline:none;box-shadow:inset 0 0 0 3px #fff,inset 0 0 0 6px #1d2021}
+footer{background:#2b2d2e;color:#c9cbc8;font-size:13px;padding:36px clamp(16px,2.6vw,40px) 44px}
+.still{display:none}
+@media (prefers-reduced-motion:reduce){
+ .track{display:none}
+ .still{display:block;background:var(--wall);padding:0 0 40px}
+ .still header{position:static;background:#2b2d2e}
+ .still h1,.still h2{position:static;font-size:clamp(48px,9vw,128px);padding:40px clamp(16px,2.6vw,40px) 8px}
+ .still>p{padding:0 clamp(16px,2.6vw,40px) 28px;max-width:36em}
+ .still figure{max-width:1180px;margin:0 auto 34px;padding:0 16px}
+ .still img{width:100%;height:auto;display:block}
+ .still figcaption{margin-top:10px}
+ .still figcaption b{padding:7px 16px;font:400 16px/1.2 O,P;margin-right:10px}
+}
+
+/* 예시 띠: 첫 화면 위에 겹치고, 내리면 함께 올라간다 */
+.noex{--ex:0px}.noex .ex{display:none}
+.ex{position:absolute;left:0;right:0;top:0;height:44px;z-index:5;display:flex;align-items:center;justify-content:center;gap:14px;padding:0 10px;background:#dfe0dc;color:#232628;font-size:13.5px;line-height:1.2;white-space:nowrap}
+.ex a{display:flex;align-items:center;height:44px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.stage header{transform:translateY(var(--off,var(--ex)))}
+.tall h1{transform:translateY(var(--off,var(--ex)))}
+footer{text-align:center}
+.exq{font-weight:800;font-size:22px;line-height:1.4;color:var(--wall)}
+.exgo{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:8px 24px;margin:18px 0 30px;font-size:15px}
+.exgo a:not(.exk){display:flex;align-items:center;height:44px;text-decoration:underline;text-underline-offset:3px}
+.exk{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:2px 26px 0;background:var(--tape);color:#fff;font-weight:600;font-size:16px;text-decoration:none}
+.got{border:0;padding:28px;width:min(720px,calc(100% - 32px));max-height:calc(100dvh - 32px);margin:auto;background:var(--wall);color:#232628;overflow:auto;overscroll-behavior:contain;box-shadow:0 24px 60px rgba(0,0,0,.4)}
+.got::backdrop{background:rgba(18,20,21,.66)}
+.got .gs{font-size:13px;color:#4c5052}
+.got h2{font-size:24px;margin:6px 0 18px}
+.got table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fff;font-size:14px;line-height:1.4}
+.got td,.got th{border:1px solid #c3c6c4;height:34px;padding:5px 8px;text-align:left;vertical-align:middle;overflow-wrap:anywhere}
+.got th{background:#e6e8e6;color:#4c5052;font-weight:400;font-size:12px;text-align:center}
+.got thead th{height:24px;padding:2px}
+.got th.n{width:30px;padding:2px}
+.got .k{font-weight:600}
+.got .v{font-weight:800;border:2px solid #232628}
+.got .narrow{display:none}
+.got .gn{margin:14px 0 18px}
+.got .gb{display:flex;flex-wrap:wrap;gap:10px}
+.got .gb button{height:52px;padding:0 22px;border:2px solid #34383a;font-weight:600}
+.got .gb a:focus-visible,.got .gb button:focus-visible{outline:3px solid #1d2021;outline-offset:3px;box-shadow:none}
+.ex a:focus-visible{outline:3px solid #1d4f9e;outline-offset:-3px}
+footer a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){.ex{position:static}.stage header{transform:none}}
+/* ---------- 아래 구역 ---------- */
+.sec{background:var(--wall);padding:clamp(72px,10vw,136px) clamp(16px,6vw,104px);scroll-margin-top:0}
+.in{max-width:1120px;margin:0 auto}
+h2{font-weight:800;font-size:clamp(32px,4.6vw,60px);line-height:1.18;letter-spacing:-.035em;color:#232628;margin-bottom:18px;word-spacing:-.04em}
+.say{max-width:34em;font-size:17px}
+a{color:inherit}
+:is(a,summary,input,select,.chip,.plank,.sc):focus-visible{outline:3px solid #1d2021;outline-offset:3px}
+/* 고민 */
+.worry{background:#e3e4e1}
+.worry ul{list-style:none;margin-top:44px;border-top:2px solid #34383a}
+.worry li{display:flex;justify-content:space-between;align-items:center;gap:16px;border-bottom:1px solid #9a9c9b;padding:22px 0}
+.worry li p{font-weight:800;font-size:clamp(20px,3vw,40px);line-height:1.35;letter-spacing:-.03em;color:#2c3032}
+.worry li a{flex:none;width:132px;height:44px;font-size:15px;text-decoration:none}
+/* 비교 */
+.vs .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(28px,6vw,96px);align-items:center}
+.slip{background:#fff;padding:34px 30px 40px;transform:rotate(-2.2deg);box-shadow:0 16px 34px rgba(20,24,26,.16);position:relative;clip-path:polygon(0 0,100% 0,100% 94%,94% 100%,86% 95%,77% 99%,68% 94%,57% 100%,47% 95%,36% 99%,27% 94%,16% 100%,7% 95%,0 98%)}
+.slip p{display:flex;justify-content:space-between;gap:12px;font:400 17px/2.4 O,P;border-bottom:1px solid #bfc2bf;word-spacing:-.22em}
+.slip small{display:block;font-size:13px;margin-top:14px;color:#55595b}
+/* 견적서 */
+.quote{background:#c7c9c7}
+.qwrap{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:32px;align-items:start;margin-top:36px}
+.sheet{background:#fff;padding:clamp(14px,3vw,40px);box-shadow:0 22px 44px rgba(20,24,26,.2)}
+.sheet h3{font:400 18px/1.4 O,P;word-spacing:-.22em;margin-bottom:22px}
+.sheet table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums}
+.sheet th{padding:0 0 12px;text-align:right;border-bottom:2px solid #232628}
+.sheet th:first-child,.sheet td:first-child{text-align:left}
+.sheet th:last-child{padding-right:8px}
+.sheet td{padding:10px 8px;text-align:right;border-bottom:1px solid #dcdedb;transition:background .25s;line-height:1.45}
+/* 보이는 테이프는 ::before, 단추 상자는 누를 수 있게 44px 넘게. 남는 폭은 음수 여백으로 지워 글자 자리는 그대로 */
+.sheet th .tape,.miss .tape{background:none;clip-path:none;isolation:isolate}
+.sheet th .tape::before,.miss .tape::before{content:"";position:absolute;z-index:-1;background:var(--tape);clip-path:polygon(0 6%,4px 0,calc(100% - 3px) 3%,100% 18%,calc(100% - 5px) 34%,100% 52%,calc(100% - 3px) 70%,100% 88%,calc(100% - 6px) 100%,6px 96%,0 100%,4px 80%,1px 62%,5px 46%,0 30%)}
+.sheet th .tape{position:relative;height:44px;min-width:44px;margin:-3px -6px;padding:0 14px;font-size:15px}
+.sheet th .tape::before{inset:3px 6px}
+.sheet th .tape[aria-pressed=true]::before,.miss .tape[aria-pressed=true]::before{background:#1d4f9e}
+.sheet th .tape:focus-visible,.miss .tape:focus-visible{outline:3px solid #1d2021;outline-offset:1px;box-shadow:0 0 0 6px #fff}
+.sheet[data-on="0"] td:nth-child(1),.sheet[data-on="1"] td:nth-child(2),.sheet[data-on="2"] td:nth-child(3){background:#d3e2f7}
+.sum{display:flex;justify-content:space-between;gap:12px;border-top:2px solid #232628;border-bottom:4px double #232628;padding:14px 6px;margin-top:10px;font-weight:800;font-size:19px}
+.miss{margin-top:34px;border:2px dashed #7c8082;padding:30px 16px 16px;position:relative;font-size:15px;transition:background .25s}
+.miss .tape{position:absolute;left:12px;top:-23px;height:46px;padding:0 16px;font-size:15px;transform:rotate(-1.4deg)}
+.miss .tape::before{inset:3px 0}
+.sheet[data-on="3"] .miss{background:#d3e2f7}
+.why{position:sticky;top:96px;border-top:6px solid var(--tape);padding-top:18px;min-height:240px}
+.why b{display:block;font-weight:800;font-size:24px;margin-bottom:8px}
+.why p{font-size:17px}
+/* 벽과 바닥 */
+.pick{background:#26292a;color:#e4e6e3}
+.pick h2{color:var(--wall)}
+.shot{position:relative;aspect-ratio:16/9;background:#3a3e40;margin-top:36px;overflow:hidden}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .7s;opacity:0}
+.shot img.on{opacity:1}
+.now{font:400 15px/1.6 O,P;word-spacing:-.22em;margin:10px 0 28px;height:1.6em;white-space:nowrap;overflow:hidden}
+.chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px 56px}
+.chips fieldset{border:0;min-width:0}
+.chips legend{font-weight:600;margin-bottom:14px}
+.row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.chip,.plank{position:relative;display:block;width:100%;background:#fff;color:#232628;padding:6px 6px 0;box-shadow:0 8px 18px rgba(0,0,0,.35)}
+.chip i{display:block;height:84px;background:var(--c)}
+.plank i{display:block;height:84px;background:#888 center/cover}
+.chip span,.plank span{display:block;height:40px;font:600 14px/40px P;text-align:left;padding-left:4px;white-space:nowrap}
+.chip[aria-pressed=true]::after,.plank[aria-pressed=true]::after{content:"";position:absolute;left:22%;right:22%;top:-9px;height:20px;background:var(--tape);transform:rotate(-2deg)}
+/* 공정표 */
+.sc-row{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 26px}
+.sc{height:46px;padding:0 18px;border:2px solid #34383a;font-weight:600;font-size:15px}
+.sc[aria-pressed=true]{background:#34383a;color:var(--wall)}
+.gantt{border-top:2px solid #34383a}
+.wk{display:grid;grid-template-columns:150px 1fr;font:400 13px/1 O,P;color:#55595b}
+.wk div{display:grid;grid-template-columns:repeat(6,1fr)}
+.wk span{padding:10px 0 10px 6px;border-left:1px solid #b5b8b6;white-space:nowrap}
+.gr{display:grid;grid-template-columns:150px 1fr;align-items:center;border-top:1px solid #d0d2cf;min-height:48px}
+.gr>b{font-weight:600;font-size:15px}
+.lane{position:relative;height:48px;background:repeating-linear-gradient(90deg,#c9ccc9 0 1px,transparent 1px calc(100%/6))}
+.lane i,.lane u{position:absolute;top:12px;height:24px;left:calc(var(--s)/30*100%);width:calc(var(--d)/30*100%);transition:left .7s cubic-bezier(.3,.7,.2,1),width .7s cubic-bezier(.3,.7,.2,1)}
+.lane u{top:8px;height:32px;border:1px dashed #6d7173}
+.lane i{background:#46494b}
+.lane i.late{background:var(--tape)}
+.finish>b{color:#1d4f9e}
+.finish .lane i{left:calc(var(--e)/30*100% - 4px);width:4px;top:6px;height:36px;background:var(--tape)}
+.finish em{position:absolute;top:0;line-height:48px;right:calc(100% - var(--e)/30*100% + 12px);font-style:normal;font-weight:800;font-size:15px;color:#1d4f9e;white-space:nowrap;transition:right .7s cubic-bezier(.3,.7,.2,1)}
+.result{margin-top:14px;min-height:132px}
+.result b{display:block;font-weight:800;font-size:clamp(24px,3vw,36px);line-height:1.3;letter-spacing:-.02em}
+.result p{max-width:36em;margin-top:8px}
+/* 사람 */
+.who{background:#e3e4e1}
+.who .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:clamp(32px,6vw,96px);align-items:center}
+.phone{background:#34383a;padding:22px 16px;border-radius:28px;display:flex;flex-direction:column;gap:10px}
+.phone p{max-width:86%;background:#fff;padding:12px 14px;border-radius:4px 16px 16px 16px;font-size:16px;color:#232628}
+.phone p.me{align-self:flex-end;background:var(--tape);color:#fff;border-radius:16px 4px 16px 16px}
+.phone small{align-self:center;color:#c9cbc8;font-size:13px}
+/* 값 */
+.money output{display:block;font-weight:800;font-size:clamp(30px,6.6vw,88px);letter-spacing:-.04em;line-height:1.2;color:#232628;white-space:nowrap;font-variant-numeric:tabular-nums;margin:6px 0}
+.money label{display:flex;justify-content:space-between;align-items:baseline;margin-top:36px;font-weight:600}
+.money label b{font:400 28px/1 O,P;width:4.6em;text-align:right;word-spacing:-.22em}
+.money input[type=range]{width:100%;height:44px;accent-color:var(--tape);cursor:pointer}
+.pay{margin-top:64px}
+.pay h3{font-weight:800;font-size:26px;margin-bottom:16px}
+.bar{display:grid;grid-template-columns:10fr 50fr 40fr;gap:4px;height:22px}
+.bar i{background:#46494b}.bar i:first-child{background:var(--tape)}.bar i:last-child{background:#8b8e8d}
+.pay ol{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
+.pay li b{display:block;font-weight:800;font-size:clamp(17px,2.4vw,26px);font-variant-numeric:tabular-nums}
+.pay li{font-size:15px}
+/* 보장 */
+.after{background:var(--tape);color:#fff}
+.after h2{color:#fff}
+.back{font-weight:800;font-size:clamp(26px,4.4vw,54px);line-height:1.35;letter-spacing:-.03em;max-width:17em}
+.after dl{margin-top:56px;border-top:2px solid #fff}
+.after dl div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:16px;align-items:baseline;padding:20px 0;border-bottom:1px solid rgba(255,255,255,.55)}
+.after dt{font:400 30px/1 O,P;word-spacing:-.22em}
+.after dd{font-size:17px}
+.after h3{margin-top:52px;font-weight:800;font-size:22px}
+/* 질문 */
+.faq .in{max-width:760px}
+.faq details{border-bottom:1px solid #a9acaa}
+.faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600;font-size:18px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"열기";flex:none;font:400 14px/1.9 O,P;color:#55595b}
+.faq details[open] summary::after{content:"닫기"}
+.faq details p{padding:0 0 22px;max-width:36em}
+/* 마지막 */
+.last{background:#1f2223;color:#e4e6e3}
+.last h2{color:var(--wall)}
+.cmp{position:relative;aspect-ratio:16/9;margin-top:32px;--x:24%;background:#333;overflow:hidden;user-select:none}
+.cmp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cmp .before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.cmp input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;z-index:3;touch-action:pan-y;margin:0}
+.knob{position:absolute;top:0;bottom:0;left:var(--x);width:14px;margin-left:-7px;background:var(--tape);pointer-events:none}
+.knob::after{content:"";position:absolute;left:-19px;top:50%;margin-top:-26px;width:52px;height:52px;background:var(--tape);border-radius:50%;box-shadow:inset 0 0 0 3px #fff}
+.cmp input:focus-visible~.knob::after{box-shadow:inset 0 0 0 4px #fff,0 0 0 5px #1d2021,0 0 0 9px #fff}
+.cmp .tag{position:absolute;bottom:12px;padding:7px 14px;font:400 15px/1.2 O,P;word-spacing:-.22em;pointer-events:none}
+form{margin-top:64px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 32px;max-width:720px}
+form h3{grid-column:1/-1;font-weight:800;font-size:28px;color:var(--wall)}
+form label.f{display:block;font-weight:600}
+form input[type=number],form input[type=tel],form select{display:block;width:100%;height:48px;margin-top:8px;padding:0 12px;font:inherit;background:var(--wall);color:#232628;border:0;border-radius:0}
+form fieldset{grid-column:1/-1;border:0}
+form legend{font-weight:600;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{display:flex;align-items:center;gap:8px;height:44px;padding:0 14px;border:1px solid #8b8e8d;cursor:pointer}
+.opts input{width:18px;height:18px;accent-color:var(--tape)}
+form .send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px;min-height:56px}
+form .send button{height:56px;padding:0 34px;font-size:18px}
+form .send output{font-weight:600}
+@media (max-width:860px){
+ .vs .in,.qwrap,.who .in,.chips{grid-template-columns:minmax(0,1fr)}
+ .why{position:static;min-height:220px;order:-1}
+ .worry li{flex-direction:column;align-items:flex-start;gap:12px}
+ .shot{aspect-ratio:1}
+ .cmp{aspect-ratio:4/5}
+ .wk,.gr{grid-template-columns:minmax(0,1fr)}
+ .wk>span{display:none}
+ .gr{padding-top:8px}
+ .lane{height:40px}.lane i{top:8px}.lane u{top:4px}
+ .finish em{line-height:40px}.finish .lane i{top:4px;height:32px}
+ .row{gap:8px}
+ form{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:520px){
+ .sheet table{font-size:13px}
+ .sheet td{padding:9px 5px}.sheet th:last-child{padding-right:5px}
+ .sheet th .tape{padding:0 11px;font-size:13px}
+ .pay ol{grid-template-columns:minmax(0,1fr)}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* 휴대폰에서는 긴 부분을 접는다. 컴퓨터는 늘 펴 둔다 */
+.fold>summary,.more{display:none}
+@media (max-width:700px){
+ .got{width:100%;max-width:100%;margin:auto 0 0;padding:22px 16px 26px;max-height:92dvh}
+ .got h2{font-size:21px}
+ .got .wide2{display:none}.got .narrow{display:table}
+ .got .gb>*{flex:1 1 100%}
+ .track{height:340vh;height:340svh}
+ .sec{padding-top:36px;padding-bottom:36px}
+ .gr{padding-top:4px}.lane{height:30px}.lane i{top:6px;height:18px}.lane u{top:3px;height:24px}
+ .finish em{line-height:30px}.finish .lane i{top:3px;height:24px}
+ .faq summary{padding:14px 0}
+ .worry ul{margin-top:24px}
+ .worry li{flex-direction:row;align-items:center;justify-content:space-between;padding:12px 0;gap:10px}
+ .worry li p{font-size:17px}
+ .worry li a{width:96px;font-size:13px}
+ .fold>summary{display:block;position:relative;cursor:pointer;list-style:none;padding:12px 56px 12px 0;margin-top:22px;border-top:2px solid;border-bottom:2px solid;min-height:64px}
+ .fold>summary::-webkit-details-marker{display:none}
+ .fold>summary b{display:block;font-size:18px;line-height:1.35}
+ .fold>summary span{display:block;font-size:14px}
+ .fold>summary::after{content:"열기";position:absolute;right:0;top:50%;margin-top:-12px;font:400 14px/24px O,P}
+ .fold[open]>summary::after{content:"닫기"}
+ .fold[open]>summary{margin-bottom:16px}
+ .fold .dup{display:none}
+ .pay{margin-top:0}
+ .after dl{margin-top:0;border-top:0}
+ .after dl div{padding:12px 0}
+ .sheet:not(.all) tbody tr:nth-child(n+3){display:none}
+ .more{display:block;width:100%;height:48px;border:1px solid #6d7173;margin-top:10px;font-weight:600;font-size:15px}
+ .why{min-height:190px}
+ .shot{aspect-ratio:4/3;margin-top:24px}
+ .chip i,.plank i{height:44px}
+ .chips{gap:20px}
+ .cmp{aspect-ratio:4/3;margin-top:20px}
+ form{margin-top:36px;gap:16px}
+}
+
+</style></head><body>
+<aside class="ex" aria-label="예시 안내"><p>100배속연구소가 만든 예시 페이지입니다</p><a href="../">다른 예시 보기</a></aside>
+<main>
+<div class="track" data-블록="첫 화면, 흐름">
+ <div class="stage wide">
+  <canvas aria-label="뜯어낸 아파트 거실이 내리는 만큼 고쳐지는 3D 그림" role="img"></canvas>
+  <div class="wallbox"><h1>같은 방,<br>5주 뒤</h1><p class="lead">20년 된 아파트, 들어가기 전에 고칩니다.<br>견적서와 공사 일정표를 먼저 드립니다.</p></div>
+  <header><p class="shop">오래된 아파트 인테리어</p><button type="button" class="tape call">현장 방문 신청하기</button></header>
+  <div class="note"><p class="week tape"></p><p class="memo"></p><p class="size"><span>거실 4.8m × 6.0m</span><span class="day"></span></p></div>
+  <p class="hint"><b>화면을 내리면 방이 고쳐집니다</b>3D로 그린 예시입니다</p>
+  <nav class="weeks" aria-label="공사 5주"></nav>
+ </div>
+</div>
+<div class="still">
+ <header><p class="shop">오래된 아파트 인테리어</p><button type="button" class="tape call">현장 방문 신청하기</button></header>
+ <h2>같은 방, 5주 뒤</h2>
+ <p>20년 된 아파트, 들어가기 전에 고칩니다. 견적서와 공사 일정표를 먼저 드립니다. 아래 그림은 3D로 그린 예시입니다.</p>
+ <figure><img data-src="assets/d12.webp" width="1440" height="810" alt="1주, 콘크리트만 남은 거실"><figcaption><b class="tape">1주 철거</b>벽을 뜯어 속부터 확인합니다.</figcaption></figure>
+ <figure><img data-src="assets/d26.webp" width="1440" height="810" alt="2주, 석고보드와 새 창틀이 들어간 거실"><figcaption><b class="tape">2주 목공</b>석고보드, 천장, 창틀이 들어갑니다.</figcaption></figure>
+ <figure><img data-src="assets/d40.webp" width="1440" height="810" alt="3주, 칠을 마치고 조명이 켜진 거실"><figcaption><b class="tape">3주 전기와 도장</b>배선을 바꾸고 칠합니다.</figcaption></figure>
+ <figure><img data-src="assets/d56.webp" width="1440" height="810" alt="4주, 마루가 깔린 거실"><figcaption><b class="tape">4주 바닥</b>마루를 안쪽 벽부터 깝니다.</figcaption></figure>
+ <figure><img data-src="assets/d72.webp" width="1440" height="810" alt="5주, 가구가 들어온 거실"><figcaption><b class="tape">5주 입주</b>청소까지 끝내고 열쇠를 드립니다.</figcaption></figure>
+</div>
+
+<section class="sec worry" data-블록="고민"><div class="in">
+ <h2>오래된 집을 고치기 전에<br>드는 걱정 넷</h2>
+ <ul>
+  <li><p>견적이 하다 보면 자꾸 늘지 않을까</p><a class="tape" href="#quote">견적서 보기</a></li>
+  <li><p>들어갈 날까지 정말 끝날까</p><a class="tape" href="#plan">일정표 보기</a></li>
+  <li><p>그림과 다르게 나오지 않을까</p><a class="tape" href="#pick">골라 보기</a></li>
+  <li><p>살다가 문제가 생기면 고쳐 줄까</p><a class="tape" href="#care">기간 보기</a></li>
+ </ul>
+</div></section>
+
+<section class="sec vs" data-블록="비교"><div class="in">
+ <div class="slip"><p><span>인테리어 공사</span><span>1식</span></p><p><span>합계</span><span>27,780,000원</span></p><small>이렇게 한 줄로 받은 견적서의 예</small></div>
+ <div><h2>값이 같아도<br>읽을 수 있어야 합니다</h2><p class="say">한 줄 견적은 창을 몇 곳 바꾸는지, 욕실 방수가 들어 있는지 알 수 없습니다. 그래서 공사 중에 말이 달라져도 따질 곳이 없습니다. 저희는 같은 돈을 열한 줄로 나눠 적어 드립니다.</p></div>
+</div></section>
+
+<section class="sec quote" id="quote" data-블록="구성"><div class="in">
+ <h2>견적서는<br>네 곳을 보면 됩니다</h2>
+ <p class="say">파란 테이프를 누르면 볼 곳이 칠해지고 까닭이 나옵니다.</p>
+ <div class="qwrap">
+  <div class="sheet" data-on="0">
+   <h3>24평 아파트 예시 견적서</h3>
+   <table><thead><tr><th><button type="button" class="tape" data-w="0" aria-pressed="true">항목</button></th><th><button type="button" class="tape" data-w="1" aria-pressed="false">수량</button></th><th><button type="button" class="tape" data-w="2" aria-pressed="false">단가</button></th><th>금액</th></tr></thead>
+   <tbody>
+<tr data-q="24" data-d="90000"><td><b>철거</b><br>바닥, 벽지, 욕실</td><td>24평</td><td>90,000</td><td>2,160,000</td></tr>
+<tr data-q="3" data-d="350000"><td><b>폐기물 처리</b><br>뜯어낸 것 치우기</td><td>3대</td><td>350,000</td><td>1,050,000</td></tr>
+<tr data-q="10" data-d="320000"><td><b>목공</b><br>천장, 벽, 몰딩</td><td>10일</td><td>320,000</td><td>3,200,000</td></tr>
+<tr data-q="4" data-d="950000"><td><b>창호 교체</b><br>거실과 방</td><td>4곳</td><td>950,000</td><td>3,800,000</td></tr>
+<tr data-q="24" data-d="80000"><td><b>전기와 조명</b><br>배선, 매입등</td><td>24평</td><td>80,000</td><td>1,920,000</td></tr>
+<tr data-q="150" data-d="16000"><td><b>도장</b><br>벽과 천장</td><td>150㎡</td><td>16,000</td><td>2,400,000</td></tr>
+<tr data-q="62" data-d="65000"><td><b>마루</b><br>자재와 시공</td><td>62㎡</td><td>65,000</td><td>4,030,000</td></tr>
+<tr data-q="1" data-d="4300000"><td><b>욕실</b><br>방수, 타일, 도기</td><td>1곳</td><td>4,300,000</td><td>4,300,000</td></tr>
+<tr data-q="3.2" data-d="850000"><td><b>주방</b><br>싱크대</td><td>3.2m</td><td>850,000</td><td>2,720,000</td></tr>
+<tr data-q="1" data-d="1800000"><td><b>붙박이장</b><br>현관</td><td>1식</td><td>1,800,000</td><td>1,800,000</td></tr>
+<tr data-q="1" data-d="400000"><td><b>입주 청소</b><br>공사 뒤</td><td>1회</td><td>400,000</td><td>400,000</td></tr>
+   </tbody></table>
+    <button type="button" class="more" aria-expanded="false">나머지 9줄 펴기</button>
+   <p class="sum" data-sum="27780000"><span>합계, 부가세 포함</span><span>27,780,000원</span></p>
+   <div class="miss"><button type="button" class="tape" data-w="3" aria-pressed="false">빠진 것</button>에어컨 배관, 발코니 확장, 난방 배관 교체, 가전과 가구는 이 견적에 들어 있지 않습니다.</div>
+  </div>
+  <div class="why" aria-live="polite"><b></b><p></p></div>
+ </div>
+</div></section>
+
+<section class="sec pick" id="pick" data-블록="맛보기"><div class="in">
+ <h2>같은 방에<br>벽과 바닥을 대 봅니다</h2>
+ <p class="say">벽 세 가지와 바닥 세 가지를 골라 보세요. 3D로 그린 예시이며, 실제 색은 벽에 칠해 본 견본으로 정합니다.</p>
+ <div class="shot"><img class="on" alt="고른 벽 색과 바닥으로 꾸민 거실 3D 그림" width="1440" height="810" loading="lazy" src="assets/v00.webp"><img alt="" width="1440" height="810"></div>
+ <p class="now" aria-live="polite">벽 회벽 흰색, 바닥 밝은 참나무</p>
+ <div class="chips">
+  <fieldset><legend>벽</legend><div class="row">
+   <button type="button" class="chip" data-wall="0" aria-pressed="true" style="--c:#eeeeea"><i></i><span>회벽 흰색</span></button>
+   <button type="button" class="chip" data-wall="1" aria-pressed="false" style="--c:#86a37c"><i></i><span>풀색</span></button>
+   <button type="button" class="chip" data-wall="2" aria-pressed="false" style="--c:#5f80a8"><i></i><span>파랑</span></button>
+  </div></fieldset>
+  <fieldset><legend>바닥</legend><div class="row">
+   <button type="button" class="plank" data-floor="0" aria-pressed="true"><i style="background-image:url(assets/s0.webp)"></i><span>밝은 참나무</span></button>
+   <button type="button" class="plank" data-floor="1" aria-pressed="false"><i style="background-image:url(assets/s1.webp)"></i><span>회색 참나무</span></button>
+   <button type="button" class="plank" data-floor="2" aria-pressed="false"><i style="background-image:url(assets/s2.webp)"></i><span>호두나무</span></button>
+  </div></fieldset>
+ </div>
+</div></section>
+
+<section class="sec plan" id="plan" data-블록="순서"><div class="in">
+ <h2>5주 공사 일정표와<br>늦어질 때</h2>
+ <p class="say">늦어지는 일은 생깁니다. 그때 끝나는 날이 어떻게 바뀌는지 먼저 보여 드립니다. 아래 단추를 눌러 보세요.</p>
+ <div class="sc-row" role="group" aria-label="일정이 바뀌는 경우">
+  <button type="button" class="sc" aria-pressed="true">계획대로</button>
+  <button type="button" class="sc" aria-pressed="false">타일이 사흘 늦으면</button>
+  <button type="button" class="sc" aria-pressed="false">비가 이틀 오면</button>
+  <button type="button" class="sc" aria-pressed="false">뜯었더니 배관이 삭았으면</button>
+ </div>
+ <div class="gantt">
+  <div class="wk"><span></span><div><span>1주</span><span>2주</span><span>3주</span><span>4주</span><span>5주</span><span>6주</span></div></div>
+ </div>
+ <div class="result" aria-live="polite"><b></b><p></p></div>
+</div></section>
+
+<section class="sec who" data-블록="사람"><div class="in">
+ <div><h2>치수 재러 간 사람이<br>끝까지 맡습니다</h2><p class="say">현장 담당은 한 사람입니다. 저녁마다 그날 한 일을 사진으로 보내고, 금요일에는 다음 주에 할 일을 적어 드립니다. 값이나 날짜가 바뀌는 일은 먼저 묻고, 답을 받은 뒤에 합니다.</p></div>
+ <details class="fold" open><summary><b>공사 중에 받는 연락의 예</b><span>돈이 드는 일은 먼저 묻습니다</span></summary>
+  <div class="phone"><small class="dup">공사 중에 받는 연락의 예</small>
+  <p>거실 벽 석고보드를 붙였습니다. 사진 여섯 장 보냅니다.</p>
+  <p>욕실 벽 안쪽 배관이 삭아 있습니다. 바꾸면 350,000원과 이틀이 더 듭니다. 바꿀까요?</p>
+  <p class="me">네, 바꿔 주세요.</p>
+  <p>바꾼 뒤 사진을 올렸습니다. 끝나는 날은 화요일로 옮깁니다.</p>
+ </div></details>
+</div></section>
+
+<section class="sec money" data-블록="가격"><div class="in">
+ <h2>평수로 어림하기</h2>
+ <p class="say">어림값입니다. 정확한 값은 현장에서 치수를 잰 뒤에 정합니다.</p>
+ <label for="py"><span>집 평수</span><b class="pyv">24평</b></label>
+ <input type="range" id="py" min="15" max="45" step="1" value="24">
+ <output class="range" for="py">2,400만 원~3,100만 원</output>
+ <p class="say">철거, 창호, 전기, 도장, 마루, 욕실, 주방까지 고치는 범위입니다.</p>
+ <details class="fold" open><summary><b>돈은 세 번에 나눠 냅니다</b><span>계약 10%, 목공 뒤 50%, 끝난 뒤 40%</span></summary>
+  <div class="pay"><h3 class="dup">돈은 세 번에 나눠 냅니다</h3>
+  <div class="bar" aria-hidden="true"><i></i><i></i><i></i></div>
+  <ol data-total="27780000">
+   <li data-won="2778000">계약할 때 10%<b>2,778,000원</b></li>
+   <li data-won="13890000">목공이 끝난 뒤 50%<b>13,890,000원</b></li>
+   <li data-won="11112000">공사가 끝난 뒤 40%<b>11,112,000원</b></li>
+  </ol>
+  <p class="say" style="margin-top:14px">금액은 위 24평 예시 견적 27,780,000원을 기준으로 했습니다.</p>
+ </div></details>
+</div></section>
+
+<section class="sec after" id="care" data-블록="보장"><div class="in">
+ <p class="back">철거를 시작하기 전에 그만두시면, 계약금 2,778,000원을 전부 돌려 드립니다.</p>
+ <p class="say" style="margin-top:14px">그 전에 치수에 맞춰 주문한 창호가 있으면 그 값은 빼고 드리며, 주문하기 전에 먼저 알려 드립니다.</p>
+ <details class="fold" open><summary><b>값을 받지 않고 고치는 기간</b><span>고장에 따라 1년에서 3년</span></summary>
+  <h3 class="dup">고장 났을 때 값을 받지 않고 고치는 기간</h3>
+ <dl>
+  <div><dt>1년</dt><dd>도장이 벗겨지거나 몰딩과 걸레받이가 들뜬 것</dd></div>
+  <div><dt>2년</dt><dd>마루가 들뜨거나 벌어진 것, 창호가 잘 닫히지 않는 것</dd></div>
+  <div><dt>3년</dt><dd>저희가 바꾼 전기 배선의 고장, 욕실 방수에서 새는 것</dd></div>
+ </dl></details>
+</div></section>
+
+<section class="sec faq" data-블록="질문"><div class="in">
+ <h2>자주 묻는 질문</h2>
+ <details><summary>살면서 공사할 수 있나요</summary><p>이 일정표는 빈집을 기준으로 합니다. 이사 전에 5주를 비워 두시기를 권합니다.</p></details>
+ <details><summary>관리사무소에 할 일이 있나요</summary><p>공사 신고와 이웃 동의 방법은 아파트마다 다릅니다. 치수를 재러 가는 날 관리사무소에 함께 확인합니다.</p></details>
+ <details><summary>3D 그림과 똑같이 나오나요</summary><p>그림은 자리와 색의 방향을 정하는 데 씁니다. 벽 색과 바닥재는 견본을 현장에 대 보고 다시 고릅니다.</p></details>
+ <details><summary>공사 중에 바꾸고 싶으면요</summary><p>더 드는 값과 늘어나는 날을 적어 드리고, 동의하신 뒤에 바꿉니다.</p></details>
+ <details><summary>욕실이나 주방만 고칠 수 있나요</summary><p>할 수 있습니다. 견적서에서 필요한 줄만 남기고 값을 다시 적어 드립니다.</p></details>
+</div></section>
+
+<section class="sec last" data-블록="마지막"><div class="in">
+ <h2>1주의 방과<br>5주의 방</h2>
+ <p class="say">파란 테이프를 좌우로 밀어 보세요. 자판의 왼쪽, 오른쪽 화살표로도 움직입니다.</p>
+ <div class="cmp">
+  <picture><source media="(max-width:860px)" srcset="assets/m48.webp"><img class="done" loading="lazy" src="assets/d72.webp" width="1440" height="810" alt="5주 뒤 가구가 들어온 거실"></picture>
+  <picture><source media="(max-width:860px)" srcset="assets/m08.webp"><img class="before" loading="lazy" src="assets/d12.webp" width="1440" height="810" alt="1주, 콘크리트만 남은 거실"></picture>
+  <span class="tag tape" style="left:12px">1주</span><span class="tag tape" style="right:12px">5주</span>
+  <input type="range" min="0" max="100" value="24" step="2" aria-label="1주와 5주 견주기"><div class="knob"></div>
+ </div>
+ <form autocomplete="off">
+  <h3>현장 방문을 신청합니다</h3>
+  <label class="f">집 평수<input type="number" name="py" min="10" max="80" value="24"></label>
+  <label class="f">들어가는 때<select name="when"><option>한 달 안</option><option selected>두세 달 뒤</option><option>올해 안</option><option>아직 정하지 않음</option></select></label>
+  <label class="f">연락처<input type="tel" name="tel" autocomplete="off" placeholder="010-0000-0000"></label>
+  <fieldset><legend>걱정되는 곳</legend><div class="opts">
+   <label><input type="checkbox">욕실</label><label><input type="checkbox">주방</label><label><input type="checkbox">창과 단열</label><label><input type="checkbox">바닥</label><label><input type="checkbox">아직 모름</label>
+  </div></fieldset>
+  <div class="send"><button type="submit" class="tape">현장 방문 신청하기</button></div>
+ </form>
+</div></section>
+</main>
+<footer><p class="exq">대표님 가게 페이지도 만들어 드립니다</p>
+<p class="exgo"><a class="exk" href="https://open.kakao.com/o/sPxb7M2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a><a href="../">다른 예시 보기</a></p>
+<p>100배속연구소가 만든 예시 페이지입니다. 실제 가게가 아니며 상품과 값은 예로 넣은 것입니다.</p></footer>
+<dialog class="got" aria-labelledby="gott"><p class="gs">여기까지가 예시입니다. 실제로 보내지지 않았습니다.</p><h2 id="gott">실제 가게라면 손님이 적은 내용이 대표님 표에 이렇게 쌓입니다</h2><div class="gw"></div><p class="gn">손님께 받을 내용을 가게에 맞게 정해 드립니다.</p><p class="gb"><a class="exk" href="https://open.kakao.com/o/sPxb7M2i" target="_blank" rel="noopener">카카오톡으로 물어보기</a><button type="button" class="shut">예시로 돌아가기</button></p></dialog>
+<script>
+(()=>{
+const $=(s,e=document)=>e.querySelector(s),$$=(s,e=document)=>[...e.querySelectorAll(s)];
+const press=(list,i)=>list.forEach((b,k)=>b.setAttribute('aria-pressed',k===i));
+// 견적서
+const 까닭=[['항목','무엇을 하는지 한 줄씩 나뉘어 있어야 합니다. 여러 일을 한 줄에 뭉쳐 적으면 무엇이 빠졌는지 알 수 없습니다.'],
+['수량','평, 곳, 미터처럼 센 단위가 적혀 있어야 합니다. 값이 늘었다면 어느 수량이 늘었는지 바로 보입니다.'],
+['단가','한 단위에 얼마인지 있어야 범위를 바꿀 때 직접 계산할 수 있습니다. 창을 한 곳 덜 바꾸면 950,000원이 줄어듭니다.'],
+['빠진 것','이 견적에 없는 일을 따로 적습니다. 이 일을 하게 되면 값을 먼저 적어 드리고, 동의하신 뒤에 합니다.']];
+const sheet=$('.sheet'),tapes=$$('.sheet .tape'),why=$('.why');
+const show=i=>{sheet.dataset.on=i;press(tapes,i);why.firstElementChild.textContent=까닭[i][0];why.lastElementChild.textContent=까닭[i][1]};
+tapes.forEach((b,i)=>b.onclick=()=>show(i));show(0);
+// 벽과 바닥
+const V=["assets/v00.webp","assets/v01.webp","assets/v02.webp","assets/v10.webp","assets/v11.webp","assets/v12.webp","assets/v20.webp","assets/v21.webp","assets/v22.webp"];
+const imgs=$$('.shot img'),walls=$$('.chip'),floors=$$('.plank'),now=$('.now');let wall=0,floor=0,top=0,want=0;
+const pick=()=>{press(walls,wall);press(floors,floor);now.textContent='벽 '+walls[wall].textContent.trim()+', 바닥 '+floors[floor].textContent.trim();
+ const my=++want,next=imgs[1-top],src=V[wall*3+floor];const swap=()=>{if(my!==want)return;next.alt=imgs[top].alt;next.classList.add('on');imgs[top].classList.remove('on');top=1-top};
+ next.onload=swap;if(next.getAttribute('src')===src)swap();else next.src=src};
+walls.forEach((b,i)=>b.onclick=()=>{wall=i;pick()});floors.forEach((b,i)=>b.onclick=()=>{floor=i;pick()});
+new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();V.forEach(s=>{new Image().src=s})}},{rootMargin:'200px'}).observe($('.shot'));
+// 공정표. [시작일, 일수] 일은 평일 기준
+const 일=['철거','창호와 목공','전기 배선','욕실 타일','도장','마루','가구와 청소'];
+const 판=[
+ {w:[[0,5],[5,5],[7,4],[8,4],[12,3],[15,5],[20,5]],t:'치수를 잰 날에 이 표를 드리고, 바뀌면 다시 드립니다.'},
+ {w:[[0,5],[5,5],[7,4],[11,4],[15,3],[18,5],[23,5]],t:'타일이 마른 뒤에야 도장을 할 수 있어 뒤가 밀립니다. 방 도장을 먼저 하면 이틀을 당길 수 있습니다.'},
+ {w:[[0,5],[7,5],[9,4],[8,4],[14,3],[17,5],[22,5]],t:'비가 오면 창틀을 뜯지 않습니다. 실내 목공을 먼저 하면 하루를 당길 수 있습니다.'},
+ {w:[[0,5],[7,5],[9,4],[10,4],[14,3],[17,5],[22,5]],t:'배관을 바꾸는 이틀이 그대로 더해집니다. 값과 사진을 먼저 보여 드리고, 가구 들이는 날을 함께 다시 잡습니다.'}];
+const gantt=$('.gantt'),end=document.createElement('div'),res=$('.result'),scs=$$('.sc');
+const rows=일.map((n,i)=>{const r=document.createElement('div');r.className='gr';r.innerHTML='<b></b><div class="lane"><u></u><i></i></div>';r.firstChild.textContent=n;gantt.appendChild(r);
+ const [s,d]=판[0].w[i],u=$('u',r);u.style.setProperty('--s',s);u.style.setProperty('--d',d);return $('i',r)});
+end.className='gr finish';end.setAttribute('aria-hidden','true');end.innerHTML='<b>끝나는 날</b><div class="lane"><i></i><em></em></div>';gantt.appendChild(end);
+const plan=k=>{press(scs,k);let e=0;판[k].w.forEach(([s,d],i)=>{rows[i].style.setProperty('--s',s);rows[i].style.setProperty('--d',d);rows[i].classList.toggle('late',s!==판[0].w[i][0]);e=Math.max(e,s+d)});
+ end.style.setProperty('--e',e);const 더=e-25,날=Math.ceil(e/5)+'주째 '+'월화수목금'[(e-1)%5]+'요일';$('em',end).textContent=날;
+ res.firstElementChild.textContent='끝나는 날은 '+날+(더?', '+더+'일 늦어집니다':'입니다');res.lastElementChild.textContent=판[k].t};
+scs.forEach((b,i)=>b.onclick=()=>plan(i));plan(0);
+// 평수
+const py=$('#py'),out=$('.range'),pyv=$('.pyv'),man=v=>v.toLocaleString('ko-KR')+'만 원';
+py.oninput=()=>{const p=+py.value;pyv.textContent=p+'평';out.textContent=man(p*100)+'~'+man(Math.round(p*129/100)*100)};
+// 견주기
+const cmp=$('.cmp'),r=$('input',cmp);r.oninput=()=>cmp.style.setProperty('--x',r.value+'%');
+if(matchMedia('(max-width:700px)').matches){r.value=18;r.oninput()}
+// 움직임 줄임에서는 첫 화면 묶음이 숨으므로, 보이는 쪽 제목이 h1이 되게 바꾼다
+if(matchMedia('(prefers-reduced-motion:reduce)').matches){const 바꿈=(e,t)=>{const n=document.createElement(t);n.innerHTML=e.innerHTML;e.replaceWith(n)};바꿈($('.stage h1'),'h2');바꿈($('.still h2'),'h1')}
+// 접기: 휴대폰에서는 닫아 두고, 컴퓨터에서는 편다
+const 좁음=matchMedia('(max-width:700px)'),folds=$$('.fold');
+const 접기=()=>folds.forEach(d=>d.open=!좁음.matches);접기();좁음.addEventListener('change',접기);
+$('a[href="#care"]').addEventListener('click',()=>{$('#care .fold').open=true});
+const more=$('.more');more.onclick=()=>{const a=sheet.classList.toggle('all');more.setAttribute('aria-expanded',a);more.textContent=a?'접기':'나머지 9줄 펴기'};
+// 신청 창: 적거나 고른 내용을 표로 보여 주기만 한다. 저장하지도 보내지도 않는다
+const got=$('.got'),form=$('form');let 연곳,평수고름=false;
+form.elements.py.addEventListener('input',()=>평수고름=true);
+const 칸=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const 표=(줄들,cls)=>{const t=칸('table',cls),h=t.createTHead().insertRow(),b=t.createTBody(),n=줄들[0].length;
+ h.append(칸('th','n'));for(let i=0;i<n;i++)h.append(칸('th','','ABCD'[i]));
+ 줄들.forEach((r,i)=>{const tr=b.insertRow();tr.append(칸('th','n',i+1));r.forEach(([x,c])=>tr.append(칸('td',c,x)))});return t};
+const 열기=(from,보냄)=>{연곳=from;const f=form.elements;
+ const 이름=['받은 때','집 넓이','고칠 곳','연락처'],곳=$$('.opts input:checked').map(i=>i.parentElement.textContent.trim()).join(', ');
+ const 값=[new Date().toLocaleTimeString('ko-KR',{hour:'numeric',minute:'2-digit'}),(보냄||평수고름)&&f.py.value?f.py.value+'평':'안 고름',곳||'안 고름',f.tel.value.trim()||'안 고름'];
+ const 빈=n=>Array(n).fill(['','']);
+ $('.gw').replaceChildren(표([이름.map(x=>[x,'k']),값.map(x=>[x,'v']),빈(4),빈(4)],'wide2'),표([...이름.map((x,i)=>[[x,'k'],[값[i],'v']]),빈(2),빈(2)],'narrow'));
+ got.showModal()};
+$$('.call').forEach(b=>b.onclick=()=>열기(b,false));
+form.onsubmit=e=>{e.preventDefault();열기($('.send button'),true)};
+$('.shut').onclick=()=>got.close();
+got.addEventListener('close',()=>연곳&&연곳.focus({preventScroll:true}));
+// 띠 높이만큼 머리 글을 내렸다가 띠가 올라가면 함께 올린다
+const 띠=()=>{const h=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--ex'))||0;document.documentElement.style.setProperty('--off',Math.max(0,h-scrollY)+'px')};
+addEventListener('scroll',띠,{passive:true});띠();
+})();
+</script>
+<script>
+(()=>{
+const D=[
+"assets/d00.webp",
+"assets/d01.webp",
+"assets/d02.webp",
+"assets/d03.webp",
+"assets/d04.webp",
+"assets/d05.webp",
+"assets/d06.webp",
+"assets/d07.webp",
+"assets/d08.webp",
+"assets/d09.webp",
+"assets/d10.webp",
+"assets/d11.webp",
+"assets/d12.webp",
+"assets/d13.webp",
+"assets/d14.webp",
+"assets/d15.webp",
+"assets/d16.webp",
+"assets/d17.webp",
+"assets/d18.webp",
+"assets/d19.webp",
+"assets/d20.webp",
+"assets/d21.webp",
+"assets/d22.webp",
+"assets/d23.webp",
+"assets/d24.webp",
+"assets/d25.webp",
+"assets/d26.webp",
+"assets/d27.webp",
+"assets/d28.webp",
+"assets/d29.webp",
+"assets/d30.webp",
+"assets/d31.webp",
+"assets/d32.webp",
+"assets/d33.webp",
+"assets/d34.webp",
+"assets/d35.webp",
+"assets/d36.webp",
+"assets/d37.webp",
+"assets/d38.webp",
+"assets/d39.webp",
+"assets/d40.webp",
+"assets/d41.webp",
+"assets/d42.webp",
+"assets/d43.webp",
+"assets/d44.webp",
+"assets/d45.webp",
+"assets/d46.webp",
+"assets/d47.webp",
+"assets/d48.webp",
+"assets/d49.webp",
+"assets/d50.webp",
+"assets/d51.webp",
+"assets/d52.webp",
+"assets/d53.webp",
+"assets/d54.webp",
+"assets/d55.webp",
+"assets/d56.webp",
+"assets/d57.webp",
+"assets/d58.webp",
+"assets/d59.webp",
+"assets/d60.webp",
+"assets/d61.webp",
+"assets/d62.webp",
+"assets/d63.webp",
+"assets/d64.webp",
+"assets/d65.webp",
+"assets/d66.webp",
+"assets/d67.webp",
+"assets/d68.webp",
+"assets/d69.webp",
+"assets/d70.webp",
+"assets/d71.webp",
+"assets/d72.webp"];
+const M=[
+"assets/m00.webp",
+"assets/m01.webp",
+"assets/m02.webp",
+"assets/m03.webp",
+"assets/m04.webp",
+"assets/m05.webp",
+"assets/m06.webp",
+"assets/m07.webp",
+"assets/m08.webp",
+"assets/m09.webp",
+"assets/m10.webp",
+"assets/m11.webp",
+"assets/m12.webp",
+"assets/m13.webp",
+"assets/m14.webp",
+"assets/m15.webp",
+"assets/m16.webp",
+"assets/m17.webp",
+"assets/m18.webp",
+"assets/m19.webp",
+"assets/m20.webp",
+"assets/m21.webp",
+"assets/m22.webp",
+"assets/m23.webp",
+"assets/m24.webp",
+"assets/m25.webp",
+"assets/m26.webp",
+"assets/m27.webp",
+"assets/m28.webp",
+"assets/m29.webp",
+"assets/m30.webp",
+"assets/m31.webp",
+"assets/m32.webp",
+"assets/m33.webp",
+"assets/m34.webp",
+"assets/m35.webp",
+"assets/m36.webp",
+"assets/m37.webp",
+"assets/m38.webp",
+"assets/m39.webp",
+"assets/m40.webp",
+"assets/m41.webp",
+"assets/m42.webp",
+"assets/m43.webp",
+"assets/m44.webp",
+"assets/m45.webp",
+"assets/m46.webp",
+"assets/m47.webp",
+"assets/m48.webp"];
+const 주=[
+ [1,12,"1주 철거","벽과 바닥을 뜯어 속부터 확인합니다. 새로 나온 문제는 사진과 값을 먼저 보여 드리고, 동의하신 것만 고칩니다."],
+ [13,26,"2주 목공","각재를 세우고 석고보드를 붙입니다. 천장을 새로 달고 창틀을 바꿉니다."],
+ [27,40,"3주 전기와 도장","배선을 넣고 매입등을 켭니다. 가장자리에 테이프를 붙이고 벽을 칠합니다."],
+ [41,56,"4주 바닥","마루를 안쪽 벽부터 한 줄씩 깝니다. 걸레받이를 두르고 마감합니다."],
+ [57,72,"5주 입주","청소를 마치고 가구가 들어옵니다. 도면과 다른 곳이 있는지 함께 확인합니다."]];
+const $=s=>document.querySelector(s);
+if(matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelectorAll('.still img').forEach(i=>i.src=i.dataset.src);return}
+const stage=$('.stage'),track=$('.track'),cv=$('canvas'),g=cv.getContext('2d'),box=$('.wallbox'),h1=box.querySelector('h1'),lead=box.querySelector('.lead');
+const nav=$('.weeks'),week=$('.week'),memo=$('.memo'),day=$('.day'),hint=$('.hint b'),shop=$('.shop');
+주.forEach((w,i)=>{const b=document.createElement('button');b.type='button';const [a,...r]=w[2].split(' ');const t='<em style="font-style:normal">'+a+'</em><em style="font-style:normal">'+r.join(' ')+'</em>';
+ b.innerHTML='<span>'+t+'</span><i></i><span class="on">'+t+'</span>';b.setAttribute('aria-label',w[2]+'로 가기');
+ b.onclick=()=>{const f=i==0?1:w[1];scrollTo({top:track.offsetTop+(f-1)/71*(track.offsetHeight-stage.offsetHeight)*.96,behavior:'smooth'})};nav.appendChild(b)});
+const fills=[...nav.querySelectorAll('i')],ons=[...nav.querySelectorAll('.on')];
+let tall,set,imgs,W,H,R,cur=-1,켬=0,started=0;
+const sets={d:{list:D,img:[],asked:[]},m:{list:M,img:[],asked:[]}};
+const idx=n=>n==0?0:tall?Math.round((n-1)*47/71)+1:n;
+function load(i,then){const s=set;if(s.asked[i]){return}s.asked[i]=1;const im=new Image();im.onload=()=>{s.img[i]=im;cur=-1;draw();then&&then()};im.onerror=()=>then&&then();im.src=s.list[i]}
+function preload(){const s=set;const key=[0,1,12,26,40,56,72].map(idx);let left=key.slice(0,2).length;
+ key.slice(0,2).forEach(i=>load(i,()=>{if(--left==0)start()}));
+ // 가만히 있으면 움직여 보이기에 쓰는 앞 16장까지만 받고, 나머지는 손님이 처음 움직일 때 받는다
+ const rest=()=>{if(s.전부)return;s.전부=1;key.forEach(i=>load(i));let k=0;const next=()=>{while(k<s.list.length&&s.asked[k])k++;if(k<s.list.length&&set===s)load(k++,next)};for(let j=0;j<4;j++)next()};
+ ['scroll','wheel','touchstart','pointerdown','pointermove','keydown'].forEach(t=>addEventListener(t,rest,{once:true,passive:true}));
+ if(scrollY>0)rest();else setTimeout(()=>{if(!s.전부)for(let i=2;i<=idx(16);i++)load(i)},900)}
+function near(i){const a=set.img;if(a[i])return a[i];for(let d=1;d<a.length+1;d++){if(a[i-d])return a[i-d];if(a[i+d])return a[i+d]}}
+function layout(){
+ W=stage.clientWidth;H=stage.clientHeight;const was=tall;tall=W/H<1.05;
+ stage.classList.toggle('tall',tall);stage.classList.toggle('wide',!tall);
+ const dpr=Math.min(devicePixelRatio||1,2);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);g.setTransform(dpr,0,0,dpr,0,0);
+ if(tall){const w=Math.max(W,(H-150)*780/1100*.9),h=w*1100/780;const y=-Math.max(0,h-(H-170))*.55;const fs=Math.min(Math.max(W*.158,48),96);const y2=Math.max(y+Math.max(0,Math.min(44,(H-700)*.35)),110+fs*2.16+14-h*.26);R={x:(W-w)/2,y:y2,w,h};
+  stage.style.setProperty('--fs',fs+'px');h1.style.top=66-R.y+'px';lead.style.top=Math.min(h*.358,H-318-R.y-52)+'px';
+  stage.style.setProperty('--hy',(H-318)+'px');
+ }else{const s=Math.max(W/1440,H/810),w=1440*s,h=810*s;R={x:(W-w)/2,y:(H-h)/2,w,h};
+  stage.style.setProperty('--fs',w*.085+'px');h1.style.top='';lead.style.top=''}
+ stage.style.setProperty('--iw',R.w+'px');
+ Object.assign(box.style,{left:R.x+'px',top:R.y+'px',width:R.w+'px',height:R.h+'px'});
+ if(was!==tall||!set){set=sets[tall?'m':'d'];preload()}
+ cur=-1;draw()}
+let 살짝=0;
+function frame(){const max=track.offsetHeight-stage.offsetHeight;const p=Math.min(1,Math.max(0,(scrollY-track.offsetTop)/max/.96));return Math.max(1+p*71,살짝)}
+function draw(){
+ const f=frame(),n=Math.round(f);if(n===cur)return;cur=n;
+ const bg=()=>{g.fillStyle='#17191a';g.fillRect(0,0,W,H)};
+ const put=(im,a)=>{if(!im)return;g.globalAlpha=a;g.drawImage(im,R.x,R.y,R.w,R.h);if(tall&&R.y+R.h<H){const gr=g.createLinearGradient(0,R.y+R.h-90,0,R.y+R.h);gr.addColorStop(0,'rgba(23,25,26,0)');gr.addColorStop(1,'rgba(23,25,26,1)');g.fillStyle=gr;g.fillRect(0,R.y+R.h-90,W,91)}if(tall&&R.y>0){const gr=g.createLinearGradient(0,R.y,0,R.y+60);gr.addColorStop(0,'rgba(23,25,26,1)');gr.addColorStop(1,'rgba(23,25,26,0)');g.fillStyle=gr;g.fillRect(0,R.y-1,W,61)}g.globalAlpha=1};
+ bg();
+ if(n==1&&켬<1){put(set.img[0],1);if(켬>0)put(set.img[idx(1)],켬);if(!tall)벽빛()}else put(near(idx(n)),1);
+  if(tall)그늘(n);
+ text(n);ui(n)}
+function 그늘(n){const a=Math.max(0,Math.min(1,1-(n-18)/4));if(!a)return;const 끝=66+44+parseFloat(stage.style.getPropertyValue('--fs'))*2.16,h=끝+80;
+ const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,`rgba(20,22,23,${.66*a})`);gr.addColorStop(끝/h,`rgba(20,22,23,${.66*a})`);gr.addColorStop(1,'rgba(20,22,23,0)');g.fillStyle=gr;g.fillRect(0,0,W,h)}
+// 작업등이 켜지기 전에도 글 뒤 벽은 밝다
+let 조각,조각키;
+function 벽빛(){const im=set.img[idx(1)];if(!im)return;const key=W+'x'+H;
+ if(조각키!==key){조각키=key;조각=document.createElement('canvas');조각.width=W;조각.height=H;const c=조각.getContext('2d'),s=stage.getBoundingClientRect(),a=h1.getBoundingClientRect(),b=lead.getBoundingClientRect();
+  const x0=Math.min(a.left,b.left)-s.left,x1=Math.max(a.right,b.right)-s.left,y0=a.top-s.top,y1=b.bottom-s.top,cx=(x0+x1)/2,cy=(y0+y1)/2,rx=(x1-x0)/2*2,ry=(y1-y0)/2*1.75;
+  c.drawImage(im,R.x,R.y,R.w,R.h);c.globalCompositeOperation='destination-in';c.translate(cx,cy);c.scale(rx,ry);const gr=c.createRadialGradient(0,0,0,0,0,1);gr.addColorStop(0,'#000');gr.addColorStop(.74,'#000');gr.addColorStop(1,'transparent');c.fillStyle=gr;c.fillRect(-1,-1,2,2)}
+ g.drawImage(조각,0,0,W,H)}
+function text(n){
+ const 밝=n==1?켬:1;
+ if(!tall)lead.style.opacity='';
+ if(!tall){const 밝은벽=!!set.img[idx(1)]||n>1;h1.style.color=lead.style.color=밝은벽?'#1b1d1e':'#eceded';box.style.mixBlendMode=밝은벽?'multiply':'normal'}
+ else{h1.style.color='';lead.style.opacity=밝}
+ let clip='none',op=1;
+ if(tall){op=Math.max(0,Math.min(1,1-(n-18)/4));lead.style.opacity=n>13?0:밝}
+ else{const q=Math.max(0,Math.min(1,(n-34.6)/9))*22.2;
+  if(q>0){const x0=15.04,x1=71.36,y0=20.94,y1=71,sw=(x1-x0)*.23/4.8,s=Math.floor(q),xs=x0+s*sw,xe=xs+sw,yf=y0+(q-s)*(y1-y0);
+   if(xs>=x1)op=0;else clip=`polygon(${xs}% ${yf}%,${xe}% ${yf}%,${xe}% 0,100% 0,100% 100%,${xs}% 100%)`}}
+ box.style.clipPath=clip;box.style.opacity=op}
+let 주차=-1;
+function ui(n){
+ const k=주.findIndex(w=>n<=w[1]);
+ if(k!==주차){주차=k;week.textContent=주[k][2];memo.textContent=주[k][3]}
+ day.textContent=(k+1)+'주차 / 5주';
+ 주.forEach((w,i)=>{let p=Math.max(0,Math.min(1,(n-w[0])/(w[1]-w[0])));if(i===k)p=Math.max(p,.14);fills[i].style.transform=`scaleX(${p})`;ons[i].style.setProperty('--p',p*100+'%')});
+ const 말=n<6?0:n<70?1:2;[...hint.children].forEach((e,i)=>e.classList.toggle('on',i===말))}
+// 작업등이 켜지는 한 장면
+function start(){if(started)return;started=1;기다림();if(frame()>1.5){켬=1;cur=-1;draw();return}
+ const K=[[0,0],[220,0],[280,.75],[340,.08],[430,.1],[500,.95],[560,.55],[1150,1]];let t0;
+ const step=t=>{t0??=t;const e=t-t0;let i=K.findIndex(k=>k[0]>=e);if(i<0){켬=1}else if(i>0){const [a,b]=[K[i-1],K[i]];켬=a[1]+(b[1]-a[1])*(e-a[0])/(b[0]-a[0])}cur=-1;draw();if(켬<1||e<1150)requestAnimationFrame(step)};requestAnimationFrame(step)}
+// 열고 2.5초 동안 아무것도 안 하면 한 번만 조금 고쳤다가 되돌린다
+let 손댐=0,때;const 손=['scroll','wheel','touchstart','pointerdown','pointermove','keydown'];
+function 그만(){손댐=1;clearTimeout(때);손.forEach(e=>removeEventListener(e,그만));if(살짝){살짝=0;draw()}}
+손.forEach(e=>addEventListener(e,그만,{passive:true}));
+function 기다림(){때=setTimeout(()=>{if(손댐||scrollY>4||document.hidden)return;let t0;
+ const step=t=>{if(손댐)return;t0??=t;const u=Math.min(1,(t-t0)/2600);살짝=u<1?1+15*Math.sin(Math.PI*u)**2:0;draw();if(u<1)requestAnimationFrame(step)};requestAnimationFrame(step)},1150+2500)}
+let pend=0;addEventListener('scroll',()=>{if(!pend){pend=1;requestAnimationFrame(()=>{pend=0;draw()})}},{passive:true});
+new ResizeObserver(layout).observe(stage);layout();
+})();
+</script></body></html>
