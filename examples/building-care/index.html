@@ -138,6 +138,10 @@ input,textarea{width:100%;font:400 17px/1.5 P,sans-serif;color:var(--ink);backgr
 input{height:52px}
 textarea{min-height:120px;resize:vertical}
 form .btn{width:100%}
+.agree p{font-size:15px;color:var(--soft);line-height:1.6}
+.agree .ck{display:flex;align-items:center;gap:10px;min-height:48px;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;padding:0;accent-color:var(--green);cursor:pointer}
+.agree .agm{min-height:1.6em;color:#8a4b00;font-weight:600}
 .out{margin-top:24px}
 .out p{font-weight:600;margin-bottom:14px}
 .row{background:#fff;color:var(--ink);font-size:15px;table-layout:fixed}
@@ -335,6 +339,11 @@ footer{background:var(--green2);color:#cddbd6;text-align:center;padding:64px 20p
       <label>연락처<input name="tel" type="tel" required maxlength="30" placeholder="연락받으실 번호"></label>
       <label>건물 위치<input name="at" required maxlength="60" placeholder="동네 이름과 층수"></label>
       <label>부탁할 일<textarea name="job" required maxlength="300" placeholder="예: 계단 청소와 전등 교체"></textarea></label>
+      <div class="agree">
+        <p id="agd">회사 이름, 연락처, 건물 위치, 부탁할 일은 문의에 답하려고 받으며, 상담이 끝나면 지웁니다.</p>
+        <label class="ck"><input type="checkbox" id="ag" aria-describedby="agd agm"><span>개인정보 수집과 이용에 동의합니다</span></label>
+        <p class="agm" id="agm" role="alert"></p>
+      </div>
       <button class="btn dark" type="submit">문의 보내기</button>
     </form>
     <div class="out" id="out" role="status" tabindex="-1" hidden>
@@ -359,8 +368,11 @@ footer{background:var(--green2);color:#cddbd6;text-align:center;padding:64px 20p
 <p>100배속연구소가 만든 예시 페이지입니다. 실제 가게가 아니며 상품과 값은 예로 넣은 것입니다.</p></footer>
 <script>
 document.getElementById("call").addEventListener("click",()=>{document.getElementById("callnote").textContent="예시 페이지라 전화는 연결되지 않습니다."});
+document.getElementById("ag").addEventListener("change",e=>{if(e.target.checked){document.getElementById("agm").textContent="";e.target.removeAttribute("aria-invalid")}});
 document.getElementById("f").addEventListener("submit",e=>{
   e.preventDefault();
+  const ag=document.getElementById("ag");
+  if(!ag.checked){document.getElementById("agm").textContent="동의하셔야 보낼 수 있습니다.";ag.setAttribute("aria-invalid","true");ag.focus({preventScroll:true});ag.scrollIntoView({block:"nearest"});return}
   const d=new Date(),h=d.getHours(),m=String(d.getMinutes()).padStart(2,"0");
   const v=[(h<12?"오전 ":"오후 ")+(h%12||12)+":"+m,...["co","tel","at","job"].map(n=>e.target.elements[n].value.trim())];
   const out=document.getElementById("out");

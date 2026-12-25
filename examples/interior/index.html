@@ -264,6 +264,11 @@ form legend{font-weight:600;margin-bottom:10px}
 form .send{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:18px;min-height:56px}
 form .send button{height:56px;padding:0 34px;font-size:18px}
 form .send output{font-weight:600}
+form .agree{grid-column:1/-1}
+.agree p{line-height:1.6}
+.agree .ck{display:flex;align-items:center;gap:10px;min-height:48px;font-weight:600;cursor:pointer}
+.ck input{width:22px;height:22px;flex:none;accent-color:var(--tape);cursor:pointer}
+.agree .agm{min-height:1.6em;color:#ffd98a;font-weight:600}
 @media (max-width:860px){
  .vs .in,.qwrap,.who .in,.chips{grid-template-columns:minmax(0,1fr)}
  .why{position:static;min-height:220px;order:-1}
@@ -491,6 +496,11 @@ form .send output{font-weight:600}
   <fieldset><legend>걱정되는 곳</legend><div class="opts">
    <label><input type="checkbox">욕실</label><label><input type="checkbox">주방</label><label><input type="checkbox">창과 단열</label><label><input type="checkbox">바닥</label><label><input type="checkbox">아직 모름</label>
   </div></fieldset>
+  <div class="agree">
+        <p id="agd">집 평수, 들어가는 때, 걱정되는 곳, 연락처는 방문 일정을 잡으려고 받으며, 상담이 끝나면 지웁니다.</p>
+        <label class="ck"><input type="checkbox" id="ag" aria-describedby="agd agm"><span>개인정보 수집과 이용에 동의합니다</span></label>
+        <p class="agm" id="agm" role="alert"></p>
+      </div>
   <div class="send"><button type="submit" class="tape">현장 방문 신청하기</button></div>
  </form>
 </div></section>
@@ -561,7 +571,11 @@ const 열기=(from,보냄)=>{연곳=from;const f=form.elements;
  $('.gw').replaceChildren(표([이름.map(x=>[x,'k']),값.map(x=>[x,'v']),빈(4),빈(4)],'wide2'),표([...이름.map((x,i)=>[[x,'k'],[값[i],'v']]),빈(2),빈(2)],'narrow'));
  got.showModal()};
 $$('.call').forEach(b=>b.onclick=()=>열기(b,false));
-form.onsubmit=e=>{e.preventDefault();열기($('.send button'),true)};
+const ag=$('#ag'),agm=$('#agm');
+ag.onchange=()=>{if(ag.checked){agm.textContent='';ag.removeAttribute('aria-invalid')}};
+form.onsubmit=e=>{e.preventDefault();
+ if(!ag.checked){agm.textContent='동의하셔야 보낼 수 있습니다.';ag.setAttribute('aria-invalid','true');ag.focus({preventScroll:true});ag.scrollIntoView({block:'nearest'});return}
+ 열기($('.send button'),true)};
 $('.shut').onclick=()=>got.close();
 got.addEventListener('close',()=>연곳&&연곳.focus({preventScroll:true}));
 // 띠 높이만큼 머리 글을 내렸다가 띠가 올라가면 함께 올린다
